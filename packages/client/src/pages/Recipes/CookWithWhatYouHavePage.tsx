@@ -408,7 +408,7 @@ function CookWithWhatYouHavePage() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+              className="mt-5 rounded-xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
             >
               {t.error.retry}
             </button>
