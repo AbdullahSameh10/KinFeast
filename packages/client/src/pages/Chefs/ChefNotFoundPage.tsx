@@ -90,7 +90,7 @@ function ChefNotFoundPage() {
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             to="/chefs"
-            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/30"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-800 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/30"
           >
             <Users size={17} />
             {t.chefsAction}
