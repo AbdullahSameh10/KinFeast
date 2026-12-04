@@ -41,6 +41,7 @@ import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
 import ChefNotFoundPage from "./ChefNotFoundPage";
+import { getCardImageSources } from "../../utils/cardImage";
 
 function ChefDetailsPage() {
   useEffect(() => {
@@ -334,7 +335,10 @@ function ChefDetailsPage() {
       >
         {recipe.recipe_image ? (
           <img
-            src={recipe.recipe_image}
+            src={getCardImageSources(recipe.recipe_image).src}
+            srcSet={getCardImageSources(recipe.recipe_image).srcSet}
+            sizes={getCardImageSources(recipe.recipe_image).sizes}
+            decoding="async"
             alt={recipe.title}
             loading="lazy"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
