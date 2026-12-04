@@ -435,7 +435,7 @@ function TermsPage() {
                   {section.id === "contact" && (
                     <Link
                       to="/contact"
-                      className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-500/25"
+                      className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800 focus:outline-none focus:ring-4 focus:ring-orange-500/25"
                     >
                       {pageText.contact}
                       <Arrow size={17} />

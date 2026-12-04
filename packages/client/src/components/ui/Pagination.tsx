@@ -95,12 +95,12 @@ function Pagination({
           mobile
             ? `inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg px-2 text-xs font-semibold transition ${
                 isCurrent
-                  ? "bg-orange-500 text-white shadow-sm shadow-orange-500/20"
+                  ? "bg-orange-700 text-white shadow-sm shadow-orange-500/20"
                   : "border border-stone-200 bg-white text-stone-700 hover:border-orange-300 hover:text-orange-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-orange-800 dark:hover:text-orange-400"
               }`
             : `inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl px-3 text-sm font-semibold transition ${
                 isCurrent
-                  ? "bg-orange-500 text-white shadow-sm shadow-orange-500/20"
+                  ? "bg-orange-700 text-white shadow-sm shadow-orange-500/20"
                   : "border border-stone-200 bg-white text-stone-700 hover:border-orange-300 hover:text-orange-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-orange-800 dark:hover:text-orange-400"
               }`
         }

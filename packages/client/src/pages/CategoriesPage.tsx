@@ -244,7 +244,7 @@ function CategoriesPage() {
       >
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+            <p className="text-sm font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400">
               {t.results.all}
             </p>
 
@@ -298,7 +298,7 @@ function CategoriesPage() {
             <button
               type="button"
               onClick={() => void loadCategories()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950"
             >
               <RefreshCw size={16} aria-hidden="true" />
               {t.error.retry}
@@ -397,7 +397,7 @@ function CategoriesPage() {
               <button
                 type="button"
                 onClick={openAllRecipes}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
               >
                 {t.empty.browseRecipes}
                 <ArrowRight size={16} className="rtl:rotate-180" />
@@ -410,7 +410,7 @@ function CategoriesPage() {
         <section className="mt-14 overflow-hidden rounded-3xl border border-orange-200/70 bg-gradient-to-r from-orange-50 to-amber-50 p-6 dark:border-orange-900/40 dark:from-orange-950/30 dark:to-amber-950/20 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-700 text-white shadow-sm">
                 <Utensils size={22} aria-hidden="true" />
               </div>
 
@@ -428,7 +428,7 @@ function CategoriesPage() {
             <button
               type="button"
               onClick={openAllRecipes}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950"
             >
               {t.bottomCta.action}
               <ArrowRight

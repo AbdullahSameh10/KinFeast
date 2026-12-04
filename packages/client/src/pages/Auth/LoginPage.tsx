@@ -247,7 +247,7 @@ function LoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-800 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? t.login.submitting : t.login.submit}
 

@@ -184,7 +184,7 @@ function AdminShell({ children }: AdminShellProps) {
                       isCollapsed ? "lg:justify-center lg:px-0" : ""
                     } ${
                       isActive
-                        ? "bg-orange-500 text-white shadow-sm shadow-orange-500/20"
+                        ? "bg-orange-700 text-white shadow-sm shadow-orange-500/20"
                         : "text-stone-600 hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white"
                     }`
                   }

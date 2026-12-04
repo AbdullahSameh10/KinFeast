@@ -145,7 +145,7 @@ function TrendingPage() {
               <button
                 type="button"
                 onClick={() => void loadTrendingRecipes()}
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
               >
                 <RefreshCw size={16} />
                 {t.actions.retry}
@@ -172,7 +172,7 @@ function TrendingPage() {
 
               <Link
                 to="/recipes"
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
               >
                 {t.empty.exploreRecipes}
 

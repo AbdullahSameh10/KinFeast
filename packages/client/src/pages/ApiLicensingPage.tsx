@@ -351,7 +351,7 @@ export default function ApiLicensingPage() {
               </p>
               <Link
                 to="/contact"
-                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-400"
+                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-6 py-3 font-bold text-white transition hover:bg-orange-800"
               >
                 <Mail size={18} />
                 {t.contactButton}

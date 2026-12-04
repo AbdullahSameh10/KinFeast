@@ -174,7 +174,7 @@ function Footer() {
                 <button
                   type="submit"
                   aria-label={t.newsletter.subscribe}
-                  className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white transition-all hover:bg-orange-600 active:scale-95"
+                  className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white transition-all hover:bg-orange-800 active:scale-95"
                 >
                   <ArrowRight
                     size={17}

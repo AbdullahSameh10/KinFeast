@@ -328,7 +328,7 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={() => navigate("/login", { viewTransition: true })}
-              className="group mt-9 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] sm:w-auto sm:min-w-56"
+              className="group mt-9 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-800 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] sm:w-auto sm:min-w-56"
             >
               {t.success.signIn}
               {isArabic ? (
@@ -561,7 +561,7 @@ export default function RegisterPage() {
                         <span
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition ${
                             role === "user"
-                              ? "bg-orange-500 text-white"
+                              ? "bg-orange-700 text-white"
                               : "bg-white text-stone-500 shadow-sm dark:bg-stone-900 dark:text-stone-400"
                           }`}
                         >
@@ -575,7 +575,7 @@ export default function RegisterPage() {
                             <span
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
                                 role === "user"
-                                  ? "border-orange-500 bg-orange-500 text-white"
+                                  ? "border-orange-500 bg-orange-700 text-white"
                                   : "border-stone-300 dark:border-stone-600"
                               }`}
                             >
@@ -606,7 +606,7 @@ export default function RegisterPage() {
                         <span
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition ${
                             role === "chef"
-                              ? "bg-orange-500 text-white"
+                              ? "bg-orange-700 text-white"
                               : "bg-white text-stone-500 shadow-sm dark:bg-stone-900 dark:text-stone-400"
                           }`}
                         >
@@ -620,7 +620,7 @@ export default function RegisterPage() {
                             <span
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
                                 role === "chef"
-                                  ? "border-orange-500 bg-orange-500 text-white"
+                                  ? "border-orange-500 bg-orange-700 text-white"
                                   : "border-stone-300 dark:border-stone-600"
                               }`}
                             >
@@ -676,7 +676,7 @@ export default function RegisterPage() {
                                 <span
                                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                                     isSelected
-                                      ? "bg-orange-500 text-white"
+                                      ? "bg-orange-700 text-white"
                                       : "bg-white text-stone-400 shadow-sm dark:bg-stone-900"
                                   }`}
                                 >
@@ -827,7 +827,7 @@ export default function RegisterPage() {
                               <span
                                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                   requirement.valid
-                                    ? "border-orange-500 bg-orange-500 text-white"
+                                    ? "border-orange-500 bg-orange-700 text-white"
                                     : "border-stone-300 dark:border-stone-600"
                                 }`}
                               >
@@ -935,7 +935,7 @@ export default function RegisterPage() {
                       type="button"
                       onClick={handleNext}
                       disabled={isLoadingSources}
-                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-800 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {step === 1
                         ? t.detailsStep.continue
@@ -958,7 +958,7 @@ export default function RegisterPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-800 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSubmitting
                         ? t.passwordStep.creatingAccount
