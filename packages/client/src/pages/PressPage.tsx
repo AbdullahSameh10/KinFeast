@@ -62,7 +62,7 @@ function PressPage() {
               {t.hero.description}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#media-contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
+              <a href="#media-contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-700 px-6 py-3 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-800">
                 <Mail size={18} /> {t.hero.primaryAction}
               </a>
               <a href="#about-kinfeast" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white/80 px-6 py-3 font-bold text-stone-800 transition hover:border-orange-300 hover:text-orange-700 dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-100 dark:hover:border-orange-700 dark:hover:text-orange-300">
@@ -138,7 +138,7 @@ function PressPage() {
               <p className="mt-4 leading-8 text-stone-300">{t.contact.description}</p>
               <p className="mt-4 text-sm text-stone-400">{t.contact.guidance}</p>
             </div>
-            <a href={`mailto:hello@kinfeast.com?subject=${encodeURIComponent(t.contact.emailSubject)}`} className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600">
+            <a href={`mailto:hello@kinfeast.com?subject=${encodeURIComponent(t.contact.emailSubject)}`} className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-orange-700 px-6 py-4 font-bold text-white transition hover:bg-orange-800">
               <Mail size={19} /> <span>hello@kinfeast.com</span> <DirectionArrow size={18} />
             </a>
           </div>
