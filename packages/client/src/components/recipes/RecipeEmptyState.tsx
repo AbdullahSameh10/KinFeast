@@ -33,7 +33,7 @@ export default function RecipeEmptyState({
         <button
           type="button"
           onClick={onClear}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
         >
           <Check size={16} />
           {clearLabel}
