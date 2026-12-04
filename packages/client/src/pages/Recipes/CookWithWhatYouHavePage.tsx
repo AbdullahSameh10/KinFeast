@@ -30,6 +30,7 @@ import { translations } from "../../i18n";
 import IngredientSearchFilters from "../../components/recipes/ingredient-search/IngredientSearchFilters";
 import { useIngredientSearchFilters } from "../../hooks/useIngredientSearchFilters";
 import type { IngredientSearchFilterLabels } from "../../types/ingredientSearchFilters.types";
+import { getCardImageSources } from "../../utils/cardImage";
 
 
 function CookWithWhatYouHavePage() {
@@ -553,7 +554,10 @@ function CookWithWhatYouHavePage() {
                   >
                     {recipe.recipe_image ? (
                       <img
-                        src={recipe.recipe_image}
+                        src={getCardImageSources(recipe.recipe_image).src}
+            srcSet={getCardImageSources(recipe.recipe_image).srcSet}
+            sizes={getCardImageSources(recipe.recipe_image).sizes}
+            decoding="async"
                         alt={recipe.title}
                         loading="lazy"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
