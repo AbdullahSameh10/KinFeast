@@ -13,6 +13,7 @@ import {
 } from "../../api/favorites.api";
 import { useAuth } from "../../hooks/useAuth";
 import { getRecipeCategoryName } from "../../utils/recipeCategoryTranslations";
+import { getCardImageSources } from "../../utils/cardImage";
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -99,7 +100,10 @@ function RecipeCard({ recipe }: RecipeCardProps) {
       <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-emerald-50 dark:bg-stone-800">
         {recipe.recipe_image && !imageFailed ? (
           <img
-            src={recipe.recipe_image}
+            src={getCardImageSources(recipe.recipe_image).src}
+            srcSet={getCardImageSources(recipe.recipe_image).srcSet}
+            sizes={getCardImageSources(recipe.recipe_image).sizes}
+            decoding="async"
             alt={recipe.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
