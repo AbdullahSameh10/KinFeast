@@ -250,7 +250,7 @@ function ChefDetailsPage() {
       return (
         <Link
           to="/login"
-          className={`${base} ${fullWidth ? "w-full" : ""} bg-orange-500 text-white hover:bg-orange-600`}
+          className={`${base} ${fullWidth ? "w-full" : ""} bg-orange-700 text-white hover:bg-orange-800`}
         >
           <Heart size={17} aria-hidden="true" />
           {t.signInToFollow}
@@ -279,7 +279,7 @@ function ChefDetailsPage() {
         className={`${base} ${fullWidth ? "w-full" : ""} ${
           following
             ? "border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-300"
-            : "bg-orange-500 text-white hover:bg-orange-600"
+            : "bg-orange-700 text-white hover:bg-orange-800"
         }`}
       >
         {followLoading ? (
@@ -469,7 +469,7 @@ function ChefDetailsPage() {
           <button
             type="button"
             onClick={() => void loadChef()}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 font-bold text-white transition hover:bg-orange-600"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 font-bold text-white transition hover:bg-orange-800"
           >
             <RefreshCw size={17} />
             {t.retry}
