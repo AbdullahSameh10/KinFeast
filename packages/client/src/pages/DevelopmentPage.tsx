@@ -77,7 +77,7 @@ function DevelopmentPage() {
 
             <Link
               to="/"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
             >
               <Home size={16} />
               {content.home}
