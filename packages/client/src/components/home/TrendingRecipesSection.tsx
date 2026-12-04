@@ -115,7 +115,7 @@ function TrendingRecipesSection() {
           <button
             type="button"
             onClick={() => void loadTrendingRecipes()}
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+            className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-orange-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
           >
             <RefreshCw size={16} />
             {t.actions.retry}
