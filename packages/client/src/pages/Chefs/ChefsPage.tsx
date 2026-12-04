@@ -443,7 +443,7 @@ function ChefsPage() {
                       {!isAuthenticated ? (
                         <Link
                           to="/login"
-                          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-bold text-white transition hover:bg-orange-600"
+                          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 text-sm font-bold text-white transition hover:bg-orange-800"
                         >
                           <Heart size={16} />
 
@@ -466,7 +466,7 @@ function ChefsPage() {
                           className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                             isFollowing
                               ? "border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300 dark:hover:bg-orange-950/50"
-                              : "bg-orange-500 text-white hover:bg-orange-600"
+                              : "bg-orange-700 text-white hover:bg-orange-800"
                           }`}
                         >
                           {isFollowLoading ? (
