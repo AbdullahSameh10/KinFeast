@@ -167,7 +167,7 @@ function CategoriesSection() {
             <button
               type="button"
               onClick={() => void loadCategories()}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
             >
               <RefreshCw size={16} aria-hidden="true" />
               {language === "ar" ? "حاول مرة أخرى" : "Try again"}
