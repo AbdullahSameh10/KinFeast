@@ -149,3 +149,14 @@ export async function unfollowChef(chefId: number | string) {
     throw new Error(response.data.message ?? "Unable to unfollow chef.");
   }
 }
+export interface FeaturedChef extends Chef {
+  total_likes: number;
+}
+
+export async function getFeaturedChefs(): Promise<FeaturedChef[]> {
+  const response = await apiClient.get<{
+    success: boolean;
+    chefs: FeaturedChef[];
+  }>("/chefs/featured");
+  return response.data.chefs;
+}
