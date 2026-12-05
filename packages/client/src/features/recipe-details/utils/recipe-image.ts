@@ -13,7 +13,7 @@ function optimizeUnsplashUrl(
   url.searchParams.set("auto", "format");
   url.searchParams.set("fit", "max");
   url.searchParams.set("w", String(width));
-  url.searchParams.set("q", "75");
+  url.searchParams.set("q", "70");
 
   return url.toString();
 }
@@ -31,7 +31,7 @@ export function getRecipeImageSources(
       };
     }
 
-    const widths = [480, 768, 1200];
+    const widths = [480, 768, 1080];
 
     const srcSet = widths
       .map(
@@ -41,9 +41,9 @@ export function getRecipeImageSources(
       .join(", ");
 
     return {
-      src: optimizeUnsplashUrl(imageUrl, 1200),
+      src: optimizeUnsplashUrl(imageUrl, 1080),
       srcSet,
-      sizes: "(max-width: 768px) 100vw, 1200px",
+      sizes: "(max-width: 1024px) 100vw, 50vw",
     };
   } catch {
     return {
