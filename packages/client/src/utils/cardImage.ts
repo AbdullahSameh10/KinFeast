@@ -9,6 +9,10 @@ const CARD_WIDTHS = [400, 640, 800];
 const CARD_SIZES =
   "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw";
 
+const TILE_WIDTHS = [128, 256, 384];
+
+const TILE_SIZES = "(min-width: 640px) 144px, 128px";
+
 /** External hosts we must not proxy: our own backend and local files. */
 function isProxyableRemoteUrl(url: URL): boolean {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
@@ -22,6 +26,14 @@ function isProxyableRemoteUrl(url: URL): boolean {
     host === "127.0.0.1" ||
     host.endsWith(".vercel.app")
   );
+}
+
+/**
+ * CDNs that reject the image proxy server-side (Dotdash "/thmb/" paths).
+ * Serve the original URL instead of a broken proxied request.
+ */
+function blocksImageProxy(url: URL): boolean {
+  return url.pathname.startsWith("/thmb/");
 }
 
 /** Resize any remote image through the free images.weserv.nl proxy. */
@@ -42,6 +54,25 @@ function withWidth(imageUrl: string, width: number): string {
   return url.toString();
 }
 
+/** Square crop of a remote image through the proxy (for square tiles). */
+function withProxySquare(imageUrl: string, size: number): string {
+  return `https://images.weserv.nl/?url=${encodeURIComponent(
+    imageUrl,
+  )}&w=${size}&h=${size}&fit=cover&q=70&output=webp`;
+}
+
+function withSquareCrop(imageUrl: string, size: number): string {
+  const url = new URL(imageUrl);
+
+  url.searchParams.set("auto", "format");
+  url.searchParams.set("fit", "crop");
+  url.searchParams.set("w", String(size));
+  url.searchParams.set("h", String(size));
+  url.searchParams.set("q", "70");
+
+  return url.toString();
+}
+
 /** Small, responsive versions of a recipe image for cards and grids. */
 export function getCardImageSources(imageUrl: string): CardImageSources {
   try {
@@ -57,7 +88,7 @@ export function getCardImageSources(imageUrl: string): CardImageSources {
       };
     }
 
-    if (isProxyableRemoteUrl(url)) {
+    if (isProxyableRemoteUrl(url) && !blocksImageProxy(url)) {
       return {
         src: withProxyWidth(imageUrl, 640),
         srcSet: CARD_WIDTHS.map(
