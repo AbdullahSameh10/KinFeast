@@ -1,9 +1,17 @@
-export type UserRole = "user" | "chef" | "admin";
+export type UserRole = "user" | "chef" | "admin" | "employer";
 export interface RegisterInput {
   name: string;
   email: string;
   password: string;
-  role: "user" | "chef";
+  role: "user" | "chef" | "employer";
+  employer?: {
+    orgName?: unknown;
+    orgType?: unknown;
+    city?: unknown;
+    country?: unknown;
+    website?: unknown;
+    description?: unknown;
+  };
   marketingSourceId: string;
   marketingOtherDetails?: string | null;
 }
