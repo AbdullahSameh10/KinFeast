@@ -52,6 +52,17 @@
   ],
   "rewrites": [
     {
+      "source": "/recipes/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|whatsapp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|Applebot|Embedly|redditbot|Iframely).*"
+        }
+      ],
+      "destination": "/api/og-recipe?slug=:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
