@@ -22,6 +22,7 @@ import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
 import Pagination from "./../../components/ui/Pagination";
+import { getAvatarImageSrc } from "../../utils/cardImage";
 
 const CHEFS_PER_PAGE = 12;
 
@@ -29,7 +30,7 @@ function ChefAvatar({ chef }: { chef: Chef }) {
   if (chef.profile_image) {
     return (
       <img
-        src={chef.profile_image}
+        src={getAvatarImageSrc(chef.profile_image, 200)}
         alt={chef.name}
         className="h-24 w-24 rounded-3xl object-cover shadow-lg ring-4 ring-white dark:ring-stone-900"
       />
