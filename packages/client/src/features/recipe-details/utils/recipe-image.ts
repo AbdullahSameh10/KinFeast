@@ -4,10 +4,31 @@ interface RecipeImageSources {
   sizes: string;
 }
 
-function optimizeUnsplashUrl(
-  imageUrl: string,
-  width: number,
-): string {
+const HERO_WIDTHS = [480, 768, 1080];
+
+/** External hosts we must not proxy: our own backend and local files. */
+function isProxyableRemoteUrl(url: URL): boolean {
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    return false;
+  }
+
+  const host = url.hostname;
+
+  return !(
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host.endsWith(".vercel.app")
+  );
+}
+
+/** Resize any remote image through the free images.weserv.nl proxy. */
+function optimizeWithProxy(imageUrl: string, width: number): string {
+  return `https://images.weserv.nl/?url=${encodeURIComponent(
+    imageUrl,
+  )}&w=${width}&q=70&output=webp`;
+}
+
+function optimizeUnsplashUrl(imageUrl: string, width: number): string {
   const url = new URL(imageUrl);
 
   url.searchParams.set("auto", "format");
@@ -18,32 +39,37 @@ function optimizeUnsplashUrl(
   return url.toString();
 }
 
-export function getRecipeImageSources(
-  imageUrl: string,
-): RecipeImageSources {
+export function getRecipeImageSources(imageUrl: string): RecipeImageSources {
   try {
     const url = new URL(imageUrl);
 
-    if (url.hostname !== "images.unsplash.com") {
+    if (url.hostname === "images.unsplash.com") {
+      const srcSet = HERO_WIDTHS.map(
+        (width) => `${optimizeUnsplashUrl(imageUrl, width)} ${width}w`,
+      ).join(", ");
+
       return {
-        src: imageUrl,
-        sizes: "100vw",
+        src: optimizeUnsplashUrl(imageUrl, 1080),
+        srcSet,
+        sizes: "(max-width: 1024px) 100vw, 50vw",
       };
     }
 
-    const widths = [480, 768, 1080];
+    if (isProxyableRemoteUrl(url)) {
+      const srcSet = HERO_WIDTHS.map(
+        (width) => `${optimizeWithProxy(imageUrl, width)} ${width}w`,
+      ).join(", ");
 
-    const srcSet = widths
-      .map(
-        (width) =>
-          `${optimizeUnsplashUrl(imageUrl, width)} ${width}w`,
-      )
-      .join(", ");
+      return {
+        src: optimizeWithProxy(imageUrl, 1080),
+        srcSet,
+        sizes: "(max-width: 1024px) 100vw, 50vw",
+      };
+    }
 
     return {
-      src: optimizeUnsplashUrl(imageUrl, 1080),
-      srcSet,
-      sizes: "(max-width: 1024px) 100vw, 50vw",
+      src: imageUrl,
+      sizes: "100vw",
     };
   } catch {
     return {
