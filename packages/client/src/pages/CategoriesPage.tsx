@@ -325,8 +325,18 @@ function CategoriesPage() {
                       alt={`${getRecipeCategoryName(category, language)} — ${t.card.imageAlt}`}
                       loading="lazy"
                       onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = FALLBACK_CATEGORY_IMAGE;
+                        const img = event.currentTarget;
+
+                        if (img.dataset.retried) return;
+                        img.dataset.retried = "1";
+
+                        if (img.src.includes("images.weserv.nl") && category.image_url) {
+                          img.srcset = "";
+                          img.src = category.image_url;
+                        } else {
+                          img.srcset = "";
+                          img.src = FALLBACK_CATEGORY_IMAGE;
+                        }
                       }}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                     />
