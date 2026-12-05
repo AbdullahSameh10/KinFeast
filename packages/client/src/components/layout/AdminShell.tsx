@@ -1,4 +1,5 @@
 import {
+  Briefcase,
   BarChart3,
   Bell,
   ChefHat,
@@ -35,6 +36,7 @@ const navigation = [
   { label: "Users", href: "/admin/users", icon: Users, enabled: true },
   { label: "Chefs", href: "/admin/chefs", icon: ChefHat, enabled: true },
   { label: "Recipes", href: "/admin/recipes", icon: Utensils, enabled: true },
+  { label: "Employers", href: "/admin/employers", icon: Briefcase, enabled: true },
   { label: "Moderation", href: "/admin/moderation", icon: ShieldCheck, enabled: true },
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3, enabled: true },
 ];
