@@ -28,6 +28,15 @@ const AdminUsersPage = lazy(
   () => import("../pages/Admin/AdminUsersPage"),
 );
 
+// Marketing pages
+const FeaturedChefsPage = lazy(() => import("../pages/Marketing/FeaturedChefsPage"));
+const BecomeChefPage = lazy(() => import("../pages/Marketing/BecomeChefPage"));
+const CreatorProgramPage = lazy(() => import("../pages/Marketing/CreatorProgramPage"));
+const PartnerPage = lazy(() => import("../pages/Marketing/PartnerPage"));
+const RestaurantsPage = lazy(() => import("../pages/Marketing/RestaurantsPage"));
+const BrandsPage = lazy(() => import("../pages/Marketing/BrandsPage"));
+const AdvertisingPage = lazy(() => import("../pages/Marketing/AdvertisingPage"));
+
 // Careers pages
 const CareersPage = lazy(() => import("../pages/Careers/CareersPage"));
 const CareerDetailPage = lazy(
@@ -257,25 +266,13 @@ function AppRoutes() {
             element={<CategoriesPage />}
           />
 
-          <Route
-            path="/featured-chefs"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/featured-chefs" element={<FeaturedChefsPage />} />
 
-          <Route
-            path="/become-a-chef"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/become-a-chef" element={<BecomeChefPage />} />
 
-          <Route
-            path="/creator-program"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/creator-program" element={<CreatorProgramPage />} />
 
-          <Route
-            path="/partner-with-us"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/partner-with-us" element={<PartnerPage />} />
 
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/careers/:slug" element={<CareerDetailPage />} />
@@ -335,20 +332,11 @@ function AppRoutes() {
 
           <Route path="/press" element={<PressPage />} />
 
-          <Route
-            path="/business/restaurants"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/business/restaurants" element={<RestaurantsPage />} />
 
-          <Route
-            path="/business/brands"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/business/brands" element={<BrandsPage />} />
 
-          <Route
-            path="/business/advertising"
-            element={<DevelopmentPage />}
-          />
+          <Route path="/business/advertising" element={<AdvertisingPage />} />
 
           <Route
             path="/business/api"
