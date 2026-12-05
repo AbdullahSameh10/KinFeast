@@ -1,4 +1,5 @@
 import {
+  Briefcase,
   BarChart3,
   BookOpen,
   ChefHat,
@@ -78,6 +79,35 @@ function ChefDashboardPage() {
                 {description}
               </p>
             </div>
+          ))}
+          {[
+            {
+              title: "Hiring",
+              description:
+                "Post jobs for your restaurant, channel or brand and review applicants.",
+              to: "/hiring",
+            },
+            {
+              title: "My applications",
+              description: "Track the jobs you applied to on KinFeast Careers.",
+              to: "/my-applications",
+            },
+          ].map(({ title, description, to }) => (
+            <Link
+              key={to}
+              to={to}
+              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-orange-400 dark:border-stone-800 dark:bg-stone-900"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                <Briefcase size={21} />
+              </div>
+              <h2 className="mt-5 font-bold text-stone-950 dark:text-white">
+                {title}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-stone-500 dark:text-stone-400">
+                {description}
+              </p>
+            </Link>
           ))}
         </div>
       </div>
