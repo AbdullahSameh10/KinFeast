@@ -306,7 +306,7 @@ function ChefDetailsPage() {
     description?: string,
   ) => (
     <div className="mb-6">
-      <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
+      <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-orange-700 dark:text-orange-400">
         {eyebrow}
       </p>
       <h2
@@ -834,7 +834,7 @@ function ChefDetailsPage() {
         <section className="mt-14 border-t border-stone-200 pt-10 dark:border-stone-800" aria-labelledby="archive-heading">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
+              <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-orange-700 dark:text-orange-400">
                 {t.archiveEyebrow}
               </p>
               <h2 id="archive-heading" className="text-2xl font-black tracking-tight text-stone-950 dark:text-white sm:text-3xl">
