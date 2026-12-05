@@ -240,3 +240,26 @@ export const getChefByUsername = async (username: string) => {
     recipes: recipesResult.rows,
   };
 };
+
+export const getFeaturedChefs = async (limit = 10) => {
+  const result = await pool.query(
+    `
+      SELECT
+        u.id, u.username, u.name, u.bio, u.profile_image, u.created_at,
+        COUNT(DISTINCT r.id)::int AS recipe_count,
+        COUNT(DISTINCT r.id)::int AS published_count,
+        (SELECT COUNT(*)::int FROM follows f WHERE f.following_id = u.id)
+          AS follower_count,
+        COUNT(l.recipe_id)::int AS total_likes
+      FROM users u
+      JOIN recipes r ON r.author_id = u.id AND r.status = 'published'
+      LEFT JOIN recipe_likes l ON l.recipe_id = r.id
+      WHERE u.role = 'chef'
+      GROUP BY u.id
+      ORDER BY total_likes DESC, published_count DESC, u.created_at ASC
+      LIMIT $1
+    `,
+    [Math.min(Math.max(1, limit), 10)],
+  );
+  return result.rows;
+};
