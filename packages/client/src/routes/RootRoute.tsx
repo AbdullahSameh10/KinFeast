@@ -35,6 +35,13 @@ function RootRoute() {
         </div>
       );
 
+    case "employer":
+      return (
+        <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-stone-50 dark:bg-stone-950">
+          <Navigate to="/hiring" replace />
+        </div>
+      );
+
     case "user":
       return (
         <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-stone-50 dark:bg-stone-950">
