@@ -15,6 +15,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../hooks/useLanguage";
 import { translations } from "../i18n";
 import axios from "axios";
+import { useSearchParams } from "react-router-dom";
 
 const INITIAL_FORM = {
   name: "",
@@ -30,7 +31,11 @@ function ContactPage() {
   const { language } = useLanguage();
   const t = translations[language].contact;
 
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [searchParams] = useSearchParams();
+  const [form, setForm] = useState({
+    ...INITIAL_FORM,
+    subject: (searchParams.get("subject") ?? "").slice(0, 150),
+  });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
