@@ -6,6 +6,13 @@ interface RecipeImageSources {
 
 const HERO_WIDTHS = [480, 768, 1080];
 
+/** Hero container is aspect-[4/3]; request a matching crop, not the tall original. */
+const HERO_ASPECT = 0.75;
+
+function heroHeight(width: number): number {
+  return Math.round(width * HERO_ASPECT);
+}
+
 /** External hosts we must not proxy: our own backend and local files. */
 function isProxyableRemoteUrl(url: URL): boolean {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
@@ -25,16 +32,17 @@ function isProxyableRemoteUrl(url: URL): boolean {
 function optimizeWithProxy(imageUrl: string, width: number): string {
   return `https://images.weserv.nl/?url=${encodeURIComponent(
     imageUrl,
-  )}&w=${width}&q=70&output=webp`;
+  )}&w=${width}&h=${heroHeight(width)}&fit=cover&q=70&output=webp`;
 }
 
 function optimizeUnsplashUrl(imageUrl: string, width: number): string {
   const url = new URL(imageUrl);
 
   url.searchParams.set("auto", "format");
-  url.searchParams.set("fit", "max");
+  url.searchParams.set("fit", "crop");
   url.searchParams.set("w", String(width));
-  url.searchParams.set("q", "70");
+  url.searchParams.set("h", String(heroHeight(width)));
+  url.searchParams.set("q", "60");
 
   return url.toString();
 }
