@@ -147,16 +147,16 @@ function Navbar() {
           <img
             src={logoDark}
             alt="KinFeast"
-            width={150}
-            height={40}
+            width={320}
+            height={85}
             className="hidden h-auto w-[150px] dark:block"
           />
 
           <img
             src={logoLight}
             alt="KinFeast"
-            width={150}
-            height={42}
+            width={320}
+            height={90}
             className="block h-auto w-[150px] dark:hidden"
           />
         </Link>
