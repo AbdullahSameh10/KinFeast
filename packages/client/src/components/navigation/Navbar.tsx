@@ -12,7 +12,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import logoDark from "../../assets/logo (dark).webp";
+import logoDarkSm from "../../assets/logo (dark)-160.webp";
 import logoLight from "../../assets/logo (light).webp";
+import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useTheme } from "../../hooks/useTheme";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -146,6 +148,8 @@ function Navbar() {
         >
           <img
             src={logoDark}
+            srcSet={`${logoDarkSm} 160w, ${logoDark} 320w`}
+            sizes="150px"
             alt="KinFeast"
             width={320}
             height={85}
@@ -154,6 +158,8 @@ function Navbar() {
 
           <img
             src={logoLight}
+            srcSet={`${logoLightSm} 160w, ${logoLight} 320w`}
+            sizes="150px"
             alt="KinFeast"
             width={320}
             height={90}
@@ -407,6 +413,8 @@ function Navbar() {
             <Link to="/" aria-label="KinFeast home" onClick={closeMobileMenu}>
               <img
                 src={logoDark}
+                srcSet={`${logoDarkSm} 160w, ${logoDark} 320w`}
+                sizes="150px"
                 alt="KinFeast"
                 width={320}
                 height={85}
@@ -415,6 +423,8 @@ function Navbar() {
 
               <img
                 src={logoLight}
+                srcSet={`${logoLightSm} 160w, ${logoLight} 320w`}
+                sizes="150px"
                 alt="KinFeast"
                 width={320}
                 height={90}
