@@ -7,13 +7,6 @@ import {
   Phone,
 } from "lucide-react";
 
-import {
-  FaInstagram,
-  FaPinterestP,
-  FaYoutube,
-} from "react-icons/fa";
-import { FaTiktok, FaXTwitter } from "react-icons/fa6";
-
 import logoDark from "../../assets/logo (dark).webp";
 import logoDarkSm from "../../assets/logo (dark)-160.webp";
 import logoLight from "../../assets/logo (light).webp";
@@ -21,39 +14,6 @@ import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
-
-const SOCIAL_LINKS = [
-  {
-    icon: FaInstagram,
-    href: "/social/instagram",
-    label: "instagram" as const,
-    color: "hover:text-pink-500",
-  },
-  {
-    icon: FaYoutube,
-    href: "/social/youtube",
-    label: "youtube" as const,
-    color: "hover:text-red-500",
-  },
-  {
-    icon: FaTiktok,
-    href: "/social/tiktok",
-    label: "tiktok" as const,
-    color: "hover:text-stone-950 dark:hover:text-white",
-  },
-  {
-    icon: FaPinterestP,
-    href: "/social/pinterest",
-    label: "pinterest" as const,
-    color: "hover:text-red-500",
-  },
-  {
-    icon: FaXTwitter,
-    href: "/social/x",
-    label: "x" as const,
-    color: "hover:text-stone-950 dark:hover:text-white",
-  },
-];
 
 const LANGUAGE_OPTIONS = [
   { code: "en", label: "English" },
@@ -256,13 +216,6 @@ function Footer() {
                           <span className="relative">
                             {String(item)}
 
-                            {"hiringBadge" in column &&
-                              index === 3 && (
-                                <span className="ms-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
-                                  {String(column.hiringBadge)}
-                                </span>
-                              )}
-
                             <span className="absolute -bottom-0.5 start-0 h-px w-0 bg-orange-400 transition-all group-hover:w-full" />
                           </span>
                         </Link>
@@ -283,23 +236,6 @@ function Footer() {
           <p className="text-xs text-stone-500 dark:text-stone-500">
             © {new Date().getFullYear()} KinFeast. {t.legal.copyright}
           </p>
-
-          {/* Social links */}
-          <div className="flex items-center gap-2">
-            {SOCIAL_LINKS.map(
-              ({ icon: Icon, href, label, color }) => (
-                <Link
-                  key={label}
-                  to={href}
-                  aria-label={String(t.social[label as keyof typeof t.social])}
-                  title={String(t.social[label as keyof typeof t.social])}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 text-stone-500 transition-colors dark:bg-stone-800 dark:text-stone-400 ${color}`}
-                >
-                  <Icon size={15} />
-                </Link>
-              ),
-            )}
-          </div>
 
           {/* Made with care */}
           <p className="text-xs text-stone-500 dark:text-stone-500 lg:text-end">
