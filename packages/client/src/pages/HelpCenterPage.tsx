@@ -209,7 +209,7 @@ function HelpCenterPage() {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-6 py-3 font-bold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-500/20"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-700 px-6 py-3 font-bold text-white transition hover:bg-orange-800 focus:outline-none focus:ring-4 focus:ring-orange-500/20"
               >
                 <Search size={17} aria-hidden="true" />
                 {t.hero.searchButton}
@@ -245,7 +245,7 @@ function HelpCenterPage() {
       <section className="page-container py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 text-center">
-            <span className="mb-3 inline-flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-400">
+            <span className="mb-3 inline-flex items-center gap-2 text-sm font-bold text-orange-700 dark:text-orange-400">
               <BookOpen size={17} aria-hidden="true" />
               {isArabic ? "اعثر على ما تحتاجه" : "FIND WHAT YOU NEED"}
             </span>
@@ -319,7 +319,7 @@ function HelpCenterPage() {
           <div className="mx-auto max-w-4xl">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="mb-3 inline-flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-400">
+                <span className="mb-3 inline-flex items-center gap-2 text-sm font-bold text-orange-700 dark:text-orange-400">
                   <CircleHelp size={18} aria-hidden="true" />
                   {isArabic ? "الإجابات التي تبحث عنها" : "ANSWERS THAT HELP"}
                 </span>
@@ -350,7 +350,7 @@ function HelpCenterPage() {
                 aria-pressed={activeCategory === "all"}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   activeCategory === "all"
-                    ? "border-orange-600 bg-orange-600 text-white"
+                    ? "border-orange-700 bg-orange-700 text-white"
                     : "border-stone-200 bg-white text-stone-600 hover:border-orange-300 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
                 }`}
               >
@@ -367,7 +367,7 @@ function HelpCenterPage() {
                   aria-pressed={activeCategory === category.id}
                   className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                     activeCategory === category.id
-                      ? "border-orange-600 bg-orange-600 text-white"
+                      ? "border-orange-700 bg-orange-700 text-white"
                       : "border-stone-200 bg-white text-stone-600 hover:border-orange-300 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
                   }`}
                 >
@@ -483,7 +483,7 @@ function HelpCenterPage() {
                     runSearch("");
                     chooseCategory("all");
                   }}
-                  className="mt-6 rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-500/20"
+                  className="mt-6 rounded-xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800 focus:outline-none focus:ring-4 focus:ring-orange-500/20"
                 >
                   {t.faq.clearFilters}
                 </button>
