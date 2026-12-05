@@ -60,6 +60,12 @@ function Navbar() {
             { label: t.recipes, href: "/recipes" },
             { label: t.contact, href: "/contact" },
           ]
+        : user?.role === "employer"
+          ? [
+              { label: "Hiring", href: "/hiring" },
+              { label: "Careers", href: "/careers" },
+              { label: t.contact, href: "/contact" },
+            ]
         : [
             { label: t.dashboard, href: "/dashboard" },
             { label: t.recipes, href: "/recipes" },
