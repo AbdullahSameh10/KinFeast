@@ -22,6 +22,7 @@ import {
   persistRecipeFilters,
 } from "../../utils/recipesFiltersStorage";
 import { getRecipeCategoryName } from "../../utils/recipeCategoryTranslations";
+import { getCardImageSources } from "../../utils/cardImage";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1547592180-85f173990554?w=900&h=700&fit=crop";
@@ -185,12 +186,22 @@ function CategoriesSection() {
                 className="group relative min-h-64 overflow-hidden rounded-3xl text-start shadow-lg transition duration-500 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-stone-950"
               >
                 <img
-                  src={category.image_url || FALLBACK_IMAGE}
+                  {...getCardImageSources(category.image_url || FALLBACK_IMAGE)}
                   alt={getRecipeCategoryName(category, language)}
                   loading="lazy"
                   onError={(event) => {
-                    event.currentTarget.onerror = null;
-                    event.currentTarget.src = FALLBACK_IMAGE;
+                    const img = event.currentTarget;
+
+                    if (img.dataset.retried) return;
+                    img.dataset.retried = "1";
+
+                    if (img.src.includes("images.weserv.nl") && category.image_url) {
+                      img.srcset = "";
+                      img.src = category.image_url;
+                    } else {
+                      img.srcset = "";
+                      img.src = FALLBACK_IMAGE;
+                    }
                   }}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
                 />
