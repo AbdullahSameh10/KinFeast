@@ -100,17 +100,17 @@ function Footer() {
               <img
                 src={logoDark}
                 alt="KinFeast"
-                width={160}
-                height={42}
-                className="hidden dark:block"
+                width={320}
+                height={85}
+                className="hidden h-auto w-[160px] dark:block"
               />
 
               <img
                 src={logoLight}
                 alt="KinFeast"
-                width={160}
-                height={42}
-                className="block dark:hidden"
+                width={320}
+                height={90}
+                className="block h-auto w-[160px] dark:hidden"
               />
             </Link>
 
