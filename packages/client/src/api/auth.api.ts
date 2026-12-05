@@ -3,7 +3,15 @@ export interface RegisterData {
   name: string;
   email: string;
   password: string;
-  role: "user" | "chef";
+  role: "user" | "chef" | "employer";
+  employer?: {
+    orgName: string;
+    orgType: string;
+    city?: string;
+    country?: string;
+    website?: string;
+    description?: string;
+  };
   marketingSourceId: string;
   marketingOtherDetails?: string | null;
 }
@@ -15,7 +23,7 @@ export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: "user" | "chef" | "admin";
+  role: "user" | "chef" | "admin" | "employer";
   bio: string | null;
   profile_image: string | null;
   created_at: string;
