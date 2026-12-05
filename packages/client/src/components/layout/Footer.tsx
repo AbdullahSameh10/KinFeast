@@ -15,7 +15,9 @@ import {
 import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 
 import logoDark from "../../assets/logo (dark).webp";
+import logoDarkSm from "../../assets/logo (dark)-160.webp";
 import logoLight from "../../assets/logo (light).webp";
+import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
@@ -99,6 +101,8 @@ function Footer() {
             <Link to="/" className="inline-block">
               <img
                 src={logoDark}
+                srcSet={`${logoDarkSm} 160w, ${logoDark} 320w`}
+                sizes="160px"
                 alt="KinFeast"
                 width={320}
                 height={85}
@@ -107,6 +111,8 @@ function Footer() {
 
               <img
                 src={logoLight}
+                srcSet={`${logoLightSm} 160w, ${logoLight} 320w`}
+                sizes="160px"
                 alt="KinFeast"
                 width={320}
                 height={90}
