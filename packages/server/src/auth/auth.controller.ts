@@ -31,6 +31,7 @@ export const register = async (
       role,
       marketingSourceId,
       marketingOtherDetails,
+      employer,
     } = req.body as RegisterInput;
     if (!name || !email || !password || !role || !marketingSourceId) {
       res.status(400).json({
@@ -40,10 +41,10 @@ export const register = async (
       });
       return;
     }
-    if (role !== "user" && role !== "chef") {
+    if (role !== "user" && role !== "chef" && role !== "employer") {
       res.status(400).json({
         success: false,
-        message: "You can only register as a user or chef.",
+        message: "You can only register as a user, chef or employer.",
       });
       return;
     }
@@ -61,6 +62,7 @@ export const register = async (
       role,
       marketingSourceId,
       marketingOtherDetails,
+      employer,
     });
     res.status(201).json({
       success: true,
@@ -68,6 +70,13 @@ export const register = async (
       user,
     });
   } catch (error) {
+    if (error instanceof Error && error.message === "EMPLOYER_DETAILS_INVALID") {
+      res.status(400).json({
+        success: false,
+        message: "Organization name and type are required.",
+      });
+      return;
+    }
     if (error instanceof Error && error.message === "EMAIL_ALREADY_EXISTS") {
       res.status(409).json({
         success: false,
@@ -197,6 +206,5 @@ export const getAdminArea = async (
     message: `Admin area accessed by user ${req.user?.userId}.`,
   });
 };
-
 
 
