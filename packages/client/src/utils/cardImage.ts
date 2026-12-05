@@ -104,6 +104,37 @@ export function getCardImageSources(imageUrl: string): CardImageSources {
   }
 }
 
+/** Small square versions of a category image for the category tiles. */
+export function getTileImageSources(imageUrl: string): CardImageSources {
+  try {
+    const url = new URL(imageUrl);
+
+    if (url.hostname === "images.unsplash.com") {
+      return {
+        src: withSquareCrop(imageUrl, 256),
+        srcSet: TILE_WIDTHS.map(
+          (w) => `${withSquareCrop(imageUrl, w)} ${w}w`,
+        ).join(", "),
+        sizes: TILE_SIZES,
+      };
+    }
+
+    if (isProxyableRemoteUrl(url) && !blocksImageProxy(url)) {
+      return {
+        src: withProxySquare(imageUrl, 256),
+        srcSet: TILE_WIDTHS.map(
+          (w) => `${withProxySquare(imageUrl, w)} ${w}w`,
+        ).join(", "),
+        sizes: TILE_SIZES,
+      };
+    }
+
+    return { src: imageUrl };
+  } catch {
+    return { src: imageUrl };
+  }
+}
+
 /** Avatar images: request a smaller file from hosts that support size params. */
 export function getAvatarImageSrc(imageUrl: string, size: number): string {
   try {
