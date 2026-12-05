@@ -46,7 +46,8 @@ export const authenticateToken = (
       typeof decoded.userId !== "string" ||
       (decoded.role !== "user" &&
         decoded.role !== "chef" &&
-        decoded.role !== "admin") ||
+        decoded.role !== "admin" &&
+        decoded.role !== "employer") ||
       typeof decoded.iat !== "number" ||
       typeof decoded.exp !== "number"
     ) {
