@@ -33,3 +33,18 @@ export function getCardImageSources(imageUrl: string): CardImageSources {
     return { src: imageUrl };
   }
 }
+
+/** Avatar images: request a smaller file from hosts that support size params. */
+export function getAvatarImageSrc(imageUrl: string, size: number): string {
+  try {
+    const url = new URL(imageUrl);
+
+    if (url.hostname === "i.pravatar.cc") {
+      return `https://i.pravatar.cc/${size}${url.search}`;
+    }
+  } catch {
+    // fall through
+  }
+
+  return imageUrl;
+}
