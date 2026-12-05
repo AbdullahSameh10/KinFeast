@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { useTr } from "../../components/careers/ui";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -64,7 +65,10 @@ export default function RegisterPage() {
   const [step, setStep] = useState(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<"user" | "chef" | "">("");
+  const [role, setRole] = useState<"user" | "chef" | "employer" | "">("");
+  const { tr: trCareers } = useTr();
+  const [orgName, setOrgName] = useState("");
+  const [orgType, setOrgType] = useState("restaurant");
   const [marketingSourceId, setMarketingSourceId] = useState("");
   const [marketingOtherDetails, setMarketingOtherDetails] = useState("");
   const [password, setPassword] = useState("");
@@ -209,6 +213,10 @@ export default function RegisterPage() {
       return t.validation.experienceRequired;
     }
 
+    if (currentStep === 2 && role === "employer" && !orgName.trim()) {
+      return trCareers("Enter your organization name.", "اكتب اسم الجهة.");
+    }
+
     if (currentStep === 3) {
       if (!marketingSourceId) return t.validation.sourceRequired;
 
@@ -279,6 +287,10 @@ export default function RegisterPage() {
         email: email.trim(),
         password,
         role,
+        employer:
+          role === "employer"
+            ? { orgName: orgName.trim(), orgType }
+            : undefined,
         marketingSourceId: selectedSource.id,
         marketingOtherDetails:
           selectedSource.source_key === "other"
@@ -634,6 +646,59 @@ export default function RegisterPage() {
                           </span>
                         </span>
                       </button>
+
+                      <button
+                        type="button"
+                        aria-pressed={role === "employer"}
+                        onClick={() => {
+                          setRole("employer");
+                          setError("");
+                        }}
+                        className={`flex w-full items-start gap-4 rounded-2xl border p-5 text-start outline-none transition focus-visible:ring-4 focus-visible:ring-orange-500/10 ${
+                          role === "employer"
+                            ? "border-orange-400 bg-orange-50/80 dark:border-orange-500/70 dark:bg-orange-500/10"
+                            : "border-stone-200 bg-stone-50 hover:border-orange-300 hover:bg-orange-50/60 dark:border-stone-700 dark:bg-stone-950 dark:hover:border-orange-500/50 dark:hover:bg-orange-500/5"
+                        }`}
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="text-sm font-bold text-stone-900 dark:text-white">
+                            {trCareers(
+                              "I'm hiring for a restaurant, channel or brand",
+                              "بوظّف لمطعم أو قناة أو براند",
+                            )}
+                          </span>
+                          <span className="mt-1.5 block text-sm leading-6 text-stone-500 dark:text-stone-400">
+                            {trCareers(
+                              "Post jobs on KinFeast Careers and review chefs who apply.",
+                              "انشر وظايف على KinFeast Careers وراجع الشيفات اللي بتقدّم.",
+                            )}
+                          </span>
+                        </span>
+                      </button>
+
+                      {role === "employer" && (
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <input
+                            value={orgName}
+                            onChange={(e) => setOrgName(e.target.value)}
+                            maxLength={150}
+                            aria-label={trCareers("Organization name", "اسم الجهة")}
+                            placeholder={trCareers("Organization name", "اسم الجهة")}
+                            className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                          />
+                          <select
+                            value={orgType}
+                            onChange={(e) => setOrgType(e.target.value)}
+                            aria-label={trCareers("Type", "النوع")}
+                            className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                          >
+                            <option value="restaurant">{trCareers("Restaurant", "مطعم")}</option>
+                            <option value="cooking_channel">{trCareers("Cooking channel", "قناة طبخ")}</option>
+                            <option value="brand">{trCareers("Brand", "براند")}</option>
+                            <option value="other">{trCareers("Other", "أخرى")}</option>
+                          </select>
+                        </div>
+                      )}
                     </fieldset>
                   )}
 
