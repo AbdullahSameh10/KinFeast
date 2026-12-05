@@ -3,7 +3,7 @@ import type {
   Response,
 } from "express";
 
-import { getPublicChefs, getChefByUsername } from "./chef.service.js";
+import { getPublicChefs, getChefByUsername, getFeaturedChefs } from "./chef.service.js";
 
 export const getPublicChefsController = async (
   req: Request,
@@ -82,5 +82,17 @@ export const getChefByUsernameController = async (
       success: false,
       message: "Unable to load chef details.",
     });
+  }
+};
+
+export const getFeaturedChefsController = async (
+  _req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    res.status(200).json({ success: true, chefs: await getFeaturedChefs(10) });
+  } catch (error) {
+    console.error("Featured chefs error:", error);
+    res.status(500).json({ success: false, message: "Unable to load chefs." });
   }
 };
