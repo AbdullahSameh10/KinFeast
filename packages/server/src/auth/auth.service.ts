@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import pool from "../config/database.js";
 import type { RegisterInput, LoginInput } from "./auth.types.js";
+import { parseEmployerProfile } from "../careers/careers.service.js";
 export const registerUser = async (input: RegisterInput) => {
   const name = input.name.trim();
   const email = input.email.trim().toLowerCase();
@@ -73,6 +74,15 @@ export const registerUser = async (input: RegisterInput) => {
       [name, email, passwordHash, role],
     );
     const user = userResult.rows[0];
+    if (role === "employer") {
+      const p = parseEmployerProfile(input.employer ?? {});
+      await client.query(
+        `INSERT INTO employer_profiles
+           (user_id, org_name, org_type, city, country, website, description)
+         VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+        [user.id, p.orgName, p.orgType, p.city, p.country, p.website, p.description],
+      );
+    }
     await client.query(
       `
         INSERT INTO marketing_attributions (
