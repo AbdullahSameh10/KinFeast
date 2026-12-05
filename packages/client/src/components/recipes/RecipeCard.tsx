@@ -107,7 +107,17 @@ function RecipeCard({ recipe }: RecipeCardProps) {
             alt={recipe.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            onError={() => setImageFailed(true)}
+            onError={(event) => {
+              const img = event.currentTarget;
+
+              if (img.src.includes("images.weserv.nl") && recipe.recipe_image) {
+                img.srcset = "";
+                img.src = recipe.recipe_image;
+                return;
+              }
+
+              setImageFailed(true);
+            }}
           />
         ) : (
           <div
