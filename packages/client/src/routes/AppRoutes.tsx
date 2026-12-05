@@ -5,6 +5,7 @@ import AppShell from "../components/layout/AppShell";
 import GuestRoute from "./GuestRoute";
 import RootRoute from "./RootRoute";
 import RoleRoute from "./RoleRoute";
+import ProtectedRoute from "./ProtectedRoute";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 
 // Admin pages
@@ -25,6 +26,21 @@ const AdminRecipesPage = lazy(
 );
 const AdminUsersPage = lazy(
   () => import("../pages/Admin/AdminUsersPage"),
+);
+
+// Careers pages
+const CareersPage = lazy(() => import("../pages/Careers/CareersPage"));
+const CareerDetailPage = lazy(
+  () => import("../pages/Careers/CareerDetailPage"),
+);
+const HiringPage = lazy(() => import("../pages/Careers/HiringPage"));
+const JobFormPage = lazy(() => import("../pages/Careers/JobFormPage"));
+const ApplicantsPage = lazy(() => import("../pages/Careers/ApplicantsPage"));
+const MyApplicationsPage = lazy(
+  () => import("../pages/Careers/MyApplicationsPage"),
+);
+const AdminEmployersPage = lazy(
+  () => import("../pages/Admin/AdminEmployersPage"),
 );
 
 // Authentication pages
@@ -261,9 +277,55 @@ function AppRoutes() {
             element={<DevelopmentPage />}
           />
 
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/careers/:slug" element={<CareerDetailPage />} />
           <Route
-            path="/careers"
-            element={<DevelopmentPage />}
+            path="/hiring"
+            element={
+              <ProtectedRoute>
+                <HiringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/hiring/jobs/new"
+            element={
+              <ProtectedRoute>
+                <JobFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/hiring/jobs/:id/edit"
+            element={
+              <ProtectedRoute>
+                <JobFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/hiring/jobs/:id/applicants"
+            element={
+              <ProtectedRoute>
+                <ApplicantsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/my-applications"
+            element={
+              <ProtectedRoute>
+                <MyApplicationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/employers"
+            element={
+              <RoleRoute allowedRole="admin">
+                <AdminEmployersPage />
+              </RoleRoute>
+            }
           />
 
           <Route
