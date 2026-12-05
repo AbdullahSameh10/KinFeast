@@ -21,6 +21,7 @@ import {
 import Pagination from "../components/ui/Pagination";
 import { getRecipeCategoryName } from "../utils/recipeCategoryTranslations";
 import { matchesRecipeCategorySearch } from "../utils/recipeCategorySearch";
+import { getCardImageSources } from "../utils/cardImage";
 
 const FALLBACK_CATEGORY_IMAGE =
   "https://images.unsplash.com/photo-1547592180-85f173990554?w=900&h=700&fit=crop";
@@ -318,7 +319,9 @@ function CategoriesPage() {
                 >
                   <div className="relative aspect-square w-32 shrink-0 overflow-hidden bg-stone-200 dark:bg-stone-800 sm:w-36">
                     <img
-                      src={category.image_url || FALLBACK_CATEGORY_IMAGE}
+                      {...getCardImageSources(
+                        category.image_url || FALLBACK_CATEGORY_IMAGE,
+                      )}
                       alt={`${getRecipeCategoryName(category, language)} — ${t.card.imageAlt}`}
                       loading="lazy"
                       onError={(event) => {
