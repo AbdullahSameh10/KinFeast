@@ -55,8 +55,8 @@ export default function HeroSection() {
           <img
             src={heroIllustration}
             alt={t.imageAlt}
-            width={1070}
-            height={1024}
+            width={800}
+            height={765}
             fetchPriority="high"
             loading="eager"
             decoding="async"
