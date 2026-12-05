@@ -28,7 +28,17 @@ export function RecipeHero({ image, title, categoryName }: RecipeHeroProps) {
             loading="eager"
             decoding="async"
             className="block h-full w-full object-cover"
-            onError={() => setFailed(true)}
+            onError={(event) => {
+              const img = event.currentTarget;
+
+              if (img.src.includes("images.weserv.nl") && image) {
+                img.srcset = "";
+                img.src = image;
+                return;
+              }
+
+              setFailed(true);
+            }}
           />
         ) : (
           <div
