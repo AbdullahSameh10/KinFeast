@@ -71,9 +71,6 @@ const ContactPage = lazy(() => import("../pages/ContactPage"));
 const CategoriesPage = lazy(
   () => import("../pages/CategoriesPage"),
 );
-const DevelopmentPage = lazy(
-  () => import("../pages/DevelopmentPage"),
-);
 const UserDashboardPage = lazy(
   () => import("../pages/User/UserDashboardPage"),
 );
@@ -365,31 +362,6 @@ function AppRoutes() {
           <Route
             path="/community-guidelines"
             element={<CommunityGuidelinesPage />}
-          />
-
-          <Route
-            path="/social/instagram"
-            element={<DevelopmentPage />}
-          />
-
-          <Route
-            path="/social/youtube"
-            element={<DevelopmentPage />}
-          />
-
-          <Route
-            path="/social/tiktok"
-            element={<DevelopmentPage />}
-          />
-
-          <Route
-            path="/social/pinterest"
-            element={<DevelopmentPage />}
-          />
-
-          <Route
-            path="/social/x"
-            element={<DevelopmentPage />}
           />
 
           <Route path="*" element={<NotFoundPage />} />

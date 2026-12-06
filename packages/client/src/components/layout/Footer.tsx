@@ -14,6 +14,11 @@ import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
+import { subscribeToNewsletter } from "../../api/newsletter.api";
+
+// Same rule the newsletter endpoint applies, so the client never sends an
+// address the server is certain to reject.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LANGUAGE_OPTIONS = [
   { code: "en", label: "English" },
@@ -22,24 +27,60 @@ const LANGUAGE_OPTIONS = [
 
 function Footer() {
   const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
+    "idle",
+  );
+  const [feedback, setFeedback] = useState("");
 
   const { language, setLanguage } = useLanguage();
   const t = translations[language].footer;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!email) {
+    const trimmed = email.trim();
+
+    if (!trimmed || status === "loading") {
       return;
     }
 
-    setIsSubmitted(true);
-    setEmail("");
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      setStatus("error");
+      setFeedback(t.newsletter.invalid);
+      return;
+    }
 
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 3000);
+    setStatus("loading");
+    setFeedback("");
+
+    try {
+      const result = await subscribeToNewsletter(trimmed);
+
+      if (!result.success) {
+        setStatus("error");
+        setFeedback(result.message || t.newsletter.error);
+        return;
+      }
+
+      setStatus("done");
+      setFeedback(
+        result.alreadySubscribed
+          ? t.newsletter.alreadySubscribed
+          : t.newsletter.thanks,
+      );
+      setEmail("");
+    } catch (err) {
+      // A rejected address is the visitor's input, not a failed save.
+      const responseStatus =
+        typeof err === "object" && err !== null
+          ? (err as { response?: { status?: number } }).response?.status
+          : undefined;
+
+      setStatus("error");
+      setFeedback(
+        responseStatus === 400 ? t.newsletter.invalid : t.newsletter.error,
+      );
+    }
   };
 
   const columnEntries = [
@@ -140,7 +181,8 @@ function Footer() {
                 <button
                   type="submit"
                   aria-label={t.newsletter.subscribe}
-                  className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white transition-all hover:bg-orange-800 active:scale-95"
+                  disabled={status === "loading"}
+                  className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white transition-all hover:bg-orange-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <ArrowRight
                     size={17}
@@ -149,10 +191,23 @@ function Footer() {
                 </button>
               </div>
 
-              {isSubmitted && (
-                <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  {t.newsletter.thanks}
+              {(status === "done" || status === "error") && feedback && (
+                <p
+                  role="status"
+                  className={
+                    status === "done"
+                      ? "mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                      : "mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-700 dark:text-rose-400"
+                  }
+                >
+                  <span
+                    className={
+                      status === "done"
+                        ? "inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"
+                        : "inline-block h-1.5 w-1.5 rounded-full bg-rose-500"
+                    }
+                  />
+                  {feedback}
                 </p>
               )}
             </form>

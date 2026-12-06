@@ -763,6 +763,7 @@ export const searchRecipesByIngredients = async (
           r.id,
           r.author_id,
           u.name,
+          u.username,
           r.slug,
           r.title,
           r.description,

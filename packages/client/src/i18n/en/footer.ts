@@ -101,6 +101,9 @@
     placeholder: "Your email",
     subscribe: "Subscribe",
     thanks: "Thanks for subscribing!",
+    alreadySubscribed: "You are already on the list.",
+    error: "We couldn't save your email. Please try again.",
+    invalid: "Please enter a valid email address.",
     disclaimer: "No spam. Unsubscribe anytime.",
   },
 
@@ -116,13 +119,6 @@
     address: "Alexandria, Egypt",
   },
 
-  social: {
-    instagram: "Instagram",
-    youtube: "YouTube",
-    tiktok: "TikTok",
-    pinterest: "Pinterest",
-    x: "X",
-  },
 
   legal: {
     copyright: "All rights reserved.",

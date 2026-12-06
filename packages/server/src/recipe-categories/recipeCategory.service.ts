@@ -10,7 +10,7 @@ export const getAllRecipeCategories = async () => {
       rc.created_at,
       COUNT(r.id)::INTEGER AS recipe_count
     FROM recipe_categories rc
-    LEFT JOIN recipes r
+    INNER JOIN recipes r
       ON r.category_id = rc.id
       AND r.status = 'published'
     GROUP BY

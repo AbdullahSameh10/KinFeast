@@ -3,6 +3,8 @@
   title: "Trending recipes",
   description:
     "See what the KinFeast community is cooking, saving, rating, and loving right now.",
+  resultsSubtitle:
+    "Ranked by what the community is cooking, saving and reviewing right now.",
 
   stats: {
     views: "views",

@@ -106,16 +106,27 @@ function CookWithWhatYouHavePage() {
   ] as const;
 
   const addIngredient = (value: string) => {
-    const ingredient = value.trim();
+    // "chicken, garlic, rice" is three ingredients, not one. Same comma rule
+    // the URL parameter is parsed with above.
+    const additions = value
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
 
-    if (!ingredient) return;
+    if (additions.length === 0) return;
 
     setDraftIngredients((current) => {
-      const alreadyExists = current.some(
-        (item) => item.toLowerCase() === ingredient.toLowerCase(),
-      );
+      const next = [...current];
 
-      return alreadyExists ? current : [...current, ingredient];
+      additions.forEach((ingredient) => {
+        const alreadyExists = next.some(
+          (item) => item.toLowerCase() === ingredient.toLowerCase(),
+        );
+
+        if (!alreadyExists) next.push(ingredient);
+      });
+
+      return next;
     });
 
     setIngredientInput("");

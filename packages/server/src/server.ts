@@ -20,6 +20,7 @@ import uploadRoutes from "./uploads/upload.routes.js";
 import chefRoutes from "./chefs/chef.routes.js";
 import contactRoutes from "./contact/contact.routes.js";
 import careersRoutes from "./careers/careers.routes.js";
+import newsletterRoutes from "./newsletter/newsletter.routes.js";
 
 dotenv.config();
 const app = express();
@@ -46,6 +47,7 @@ app.use("/api/uploads", uploadRoutes);
 app.use("/api/chefs", chefRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/careers", careersRoutes);
+app.use("/api/newsletter", newsletterRoutes);
 
 const PORT = Number(process.env.PORT) || 5000;
 

@@ -56,7 +56,7 @@ export default function RegisterPage() {
   useDocumentTitle("Register");
 
   const navigate = useNavigate();
-  const { register } = useAuth();
+  const { register, login } = useAuth();
   const { language } = useLanguage();
 
   const t = translations[language].auth.register;
@@ -297,6 +297,15 @@ export default function RegisterPage() {
             ? marketingOtherDetails.trim()
             : null,
       });
+
+      // Open the session right away so a new account is signed in, exactly
+      // the way the login form leaves it. If that call fails, the welcome
+      // screen still offers a manual sign in.
+      try {
+        await login({ email: email.trim(), password });
+      } catch {
+        // Ignore: the welcome screen sends them to the login form instead.
+      }
 
       setIsSuccess(true);
     } catch (err) {

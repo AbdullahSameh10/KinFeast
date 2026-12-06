@@ -196,7 +196,7 @@ function TrendingPage() {
                 </p>
 
                 <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-                  {t.loading.description}
+                  {t.resultsSubtitle}
                 </p>
               </div>
 
