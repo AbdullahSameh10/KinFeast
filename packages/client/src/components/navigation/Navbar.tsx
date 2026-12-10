@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+﻿import { Link, useLocation } from "react-router-dom";
 import {
   Globe2,
   LogOut,
@@ -33,6 +33,18 @@ function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
 
   const t = translations[language].navbar;
+
+  const location = useLocation();
+
+  // A nav item is current when the URL is that page or lives under it, so
+  // /recipes/beef-stew still marks Recipes. The longest match wins, which
+  // keeps /admin/users from also lighting up /admin.
+  const isCurrentPage = (href: string) =>
+    href === "/"
+      ? location.pathname === "/"
+      : location.pathname === href ||
+        location.pathname.startsWith(`${href}/`);
+
 
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -72,6 +84,20 @@ function Navbar() {
             { label: t.chefs, href: "/chefs" },
             { label: t.contact, href: "/contact" },
           ];
+
+  const currentHref = navigation.reduce<string | null>((best, navItem) => {
+    if (!isCurrentPage(navItem.href)) return best;
+    return !best || navItem.href.length > best.length ? navItem.href : best;
+  }, null);
+
+  // The mobile drawer always lists the public pages, whatever the role.
+  const mobileNavigation = [
+    { label: t.discover, href: "/" },
+    { label: t.recipes, href: "/recipes" },
+    { label: t.chefs, href: "/chefs" },
+    { label: t.about, href: "/about" },
+    { label: t.contact, href: "/contact" },
+  ];
 
   const handleLanguageChange = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
@@ -175,15 +201,31 @@ function Navbar() {
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 md:flex">
-          {navigation.map((navItem) => (
-            <Link
-              key={navItem.href}
-              to={navItem.href}
-              className="text-sm font-medium text-stone-700 transition-colors duration-300 hover:text-orange-500 dark:text-stone-200 dark:hover:text-orange-500"
-            >
-              {navItem.label}
-            </Link>
-          ))}
+          {navigation.map((navItem) => {
+            const isCurrent = navItem.href === currentHref;
+
+            return (
+              <Link
+                key={navItem.href}
+                to={navItem.href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={`relative text-sm transition-colors duration-300 ${
+                  isCurrent
+                    ? "font-semibold text-orange-800 dark:text-orange-400"
+                    : "font-medium text-stone-700 hover:text-orange-500 dark:text-stone-200 dark:hover:text-orange-500"
+                }`}
+              >
+                {navItem.label}
+
+                {isCurrent && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-2 h-0.5 rounded-full bg-orange-700 dark:bg-orange-400"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Right Side Actions */}
@@ -480,50 +522,33 @@ function Navbar() {
             )}
             {/* Navigation Links */}
             <div className="flex flex-col gap-2">
-              <Link
-                to="/"
-                onClick={closeMobileMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="rounded-2xl px-4 py-4 text-base font-medium text-stone-700 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-500 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
-              >
-                {t.discover}
-              </Link>
+              {mobileNavigation.map((navItem) => {
+                const isCurrent = isCurrentPage(navItem.href);
 
-              <Link
-                to="/recipes"
-                onClick={closeMobileMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="rounded-2xl px-4 py-4 text-base font-medium text-stone-700 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-500 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
-              >
-                {t.recipes}
-              </Link>
+                return (
+                  <Link
+                    key={navItem.href}
+                    to={navItem.href}
+                    onClick={closeMobileMenu}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`flex items-center justify-between rounded-2xl px-4 py-4 text-base transition-all duration-200 ${
+                      isCurrent
+                        ? "bg-orange-500/10 font-semibold text-orange-800 dark:bg-orange-400/10 dark:text-orange-400"
+                        : "font-medium text-stone-700 hover:bg-orange-800 hover:text-orange-900 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
+                    }`}
+                  >
+                    <span>{navItem.label}</span>
 
-              <Link
-                to="/chefs"
-                onClick={closeMobileMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="rounded-2xl px-4 py-4 text-base font-medium text-stone-700 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-500 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
-              >
-                {t.chefs}
-              </Link>
-
-              <Link
-                to="/about"
-                onClick={closeMobileMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="rounded-2xl px-4 py-4 text-base font-medium text-stone-700 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-500 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
-              >
-                {t.about}
-              </Link>
-              
-              <Link
-                to="/contact"
-                onClick={closeMobileMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="rounded-2xl px-4 py-4 text-base font-medium text-stone-700 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-500 dark:text-stone-200 dark:hover:bg-orange-400/10 dark:hover:text-orange-400"
-              >
-                {t.contact}
-              </Link>
+                    {isCurrent && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-orange-700 dark:bg-orange-400"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
             </div>
             {/* Divider */}
             <div className="my-6 border-t border-stone-200 dark:border-stone-800" />
