@@ -119,3 +119,59 @@
 .dark .dashboard-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgb(87 83 78);
 }
+
+/* Brand scrollbar for the page itself. Desktop pointers only: phones and
+   tablets keep their own overlay scrollbars, which this would only fight.
+   Two branches because Chrome ignores ::-webkit-scrollbar once the standard
+   scrollbar-width / scrollbar-color properties are set. */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: rgb(245 245 244); /* stone-100 */
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background-color: rgb(234 88 12); /* orange-600 */
+      border: 3px solid rgb(245 245 244);
+      border-radius: 9999px;
+      background-clip: padding-box;
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background-color: rgb(194 65 12); /* orange-700 */
+    }
+
+    html::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    html.dark::-webkit-scrollbar-track {
+      background: rgb(28 25 23); /* stone-900 */
+    }
+
+    html.dark::-webkit-scrollbar-thumb {
+      background-color: rgb(249 115 22); /* orange-500 */
+      border-color: rgb(28 25 23);
+    }
+
+    html.dark::-webkit-scrollbar-thumb:hover {
+      background-color: rgb(234 88 12);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(234 88 12) rgb(245 245 244);
+    }
+
+    html.dark {
+      scrollbar-color: rgb(249 115 22) rgb(28 25 23);
+    }
+  }
+}
