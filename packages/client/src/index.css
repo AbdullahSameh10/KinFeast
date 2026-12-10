@@ -132,18 +132,18 @@
     }
 
     html::-webkit-scrollbar-track {
-      background: rgb(245 245 244); /* stone-100 */
+      background: rgb(250 250 249); /* stone-50, the navbar background */
     }
 
     html::-webkit-scrollbar-thumb {
-      background-color: rgb(234 88 12); /* orange-600 */
-      border: 3px solid rgb(245 245 244);
+      background-color: rgb(154 52 18); /* orange-800, the active nav link */
+      border: 3px solid rgb(250 250 249);
       border-radius: 9999px;
       background-clip: padding-box;
     }
 
     html::-webkit-scrollbar-thumb:hover {
-      background-color: rgb(194 65 12); /* orange-700 */
+      background-color: rgb(124 45 18); /* orange-900 */
     }
 
     html::-webkit-scrollbar-corner {
@@ -151,27 +151,27 @@
     }
 
     html.dark::-webkit-scrollbar-track {
-      background: rgb(28 25 23); /* stone-900 */
+      background: rgb(12 10 9); /* stone-950, the navbar background */
     }
 
     html.dark::-webkit-scrollbar-thumb {
-      background-color: rgb(249 115 22); /* orange-500 */
-      border-color: rgb(28 25 23);
+      background-color: rgb(251 146 60); /* orange-400, the active nav link */
+      border-color: rgb(12 10 9);
     }
 
     html.dark::-webkit-scrollbar-thumb:hover {
-      background-color: rgb(234 88 12);
+      background-color: rgb(253 186 116); /* orange-300 */
     }
   }
 
   @supports not selector(::-webkit-scrollbar) {
     html {
       scrollbar-width: thin;
-      scrollbar-color: rgb(234 88 12) rgb(245 245 244);
+      scrollbar-color: rgb(154 52 18) rgb(250 250 249);
     }
 
     html.dark {
-      scrollbar-color: rgb(249 115 22) rgb(28 25 23);
+      scrollbar-color: rgb(251 146 60) rgb(12 10 9);
     }
   }
 }
