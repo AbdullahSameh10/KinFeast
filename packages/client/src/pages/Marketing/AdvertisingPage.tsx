@@ -75,5 +75,5 @@ const ar: MarketingContent = {
 };
 
 export default function AdvertisingPage() {
-  return <MarketingPage icon={Megaphone} content={{ en, ar }} />;
+  return <MarketingPage icon={Megaphone} content={{ en, ar }} backTo="/business" />;
 }

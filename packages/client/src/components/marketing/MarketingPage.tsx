@@ -36,18 +36,22 @@ export interface MarketingContent {
 interface MarketingPageProps {
   icon: LucideIcon;
   content: { en: MarketingContent; ar: MarketingContent };
+  /** When set, a breadcrumb back to this path is shown above the hero. */
+  backTo?: string;
   children?: React.ReactNode;
 }
 
 function MarketingPage({
   icon: HeroIcon,
   content,
+  backTo,
   children,
 }: MarketingPageProps) {
   const { language } = useLanguage();
   const isArabic = language === "ar";
   const t = content[language];
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
+  const BackArrow = isArabic ? ArrowRight : ArrowLeft;
 
   useDocumentTitle(t.docTitle);
 
@@ -71,6 +75,20 @@ function MarketingPage({
 
         <div className="page-container py-16 sm:py-24">
           <div className="mx-auto max-w-4xl text-center">
+            {backTo && (
+              <div className="mb-7">
+                <Link
+                  to={backTo}
+                  className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/80 px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-orange-300 hover:text-orange-800 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-300 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+                >
+                  <BackArrow size={14} aria-hidden="true" />
+                  {isArabic
+                    ? "رجوع إلى KinFeast Business"
+                    : "Back to KinFeast Business"}
+                </Link>
+              </div>
+            )}
+
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider text-orange-700 shadow-sm dark:border-orange-900 dark:bg-stone-900/80 dark:text-orange-300">
               <HeroIcon size={15} />
               {t.badge}

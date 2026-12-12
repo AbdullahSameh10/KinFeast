@@ -75,5 +75,5 @@ const ar: MarketingContent = {
 };
 
 export default function RestaurantsPage() {
-  return <MarketingPage icon={Store} content={{ en, ar }} />;
+  return <MarketingPage icon={Store} content={{ en, ar }} backTo="/business" />;
 }

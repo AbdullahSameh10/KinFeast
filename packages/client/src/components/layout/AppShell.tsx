@@ -1,6 +1,8 @@
 import { Suspense, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 
 import AdminShell from "./AdminShell";
+import BusinessShell from "../business/BusinessShell";
 import Footer from "./Footer";
 import Navbar from "../navigation/Navbar";
 
@@ -27,6 +29,16 @@ function RouteLoadingFallback() {
 
 function AppShell({ children }: AppShellProps) {
   const { user, isLoading } = useAuth();
+  const location = useLocation();
+
+  // The business section is its own site: own header, own nav, own footer.
+  const isBusinessSection =
+    location.pathname === "/business" ||
+    location.pathname.startsWith("/business/");
+
+  if (isBusinessSection) {
+    return <BusinessShell>{children}</BusinessShell>;
+  }
 
   if (!isLoading && user?.role === "admin") {
     return <AdminShell>{children}</AdminShell>;

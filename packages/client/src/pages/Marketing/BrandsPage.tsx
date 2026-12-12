@@ -75,5 +75,5 @@ const ar: MarketingContent = {
 };
 
 export default function BrandsPage() {
-  return <MarketingPage icon={Package} content={{ en, ar }} />;
+  return <MarketingPage icon={Package} content={{ en, ar }} backTo="/business" />;
 }
