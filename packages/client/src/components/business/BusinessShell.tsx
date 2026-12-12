@@ -2,8 +2,17 @@ import { ArrowLeft, ArrowRight, Globe2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import logoLight from "../../assets/business logo (light).webp";
-import logoDark from "../../assets/business logo (dark).webp";
+import logoDark1x from "../../assets/business-logo-dark-148.webp";
+import logoDark2x from "../../assets/business-logo-dark-296.webp";
+import logoDark3x from "../../assets/business-logo-dark-444.webp";
+import logoLight1x from "../../assets/business-logo-light-148.webp";
+import logoLight2x from "../../assets/business-logo-light-296.webp";
+import logoLight3x from "../../assets/business-logo-light-444.webp";
+
+// The lockup is always drawn 148px wide, so the browser picks the smallest file
+// that still covers the screen's pixel density instead of pulling 800px down.
+const lightSrcSet = `${logoLight1x} 148w, ${logoLight2x} 296w, ${logoLight3x} 444w`;
+const darkSrcSet = `${logoDark1x} 148w, ${logoDark2x} 296w, ${logoDark3x} 444w`;
 import { useLanguage } from "../../hooks/useLanguage";
 
 const sections = [
@@ -43,18 +52,22 @@ function BusinessShell({ children }: BusinessShellProps) {
         <div className="page-container flex h-24 items-center justify-between gap-6">
           <Link to="/business" className="shrink-0" aria-label="KinFeast Business">
             <img
-              src={logoDark}
+              src={logoDark2x}
+              srcSet={darkSrcSet}
+              sizes="148px"
               alt="KinFeast Business"
-              width={800}
-              height={290}
+              width={444}
+              height={161}
               className="hidden h-auto w-[148px] dark:block"
             />
 
             <img
-              src={logoLight}
+              src={logoLight2x}
+              srcSet={lightSrcSet}
+              sizes="148px"
               alt="KinFeast Business"
-              width={800}
-              height={302}
+              width={444}
+              height={168}
               className="block h-auto w-[148px] dark:hidden"
             />
           </Link>
