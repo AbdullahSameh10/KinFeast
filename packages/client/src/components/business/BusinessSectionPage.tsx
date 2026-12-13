@@ -21,6 +21,8 @@ export interface BusinessSectionContent {
   secondary?: BusinessLink;
   /** Shown under the secondary link, e.g. what an account is needed for. */
   secondaryNote?: string;
+  /** How fast we answer a contact request. Sits under both contact buttons. */
+  replyNote?: string;
   stepsTitle: string;
   steps: { title: string; description: string }[];
   includedTitle: string;
@@ -105,6 +107,12 @@ function BusinessSectionPage({ icon: EyebrowIcon, content }: BusinessSectionPage
 
                 <Arrow size={16} aria-hidden="true" />
               </Link>
+
+              {t.replyNote && (
+                <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                  {t.replyNote}
+                </p>
+              )}
 
               {t.secondary && (
                 <Link
@@ -227,6 +235,12 @@ function BusinessSectionPage({ icon: EyebrowIcon, content }: BusinessSectionPage
 
             <Arrow size={16} aria-hidden="true" />
           </Link>
+
+          {t.replyNote && (
+            <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
+              {t.replyNote}
+            </p>
+          )}
         </div>
       </section>
     </div>

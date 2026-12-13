@@ -12,6 +12,7 @@ const en: BusinessSectionContent = {
     "We agree the shape of the collaboration: recipes cooked by KinFeast chefs with your product, content from creators, or both.",
   primary: { label: "Talk to us", to: "/contact?subject=Brands" },
   secondary: { label: "How the creator program works", to: "/creator-program" },
+  replyNote: "We reply within 48 hours.",
   stepsTitle: "How we work together",
   steps: [
     {
@@ -91,6 +92,7 @@ const ar: BusinessSectionContent = {
     "نتفق معك على شكل التعاون: وصفات يطبخها طهاة KinFeast بمنتجك، أو محتوى من صنّاع المحتوى، أو الاثنان معاً.",
   primary: { label: "تحدث إلينا", to: "/contact?subject=Brands" },
   secondary: { label: "كيف يعمل برنامج صنّاع المحتوى", to: "/creator-program" },
+  replyNote: "نرد خلال 48 ساعة.",
   stepsTitle: "كيف نعمل معاً",
   steps: [
     {

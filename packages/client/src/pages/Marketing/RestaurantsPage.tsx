@@ -14,6 +14,7 @@ const en: BusinessSectionContent = {
   secondary: { label: "See the chefs you would hire", to: "/chefs" },
   secondaryNote:
     "Posting a job needs a free account and a short approval from us. Looking at chefs needs neither.",
+  replyNote: "We reply within 48 hours.",
   stepsTitle: "How we work together",
   steps: [
     {
@@ -95,6 +96,7 @@ const ar: BusinessSectionContent = {
   secondary: { label: "شاهد الطهاة الذين ستوظفهم", to: "/chefs" },
   secondaryNote:
     "نشر وظيفة يحتاج حساباً مجانياً وموافقة قصيرة منّا. ومشاهدة الطهاة لا تحتاج شيئاً.",
+  replyNote: "نرد خلال 48 ساعة.",
   stepsTitle: "كيف نعمل معاً",
   steps: [
     {

@@ -39,6 +39,7 @@ const copy = {
     closingText:
       "Tell us what your business does and we will point you to the right section, or suggest something in between.",
     closingCta: "Talk to us",
+    closingNote: "We reply within 48 hours.",
   },
   ar: {
     docTitle: "KinFeast Business",
@@ -74,6 +75,7 @@ const copy = {
     closingText:
       "أخبرنا بما يعمل به نشاطك، وسنوجهك إلى القسم المناسب أو نقترح صيغة بين الأقسام.",
     closingCta: "تواصل معنا",
+    closingNote: "نرد خلال 48 ساعة.",
   },
 };
 
@@ -172,6 +174,10 @@ function BusinessHomePage() {
 
             <Arrow size={16} aria-hidden="true" />
           </Link>
+
+          <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
+            {t.closingNote}
+          </p>
         </div>
       </section>
     </div>

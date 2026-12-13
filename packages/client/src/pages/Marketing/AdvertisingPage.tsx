@@ -12,6 +12,7 @@ const en: BusinessSectionContent = {
     "We do not sell ready-made ad slots in bulk. We agree a format that fits the platform, and put in writing what you get before you pay.",
   primary: { label: "Talk to us", to: "/contact?subject=Advertising" },
   secondary: { label: "Read about partnerships", to: "/partner-with-us" },
+  replyNote: "We reply within 48 hours.",
   stepsTitle: "How we work together",
   steps: [
     {
@@ -91,6 +92,7 @@ const ar: BusinessSectionContent = {
     "لا نبيع مساحات جاهزة بالجملة. نتفق معك على شكل إعلاني يناسب المنصة، ونكتب ما ستحصل عليه قبل أن تدفع.",
   primary: { label: "تحدث إلينا", to: "/contact?subject=Advertising" },
   secondary: { label: "اقرأ عن الشراكات", to: "/partner-with-us" },
+  replyNote: "نرد خلال 48 ساعة.",
   stepsTitle: "كيف نعمل معاً",
   steps: [
     {
