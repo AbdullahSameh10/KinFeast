@@ -240,6 +240,7 @@ export const updateMe = async (
       name: body.name as string | undefined,
       bio: body.bio as string | null | undefined,
       profile_image: body.profile_image as string | null | undefined,
+      country: body.country as string | null | undefined,
       currentPassword: body.currentPassword as string | undefined,
       newPassword: body.newPassword as string | undefined,
     });
