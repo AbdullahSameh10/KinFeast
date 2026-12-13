@@ -26,6 +26,8 @@ import {
 import { FaInstagram } from "react-icons/fa";
 
 import { useCallback, useEffect, useState } from "react";
+
+import { recordChefProfileView } from "../../api/analytics.api";
 import { Link, useParams } from "react-router-dom";
 
 import {
@@ -121,6 +123,12 @@ function ChefDetailsPage() {
 
       const result = await getChefByUsername(username);
       setChef(result);
+
+      if (String(user?.id ?? "") !== String(result.id)) {
+        void recordChefProfileView(username).catch(() => {
+          // A missed view count should never break the page.
+        });
+      }
 
       if (
         isAuthenticated &&

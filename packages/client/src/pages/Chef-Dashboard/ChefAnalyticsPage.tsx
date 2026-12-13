@@ -1,0 +1,309 @@
+import {
+  BookOpen,
+  ChefHat,
+  Eye,
+  Heart,
+  LoaderCircle,
+  MessageSquare,
+  Star,
+  Users,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+import {
+  getChefAnalytics,
+  type ChefAnalytics,
+  type ChefAnalyticsPoint,
+} from "../../api/analytics.api";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+
+const numberFormat = new Intl.NumberFormat("en");
+
+const shortDay = (day: string) => {
+  const date = new Date(`${day}T00:00:00`);
+
+  return date.toLocaleDateString("en", { month: "short", day: "numeric" });
+};
+
+function BarSeries({
+  points,
+  label,
+}: {
+  points: ChefAnalyticsPoint[];
+  label: string;
+}) {
+  const max = Math.max(1, ...points.map((point) => point.total));
+  const last = points.slice(-14);
+
+  return (
+    <div>
+      <div className="flex items-end justify-between">
+        <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
+          {label}
+        </p>
+
+        <p className="text-xs text-stone-500 dark:text-stone-400">
+          {numberFormat.format(
+            points.reduce((total, point) => total + point.total, 0),
+          )}{" "}
+          in the last 30 days
+        </p>
+      </div>
+
+      <div className="mt-4 flex h-32 items-end gap-1.5">
+        {last.map((point) => (
+          <div
+            key={point.day}
+            className="group flex flex-1 flex-col items-center justify-end"
+            title={`${shortDay(point.day)}: ${point.total}`}
+          >
+            <div
+              className="w-full rounded-t-md bg-orange-500/80 transition group-hover:bg-orange-600"
+              style={{
+                height: `${Math.max(3, (point.total / max) * 100)}%`,
+              }}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-2 flex justify-between text-[11px] text-stone-400 dark:text-stone-500">
+        <span>{last.length ? shortDay(last[0].day) : ""}</span>
+        <span>{last.length ? shortDay(last[last.length - 1].day) : ""}</span>
+      </div>
+    </div>
+  );
+}
+
+function ChefAnalyticsPage() {
+  useDocumentTitle("Analytics");
+
+  const [analytics, setAnalytics] = useState<ChefAnalytics | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+
+    let active = true;
+
+    getChefAnalytics()
+      .then((result) => {
+        if (active) setAnalytics(result);
+      })
+      .catch(() => {
+        if (active) setError("We couldn't load your analytics. Try again.");
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const totals = analytics?.totals;
+
+  const stats = [
+    {
+      label: "Profile views",
+      value: totals?.profile_views ?? 0,
+      hint: `${numberFormat.format(totals?.profile_views_30d ?? 0)} in the last 30 days`,
+      icon: Eye,
+    },
+    {
+      label: "Followers",
+      value: totals?.followers ?? 0,
+      hint: "People who follow your kitchen",
+      icon: Users,
+    },
+    {
+      label: "Recipe views",
+      value: totals?.views ?? 0,
+      hint: "Across all your recipes",
+      icon: BookOpen,
+    },
+    {
+      label: "Likes",
+      value: totals?.likes ?? 0,
+      hint: "On your recipes",
+      icon: Heart,
+    },
+    {
+      label: "Reviews",
+      value: totals?.reviews ?? 0,
+      hint: "Written by people who cooked",
+      icon: MessageSquare,
+    },
+    {
+      label: "Average rating",
+      value: totals?.average_rating ?? "—",
+      hint: "Out of 5",
+      icon: Star,
+    },
+  ];
+
+  return (
+    <main className="min-h-[calc(100vh-5rem)] bg-stone-50 dark:bg-stone-950">
+      <div className="page-container py-10 sm:py-14">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400">
+              <ChefHat size={14} />
+              Chef workspace
+            </span>
+
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-4xl">
+              Analytics
+            </h1>
+
+            <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
+              How your kitchen is doing: who finds you, what they open, and what
+              they save for later.
+            </p>
+          </div>
+
+          <Link
+            to="/chef/recipes"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-300 px-5 py-3 text-sm font-bold text-stone-800 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-100 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+          >
+            <BookOpen size={16} />
+            My recipes
+          </Link>
+        </div>
+
+        {isLoading && (
+          <div className="flex items-center gap-3 rounded-3xl border border-stone-200 bg-white p-8 text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
+            <LoaderCircle size={18} className="animate-spin" />
+            Loading your numbers...
+          </div>
+        )}
+
+        {!isLoading && error && (
+          <p
+            role="alert"
+            className="rounded-3xl border border-red-200 bg-red-50 p-6 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
+          >
+            {error}
+          </p>
+        )}
+
+        {!isLoading && !error && analytics && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {stats.map(({ label, value, hint, icon: Icon }) => (
+                <div
+                  key={label}
+                  className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-stone-500 dark:text-stone-400">
+                      {label}
+                    </p>
+
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                      <Icon size={17} />
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-3xl font-bold text-stone-950 dark:text-white">
+                    {typeof value === "number" ? numberFormat.format(value) : value}
+                  </p>
+
+                  <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                    {hint}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+                <BarSeries points={analytics.viewsByDay} label="Recipe views" />
+              </section>
+
+              <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+                <BarSeries
+                  points={analytics.profileViewsByDay}
+                  label="Profile visits"
+                />
+              </section>
+            </div>
+
+            <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+                  Your recipes
+                </h2>
+
+                <span className="text-xs text-stone-500 dark:text-stone-400">
+                  {numberFormat.format(totals?.recipes_published ?? 0)} published ·{" "}
+                  {numberFormat.format(totals?.recipes_pending ?? 0)} in review
+                </span>
+              </div>
+
+              {analytics.recipes.length === 0 ? (
+                <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+                  No recipes yet. Once you publish one, its numbers show up here.
+                </p>
+              ) : (
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-left text-sm">
+                    <thead>
+                      <tr className="text-xs uppercase tracking-wide text-stone-400 dark:text-stone-500">
+                        <th className="pb-3 font-semibold">Recipe</th>
+                        <th className="pb-3 font-semibold">Status</th>
+                        <th className="pb-3 text-right font-semibold">Views</th>
+                        <th className="pb-3 text-right font-semibold">Likes</th>
+                        <th className="pb-3 text-right font-semibold">Reviews</th>
+                        <th className="pb-3 text-right font-semibold">Rating</th>
+                      </tr>
+                    </thead>
+
+                    <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+                      {analytics.recipes.map((recipe) => (
+                        <tr key={recipe.id}>
+                          <td className="py-3 pr-4">
+                            <Link
+                              to={`/recipes/${recipe.slug}`}
+                              className="font-semibold text-stone-900 hover:text-orange-700 dark:text-white dark:hover:text-orange-400"
+                            >
+                              {recipe.title}
+                            </Link>
+                          </td>
+                          <td className="py-3 pr-4 text-stone-500 dark:text-stone-400">
+                            {recipe.status === "published"
+                              ? "Published"
+                              : recipe.status === "pending"
+                                ? "In review"
+                                : recipe.status}
+                          </td>
+                          <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
+                            {numberFormat.format(recipe.views)}
+                          </td>
+                          <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
+                            {numberFormat.format(recipe.likes)}
+                          </td>
+                          <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
+                            {numberFormat.format(recipe.reviews)}
+                          </td>
+                          <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
+                            {recipe.average_rating ?? "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
+
+export default ChefAnalyticsPage;

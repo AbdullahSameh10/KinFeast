@@ -1,6 +1,11 @@
 import type { Request, Response } from "express";
 
-import { createContactMessage } from "./contact.service.js";
+import {
+  createContactMessage,
+  getContactMessages,
+  isContactStatus,
+  updateContactMessageStatus,
+} from "./contact.service.js";
 import type { CreateContactMessageInput } from "./contact.types.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -182,6 +187,80 @@ export const createContactMessageController = async (
       success: false,
       message:
         "Unable to submit your message right now.",
+    });
+  }
+};
+export const getContactMessagesController = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const status = typeof req.query.status === "string" ? req.query.status : "";
+
+    const inbox = await getContactMessages(status);
+
+    res.status(200).json({
+      success: true,
+      ...inbox,
+    });
+  } catch (error) {
+    console.error("Contact inbox error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to load contact messages.",
+    });
+  }
+};
+
+export const updateContactMessageStatusController = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const id = String(req.params.id ?? "").trim();
+    const status = String((req.body as { status?: string }).status ?? "").trim();
+
+    if (!/^\d+$/.test(id)) {
+      res.status(400).json({
+        success: false,
+        message: "A valid message id is required.",
+      });
+
+      return;
+    }
+
+    if (!isContactStatus(status)) {
+      res.status(400).json({
+        success: false,
+        message: "Status must be new, read, replied or archived.",
+      });
+
+      return;
+    }
+
+    const message = await updateContactMessageStatus(id, status);
+
+    if (!message) {
+      res.status(404).json({
+        success: false,
+        message: "That message no longer exists.",
+      });
+
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Message updated.",
+      contactMessage: message,
+    });
+  } catch (error) {
+    console.error("Contact status update error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to update that message.",
     });
   }
 };

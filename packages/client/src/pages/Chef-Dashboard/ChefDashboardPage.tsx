@@ -63,7 +63,7 @@ function ChefDashboardPage() {
               title: "Analytics",
               description: "See how your recipes are performing.",
               icon: BarChart3,
-              to: "/chef/recipes",
+              to: "/chef/analytics",
             },
           ].map(({ title, description, icon: Icon, to }) => (
             <Link

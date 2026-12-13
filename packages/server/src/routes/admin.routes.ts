@@ -9,6 +9,11 @@ import {
 import { authenticateToken, requireRole } from "../auth/auth.middleware.js";
 
 import {
+  getContactMessagesController,
+  updateContactMessageStatusController,
+} from "../contact/contact.controller.js";
+
+import {
   getAdminChefsController,
   getAdminDashboardController,
   getAdminRecipeFiltersController,
@@ -87,4 +92,18 @@ router.get(
   requireRole("admin"),
   getAdminAnalyticsController,
 );
+router.get(
+  "/contact-messages",
+  authenticateToken,
+  requireRole("admin"),
+  getContactMessagesController,
+);
+
+router.patch(
+  "/contact-messages/:id",
+  authenticateToken,
+  requireRole("admin"),
+  updateContactMessageStatusController,
+);
+
 export default router;

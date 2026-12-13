@@ -509,3 +509,46 @@ export const getAdminAnalytics = async (): Promise<AdminAnalytics> => {
   }
   return response.data.analytics;
 };
+
+export type AdminContactStatus = "new" | "read" | "replied" | "archived";
+
+export interface AdminContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: AdminContactStatus;
+  created_at: string;
+}
+
+export interface AdminContactInbox {
+  messages: AdminContactMessage[];
+  counts: { status: AdminContactStatus; count: number }[];
+}
+
+export const getAdminContactMessages = async (
+  status?: AdminContactStatus | "",
+): Promise<AdminContactInbox> => {
+  const { data } = await apiClient.get<{
+    success: boolean;
+    messages: AdminContactMessage[];
+    counts: { status: AdminContactStatus; count: number }[];
+  }>("/admin/contact-messages", {
+    params: status ? { status } : undefined,
+  });
+
+  return { messages: data.messages, counts: data.counts };
+};
+
+export const updateAdminContactMessageStatus = async (
+  id: string,
+  status: AdminContactStatus,
+): Promise<AdminContactMessage> => {
+  const { data } = await apiClient.patch<{
+    success: boolean;
+    contactMessage: AdminContactMessage;
+  }>(`/admin/contact-messages/${id}`, { status });
+
+  return data.contactMessage;
+};

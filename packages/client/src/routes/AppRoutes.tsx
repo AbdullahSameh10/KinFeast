@@ -77,6 +77,12 @@ const RegisterPage = lazy(() => import("../pages/Auth/RegisterPage"));
 const ChefDashboardPage = lazy(
   () => import("../pages/Chef-Dashboard/ChefDashboardPage"),
 );
+const ChefAnalyticsPage = lazy(
+  () => import("../pages/Chef-Dashboard/ChefAnalyticsPage"),
+);
+const AdminMessagesPage = lazy(
+  () => import("../pages/Admin/AdminMessagesPage"),
+);
 const ChefsPage = lazy(() => import("../pages/Chefs/ChefsPage"));
 const ChefDetailsPage = lazy(
   () => import("../pages/Chefs/ChefDetailsPage"),
@@ -232,6 +238,15 @@ function AppRoutes() {
           />
 
           <Route
+            path="/chef/analytics"
+            element={
+              <RoleRoute allowedRole="chef">
+                <ChefAnalyticsPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
             path="/settings"
             element={
               <ProtectedRoute>
@@ -276,6 +291,15 @@ function AppRoutes() {
             element={
               <RoleRoute allowedRole="admin">
                 <AdminRecipesPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/admin/messages"
+            element={
+              <RoleRoute allowedRole="admin">
+                <AdminMessagesPage />
               </RoleRoute>
             }
           />

@@ -62,7 +62,9 @@ import { search as arSearch } from "./ar/search";
 import { myRecipes as enMyRecipes } from "./en/myRecipes";
 import { myRecipes as arMyRecipes } from "./ar/myRecipes";
 import { settings as enSettings } from "./en/settings";
+import { settingsNav as enSettingsNav } from "./en/settingsNav";
 import { settings as arSettings } from "./ar/settings";
+import { settingsNav as arSettingsNav } from "./ar/settingsNav";
 import { dashboard as enDashboard } from "./en/dashboard";
 import { dashboard as arDashboard } from "./ar/dashboard";
 import { recipeForm as enRecipeForm } from "./en/recipeForm";
@@ -95,6 +97,7 @@ export const translations = {
     search: enSearch,
     myRecipes: enMyRecipes,
     settings: enSettings,
+    settingsNav: enSettingsNav,
     dashboard: enDashboard,
     recipeForm: enRecipeForm,
     passwordReset: enPasswordReset,
@@ -124,6 +127,7 @@ export const translations = {
     search: arSearch,
     myRecipes: arMyRecipes,
     settings: arSettings,
+    settingsNav: arSettingsNav,
     dashboard: arDashboard,
     recipeForm: arRecipeForm,
     passwordReset: arPasswordReset,
