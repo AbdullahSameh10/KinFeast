@@ -552,3 +552,45 @@ export const updateAdminContactMessageStatus = async (
 
   return data.contactMessage;
 };
+
+export type ReviewReportStatus = "open" | "reviewed" | "dismissed";
+
+export interface AdminReviewReport {
+  id: string;
+  reason: "spam" | "abuse" | "off-topic" | "other";
+  note: string | null;
+  status: ReviewReportStatus;
+  created_at: string;
+  review_id: string;
+  rating: number;
+  comment: string | null;
+  review_author_id: string;
+  review_author_name: string;
+  recipe_id: string;
+  recipe_title: string;
+  recipe_slug: string;
+  reporter_name: string;
+  reporter_email: string;
+}
+
+export const getAdminReviewReports = async (
+  status?: ReviewReportStatus | "",
+): Promise<{
+  reports: AdminReviewReport[];
+  counts: { status: ReviewReportStatus; count: number }[];
+}> => {
+  const { data } = await apiClient.get<{
+    success: boolean;
+    reports: AdminReviewReport[];
+    counts: { status: ReviewReportStatus; count: number }[];
+  }>("/admin/review-reports", { params: status ? { status } : undefined });
+
+  return { reports: data.reports, counts: data.counts };
+};
+
+export const updateAdminReviewReport = async (
+  id: string,
+  status: ReviewReportStatus,
+): Promise<void> => {
+  await apiClient.patch(`/admin/review-reports/${id}`, { status });
+};

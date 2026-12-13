@@ -83,6 +83,9 @@ const ChefAnalyticsPage = lazy(
 const AdminMessagesPage = lazy(
   () => import("../pages/Admin/AdminMessagesPage"),
 );
+const AdminReportsPage = lazy(
+  () => import("../pages/Admin/AdminReportsPage"),
+);
 const ChefsPage = lazy(() => import("../pages/Chefs/ChefsPage"));
 const ChefDetailsPage = lazy(
   () => import("../pages/Chefs/ChefDetailsPage"),
@@ -291,6 +294,15 @@ function AppRoutes() {
             element={
               <RoleRoute allowedRole="admin">
                 <AdminRecipesPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/admin/reports"
+            element={
+              <RoleRoute allowedRole="admin">
+                <AdminReportsPage />
               </RoleRoute>
             }
           />

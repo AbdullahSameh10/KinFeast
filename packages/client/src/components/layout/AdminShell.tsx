@@ -15,6 +15,7 @@ import {
   X,
   LogOut,
   Mail,
+  Flag,
   PanelLeftOpen,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -39,6 +40,7 @@ const navigation = [
   { label: "Recipes", href: "/admin/recipes", icon: Utensils, enabled: true },
   { label: "Employers", href: "/admin/employers", icon: Briefcase, enabled: true },
   { label: "Inbox", href: "/admin/messages", icon: Mail, enabled: true },
+  { label: "Reports", href: "/admin/reports", icon: Flag, enabled: true },
   { label: "Moderation", href: "/admin/moderation", icon: ShieldCheck, enabled: true },
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3, enabled: true },
 ];
