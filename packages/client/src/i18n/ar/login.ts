@@ -8,6 +8,7 @@
   email: "البريد الإلكتروني",
   emailPlaceholder: "أدخل بريدك الإلكتروني",
   password: "كلمة المرور",
+  forgotPassword: "نسيت كلمة المرور؟",
   passwordPlaceholder: "أدخل كلمة المرور",
   showPassword: "إظهار كلمة المرور",
   hidePassword: "إخفاء كلمة المرور",

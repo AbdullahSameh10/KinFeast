@@ -243,6 +243,15 @@ function LoginPage() {
                   </div>
                 )}
 
+                <div className="mb-1 text-end">
+                  <Link
+                    to="/forgot-password"
+                    className="text-sm font-semibold text-stone-600 underline-offset-4 hover:text-orange-700 hover:underline dark:text-stone-400 dark:hover:text-orange-400"
+                  >
+                    {t.login.forgotPassword}
+                  </Link>
+                </div>
+
                 {/* Submit */}
                 <button
                   type="submit"

@@ -8,6 +8,7 @@
   email: "Email address",
   emailPlaceholder: "Enter your email address",
   password: "Password",
+  forgotPassword: "Forgot password?",
   passwordPlaceholder: "Enter your password",
   showPassword: "Show password",
   hidePassword: "Hide password",
