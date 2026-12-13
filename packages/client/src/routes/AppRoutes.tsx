@@ -1,4 +1,4 @@
-﻿import { lazy } from "react";
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import AppShell from "../components/layout/AppShell";
@@ -76,6 +76,13 @@ const CategoriesPage = lazy(
 const UserDashboardPage = lazy(
   () => import("../pages/User/UserDashboardPage"),
 );
+const SettingsPage = lazy(() => import("../pages/Settings/SettingsPage"));
+const MyRecipesPage = lazy(
+  () => import("../pages/Chef-Dashboard/MyRecipesPage"),
+);
+const RecipeFormPage = lazy(
+  () => import("../pages/Chef-Dashboard/RecipeFormPage"),
+);
 const NotFoundPage = lazy(
   () => import("../pages/NotFoundPage"),
 );
@@ -148,6 +155,24 @@ function AppRoutes() {
           <Route path="/recipes" element={<RecipesPage />} />
 
           <Route
+            path="/recipes/new"
+            element={
+              <RoleRoute allowedRole="chef">
+                <RecipeFormPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/recipes/:id/edit"
+            element={
+              <RoleRoute allowedRole="chef">
+                <RecipeFormPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
             path="/recipes/:slug"
             element={<RecipeDetailsPage />}
           />
@@ -179,6 +204,24 @@ function AppRoutes() {
               <RoleRoute allowedRole="chef">
                 <ChefDashboardPage />
               </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/chef/recipes"
+            element={
+              <RoleRoute allowedRole="chef">
+                <MyRecipesPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
+              </ProtectedRoute>
             }
           />
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowLeft } from "lucide-react";
 import { StarRating } from "./StarRating";
@@ -12,6 +13,13 @@ interface ReviewsSectionProps {
   isAuthenticated: boolean;
   canReview: boolean;
   onReviewSubmit: (rating: number, comment: string) => Promise<void>;
+  currentUserId?: string | number | null;
+  onReviewUpdate?: (
+    review: RecipeReview,
+    rating: number,
+    comment: string,
+  ) => Promise<void>;
+  onReviewDelete?: (review: RecipeReview) => Promise<void>;
   t: {
     reviews: {
       title: string;
@@ -19,6 +27,12 @@ interface ReviewsSectionProps {
       noReviews: string;
       beFirst: string;
       signIn: string;
+      edit: string;
+      save: string;
+      cancel: string;
+      saving: string;
+      remove: string;
+      confirmRemove: string;
       [key: string]: string;
     };
     actions: {
@@ -33,6 +47,9 @@ export function ReviewsSection({
   isAuthenticated,
   canReview,
   onReviewSubmit,
+  currentUserId,
+  onReviewUpdate,
+  onReviewDelete,
   t,
 }: ReviewsSectionProps) {
   const averageRating = computeAverageRating(reviews);
@@ -90,27 +107,19 @@ export function ReviewsSection({
           ) : (
             <div className="space-y-4">
               {reviews.map((review) => (
-                <article
+                <ReviewItem
                   key={review.id}
-                  className="rounded-[1.5rem] bg-white p-5 ring-1 ring-stone-900/10 dark:bg-stone-900 dark:ring-white/10"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-stone-900 dark:text-stone-100">
-                        {review.user_name}
-                      </p>
-                      <p className="mt-1 text-xs text-stone-600 dark:text-stone-300">
-                        {formatRecipeDate(review.created_at, language)}
-                      </p>
-                    </div>
-                    <StarRating value={review.rating} />
-                  </div>
-                  {review.comment && (
-                    <p className="mt-4 text-sm leading-7 text-stone-600 dark:text-stone-400">
-                      {review.comment}
-                    </p>
-                  )}
-                </article>
+                  review={review}
+                  language={language}
+                  isOwn={
+                    currentUserId !== undefined &&
+                    currentUserId !== null &&
+                    String(currentUserId) === String(review.user_id)
+                  }
+                  labels={t.reviews}
+                  onUpdate={onReviewUpdate}
+                  onDelete={onReviewDelete}
+                />
               ))}
             </div>
           )}
@@ -142,5 +151,146 @@ export function ReviewsSection({
         </div>
       </div>
     </section>
+  );
+}
+interface ReviewItemProps {
+  review: RecipeReview;
+  language: string;
+  isOwn: boolean;
+  labels: {
+    edit: string;
+    save: string;
+    cancel: string;
+    saving: string;
+    remove: string;
+    confirmRemove: string;
+  };
+  onUpdate?: (
+    review: RecipeReview,
+    rating: number,
+    comment: string,
+  ) => Promise<void>;
+  onDelete?: (review: RecipeReview) => Promise<void>;
+}
+
+function ReviewItem({
+  review,
+  language,
+  isOwn,
+  labels,
+  onUpdate,
+  onDelete,
+}: ReviewItemProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [rating, setRating] = useState(review.rating);
+  const [comment, setComment] = useState(review.comment ?? "");
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleSave = async () => {
+    if (!onUpdate || !rating) return;
+
+    setIsSaving(true);
+
+    try {
+      await onUpdate(review, rating, comment);
+      setIsEditing(false);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!onDelete) return;
+
+    if (!window.confirm(labels.confirmRemove)) return;
+
+    await onDelete(review);
+  };
+
+  return (
+    <article className="rounded-[1.5rem] bg-white p-5 ring-1 ring-stone-900/10 dark:bg-stone-900 dark:ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-semibold text-stone-900 dark:text-stone-100">
+            {review.user_name}
+          </p>
+          <p className="mt-1 text-xs text-stone-600 dark:text-stone-300">
+            {formatRecipeDate(review.created_at, language)}
+          </p>
+        </div>
+
+        {!isEditing && <StarRating value={review.rating} />}
+      </div>
+
+      {isEditing ? (
+        <div className="mt-4">
+          <StarRating
+            value={rating}
+            size={24}
+            interactive
+            onChange={setRating}
+          />
+
+          <textarea
+            value={comment}
+            onChange={(event) => setComment(event.target.value)}
+            rows={3}
+            aria-label={labels.edit}
+            className="mt-3 w-full resize-none rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-500/10 dark:border-stone-700 dark:bg-stone-950 dark:text-white"
+          />
+
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void handleSave()}
+              disabled={!rating || isSaving}
+              className="rounded-xl bg-orange-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-800 disabled:opacity-60"
+            >
+              {isSaving ? labels.saving : labels.save}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsEditing(false)}
+              className="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 dark:border-stone-700 dark:text-stone-300"
+            >
+              {labels.cancel}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {review.comment && (
+            <p className="mt-4 text-sm leading-7 text-stone-600 dark:text-stone-400">
+              {review.comment}
+            </p>
+          )}
+
+          {isOwn && onUpdate && onDelete && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setRating(review.rating);
+                  setComment(review.comment ?? "");
+                  setIsEditing(true);
+                }}
+                className="rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200"
+              >
+                {labels.edit}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleDelete()}
+                className="rounded-xl border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/40"
+              >
+                {labels.remove}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </article>
   );
 }

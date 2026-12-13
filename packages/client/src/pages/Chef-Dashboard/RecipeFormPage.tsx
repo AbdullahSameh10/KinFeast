@@ -1,0 +1,846 @@
+import {
+  ArrowLeft,
+  ImagePlus,
+  LoaderCircle,
+  Plus,
+  Trash2,
+  Upload,
+} from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
+import {
+  addRecipeIngredient,
+  addRecipeMedia,
+  createRecipe,
+  deleteRecipeIngredient,
+  deleteRecipeMedia,
+  getMyRecipe,
+  updateRecipe,
+  updateRecipeIngredient,
+  type RecipeDifficulty,
+} from "../../api/chef-recipes.api";
+import { getCuisines, getRecipeCategories } from "../../api/recipes.api";
+import { uploadRecipeImage } from "../../api/uploads.api";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import { useLanguage } from "../../hooks/useLanguage";
+import { translations } from "../../i18n";
+import { getRecipeCategoryName } from "../../utils/recipeCategoryTranslations";
+
+interface IngredientRow {
+  key: string;
+  name: string;
+  quantity: string;
+  initialId?: string;
+  initialName?: string;
+  initialQuantity?: string;
+}
+
+interface MediaRow {
+  key: string;
+  url: string;
+  initialId?: string;
+}
+
+interface Option {
+  id: number | string;
+  name: string;
+}
+
+let rowCounter = 0;
+
+const nextKey = () => {
+  rowCounter += 1;
+
+  return `row-${rowCounter}`;
+};
+
+const emptyIngredient = (): IngredientRow => ({
+  key: nextKey(),
+  name: "",
+  quantity: "",
+});
+
+function RecipeFormPage() {
+  const { id } = useParams<{ id: string }>();
+  const isEdit = Boolean(id);
+  const navigate = useNavigate();
+
+  const { language } = useLanguage();
+  const t = translations[language].recipeForm;
+
+  useDocumentTitle(isEdit ? t.editDocTitle : t.newDocTitle);
+
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
+
+  const [categories, setCategories] = useState<Option[]>([]);
+  const [cuisines, setCuisines] = useState<Option[]>([]);
+
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [categoryId, setCategoryId] = useState("");
+  const [cuisineId, setCuisineId] = useState("");
+  const [difficulty, setDifficulty] = useState<RecipeDifficulty>("Easy");
+  const [cookingTime, setCookingTime] = useState("");
+  const [instructions, setInstructions] = useState("");
+  const [coverImage, setCoverImage] = useState("");
+
+  const [ingredients, setIngredients] = useState<IngredientRow[]>([
+    emptyIngredient(),
+  ]);
+  const [initialIngredients, setInitialIngredients] = useState<
+    IngredientRow[]
+  >([]);
+
+  const [media, setMedia] = useState<MediaRow[]>([]);
+  const [initialMedia, setInitialMedia] = useState<MediaRow[]>([]);
+  const [mediaUrl, setMediaUrl] = useState("");
+
+  const [isLoading, setIsLoading] = useState(isEdit);
+  const [loadError, setLoadError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingCover, setIsUploadingCover] = useState(false);
+  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  useEffect(() => {
+    const loadOptions = async () => {
+      try {
+        const [categoryList, cuisineList] = await Promise.all([
+          getRecipeCategories(),
+          getCuisines(),
+        ]);
+
+        setCategories(
+          categoryList.map((category) => ({
+            id: category.id,
+            name: getRecipeCategoryName(
+              { name: category.name, slug: category.slug },
+              language,
+            ),
+          })),
+        );
+        setCuisines(
+          cuisineList.map((cuisine) => ({
+            id: cuisine.id,
+            name: cuisine.name,
+          })),
+        );
+      } catch {
+        // Options failing is not fatal: the select stays empty and submit
+        // reports the missing category.
+      }
+    };
+
+    void loadOptions();
+  }, [language]);
+
+  const loadRecipe = useCallback(async () => {
+    if (!id) return;
+
+    setIsLoading(true);
+    setLoadError("");
+
+    try {
+      const recipe = await getMyRecipe(id);
+
+      setTitle(recipe.title);
+      setDescription(recipe.description ?? "");
+      setCategoryId(String(recipe.category_id));
+      setCuisineId(recipe.cuisine_id ? String(recipe.cuisine_id) : "");
+      setDifficulty(recipe.difficulty);
+      setCookingTime(recipe.cooking_time ? String(recipe.cooking_time) : "");
+      setInstructions(recipe.instructions);
+      setCoverImage(recipe.recipe_image ?? "");
+
+      const ingredientRows = recipe.ingredients.map((ingredient) => ({
+        key: nextKey(),
+        name: ingredient.name,
+        quantity: ingredient.quantity ?? "",
+        initialId: ingredient.ingredient_id,
+        initialName: ingredient.name,
+        initialQuantity: ingredient.quantity ?? "",
+      }));
+
+      setIngredients(
+        ingredientRows.length > 0 ? ingredientRows : [emptyIngredient()],
+      );
+      setInitialIngredients(ingredientRows);
+
+      const mediaRows = recipe.media.map((item) => ({
+        key: nextKey(),
+        url: item.media_url,
+        initialId: item.id,
+      }));
+
+      setMedia(mediaRows);
+      setInitialMedia(mediaRows);
+    } catch {
+      setLoadError(t.loadError);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [id, t.loadError]);
+
+  useEffect(() => {
+    void loadRecipe();
+  }, [loadRecipe]);
+
+  const handleCoverUpload = async (file: File | undefined) => {
+    if (!file) return;
+
+    setIsUploadingCover(true);
+    setError("");
+
+    try {
+      setCoverImage(await uploadRecipeImage(file));
+    } catch {
+      setError(t.errorUpload);
+    } finally {
+      setIsUploadingCover(false);
+
+      if (coverInputRef.current) coverInputRef.current.value = "";
+    }
+  };
+
+  const handleGalleryUpload = async (file: File | undefined) => {
+    if (!file) return;
+
+    setIsUploadingGallery(true);
+    setError("");
+
+    try {
+      const url = await uploadRecipeImage(file);
+      setMedia((current) => [...current, { key: nextKey(), url }]);
+    } catch {
+      setError(t.errorUpload);
+    } finally {
+      setIsUploadingGallery(false);
+
+      if (galleryInputRef.current) galleryInputRef.current.value = "";
+    }
+  };
+
+  const addMediaUrl = () => {
+    const url = mediaUrl.trim();
+
+    if (!url) return;
+
+    setMedia((current) => [...current, { key: nextKey(), url }]);
+    setMediaUrl("");
+  };
+
+  const updateIngredient = (
+    key: string,
+    field: "name" | "quantity",
+    value: string,
+  ) => {
+    setIngredients((current) =>
+      current.map((row) => (row.key === key ? { ...row, [field]: value } : row)),
+    );
+  };
+
+  const syncIngredients = async (recipeId: string) => {
+    const wanted = new Map<string, IngredientRow>();
+
+    for (const row of ingredients) {
+      const name = row.name.trim();
+
+      if (!name) continue;
+
+      wanted.set(name.toLowerCase(), row);
+    }
+
+    for (const initial of initialIngredients) {
+      const name = (initial.initialName ?? "").toLowerCase();
+
+      if (!wanted.has(name) && initial.initialId) {
+        await deleteRecipeIngredient(recipeId, initial.initialId);
+      }
+    }
+
+    for (const row of wanted.values()) {
+      const name = row.name.trim();
+      const quantity = row.quantity.trim();
+
+      const initial = initialIngredients.find(
+        (item) => (item.initialName ?? "").toLowerCase() === name.toLowerCase(),
+      );
+
+      if (!initial) {
+        await addRecipeIngredient(recipeId, { name, quantity });
+
+        continue;
+      }
+
+      if (quantity !== (initial.initialQuantity ?? "") && initial.initialId) {
+        await updateRecipeIngredient(
+          recipeId,
+          initial.initialId,
+          quantity || null,
+        );
+      }
+    }
+  };
+
+  const syncMedia = async (recipeId: string) => {
+    const wantedUrls = new Set(media.map((row) => row.url));
+
+    for (const initial of initialMedia) {
+      if (!wantedUrls.has(initial.url) && initial.initialId) {
+        await deleteRecipeMedia(recipeId, initial.initialId);
+      }
+    }
+
+    for (const row of media) {
+      if (row.initialId) continue;
+
+      await addRecipeMedia(recipeId, {
+        media_type: "image",
+        media_url: row.url,
+      });
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const minutes = Number(cookingTime);
+
+    if (
+      !title.trim() ||
+      !categoryId ||
+      !instructions.trim() ||
+      !Number.isInteger(minutes) ||
+      minutes <= 0
+    ) {
+      setError(t.errorRequired);
+
+      return;
+    }
+
+    if (ingredients.filter((row) => row.name.trim()).length === 0) {
+      setError(t.errorIngredients);
+
+      return;
+    }
+
+    setIsSaving(true);
+    setError("");
+
+    try {
+      const payload = {
+        title: title.trim(),
+        description: description.trim() || null,
+        category_id: Number(categoryId),
+        cuisine_id: cuisineId ? Number(cuisineId) : null,
+        cooking_time: minutes,
+        difficulty,
+        instructions: instructions.trim(),
+        recipe_image: coverImage.trim() || null,
+      };
+
+      let recipeId = id;
+
+      if (isEdit && id) {
+        await updateRecipe(id, payload);
+      } else {
+        const created = await createRecipe(payload);
+        recipeId = created.id;
+      }
+
+      if (!recipeId) {
+        throw new Error(t.errorGeneric);
+      }
+
+      await syncIngredients(recipeId);
+      await syncMedia(recipeId);
+
+      navigate("/chef/recipes");
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error && submitError.message
+          ? submitError.message
+          : t.errorGeneric,
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <main className="min-h-[calc(100vh-5rem)] bg-stone-50 dark:bg-stone-950">
+        <div className="page-container flex items-center gap-3 py-16 text-sm text-stone-500 dark:text-stone-400">
+          <LoaderCircle size={18} className="animate-spin" />
+          {t.loading}
+        </div>
+      </main>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="min-h-[calc(100vh-5rem)] bg-stone-50 dark:bg-stone-950">
+        <div className="page-container py-16">
+          <p className="text-sm text-stone-600 dark:text-stone-300">
+            {loadError}
+          </p>
+
+          <Link
+            to="/chef/recipes"
+            className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200"
+          >
+            <ArrowLeft size={16} className="rtl:rotate-180" />
+            {t.cancel}
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  const inputClass =
+    "w-full rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-stone-700 dark:bg-stone-950 dark:text-white dark:focus:border-orange-500";
+  const labelClass =
+    "mb-2.5 block text-sm font-semibold text-stone-800 dark:text-stone-200";
+  const sectionClass =
+    "rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8";
+
+  return (
+    <main className="min-h-[calc(100vh-5rem)] bg-stone-50 dark:bg-stone-950">
+      <div className="page-container py-10 sm:py-14">
+        <Link
+          to="/chef/recipes"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 transition hover:text-orange-700 dark:text-stone-400 dark:hover:text-orange-400"
+        >
+          <ArrowLeft size={16} className="rtl:rotate-180" />
+          {t.cancel}
+        </Link>
+
+        <div className="mt-6 mb-10">
+          <span className="inline-flex rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:text-orange-400">
+            {isEdit ? t.editBadge : t.newBadge}
+          </span>
+
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-4xl">
+            {isEdit ? t.editTitle : t.newTitle}
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
+            {isEdit ? t.editSubtitle : t.newSubtitle}
+          </p>
+        </div>
+
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.basics}
+            </h2>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label htmlFor="recipe-title" className={labelClass}>
+                  {t.titleLabel}
+                </label>
+
+                <input
+                  id="recipe-title"
+                  type="text"
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  placeholder={t.titlePlaceholder}
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="recipe-description" className={labelClass}>
+                  {t.descriptionLabel}
+                </label>
+
+                <textarea
+                  id="recipe-description"
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                  placeholder={t.descriptionPlaceholder}
+                  rows={3}
+                  className={`${inputClass} resize-none`}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="recipe-category" className={labelClass}>
+                  {t.categoryLabel}
+                </label>
+
+                <select
+                  id="recipe-category"
+                  value={categoryId}
+                  onChange={(event) => setCategoryId(event.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">{t.categoryPlaceholder}</option>
+
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>
+                      {category.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="recipe-cuisine" className={labelClass}>
+                  {t.cuisineLabel}
+                </label>
+
+                <select
+                  id="recipe-cuisine"
+                  value={cuisineId}
+                  onChange={(event) => setCuisineId(event.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">{t.cuisinePlaceholder}</option>
+
+                  {cuisines.map((cuisine) => (
+                    <option key={cuisine.id} value={cuisine.id}>
+                      {cuisine.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.details}
+            </h2>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="recipe-difficulty" className={labelClass}>
+                  {t.difficultyLabel}
+                </label>
+
+                <select
+                  id="recipe-difficulty"
+                  value={difficulty}
+                  onChange={(event) =>
+                    setDifficulty(event.target.value as RecipeDifficulty)
+                  }
+                  className={inputClass}
+                >
+                  <option value="Easy">{t.difficultyEasy}</option>
+                  <option value="Medium">{t.difficultyMedium}</option>
+                  <option value="Hard">{t.difficultyHard}</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="recipe-time" className={labelClass}>
+                  {t.cookingTimeLabel}
+                </label>
+
+                <input
+                  id="recipe-time"
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  value={cookingTime}
+                  onChange={(event) => setCookingTime(event.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.coverLabel}
+            </h2>
+
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div className="flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-500 sm:w-48">
+                {coverImage ? (
+                  <img
+                    src={coverImage}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <ImagePlus size={26} />
+                )}
+              </div>
+
+              <div className="flex-1 space-y-3">
+                <input
+                  ref={coverInputRef}
+                  type="file"
+                  id="recipe-cover-upload"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) =>
+                    void handleCoverUpload(event.target.files?.[0])
+                  }
+                />
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => coverInputRef.current?.click()}
+                    disabled={isUploadingCover}
+                    className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-700 disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200"
+                  >
+                    {isUploadingCover ? (
+                      <LoaderCircle size={16} className="animate-spin" />
+                    ) : (
+                      <Upload size={16} />
+                    )}
+                    {isUploadingCover ? t.uploading : t.upload}
+                  </button>
+
+                  {coverImage && (
+                    <button
+                      type="button"
+                      onClick={() => setCoverImage("")}
+                      className="rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-500 transition hover:text-red-600 dark:text-stone-400 dark:hover:text-red-400"
+                    >
+                      {t.removeCover}
+                    </button>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="recipe-cover-url" className={labelClass}>
+                    {t.imageUrlLabel}
+                  </label>
+
+                  <input
+                    id="recipe-cover-url"
+                    type="url"
+                    value={coverImage}
+                    onChange={(event) => setCoverImage(event.target.value)}
+                    placeholder={t.imageUrlPlaceholder}
+                    className={inputClass}
+                  />
+                </div>
+
+                <p className="text-xs text-stone-500 dark:text-stone-400">
+                  {t.coverHint}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.ingredientsTitle}
+            </h2>
+
+            <div className="mt-6 space-y-3">
+              {ingredients.map((row) => (
+                <div key={row.key} className="flex flex-col gap-3 sm:flex-row">
+                  <input
+                    type="text"
+                    value={row.name}
+                    onChange={(event) =>
+                      updateIngredient(row.key, "name", event.target.value)
+                    }
+                    placeholder={t.ingredientNamePlaceholder}
+                    aria-label={t.ingredientName}
+                    className={`${inputClass} sm:flex-1`}
+                  />
+
+                  <input
+                    type="text"
+                    value={row.quantity}
+                    onChange={(event) =>
+                      updateIngredient(row.key, "quantity", event.target.value)
+                    }
+                    placeholder={t.ingredientQuantityPlaceholder}
+                    aria-label={t.ingredientQuantity}
+                    className={`${inputClass} sm:w-48`}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setIngredients((current) =>
+                        current.length === 1
+                          ? [emptyIngredient()]
+                          : current.filter((item) => item.key !== row.key),
+                      )
+                    }
+                    aria-label={t.removeIngredient}
+                    className="inline-flex h-12 items-center justify-center rounded-2xl border border-stone-200 px-4 text-stone-500 transition hover:border-red-300 hover:text-red-600 dark:border-stone-700 dark:text-stone-400 dark:hover:border-red-800 dark:hover:text-red-400"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setIngredients((current) => [...current, emptyIngredient()])
+              }
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-stone-200 px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+            >
+              <Plus size={16} />
+              {t.addIngredient}
+            </button>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.stepsTitle}
+            </h2>
+
+            <div className="mt-6">
+              <label htmlFor="recipe-instructions" className={labelClass}>
+                {t.instructionsLabel}
+              </label>
+
+              <textarea
+                id="recipe-instructions"
+                value={instructions}
+                onChange={(event) => setInstructions(event.target.value)}
+                placeholder={t.instructionsPlaceholder}
+                rows={8}
+                className={`${inputClass} resize-y font-mono text-[13px] leading-6`}
+              />
+
+              <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+                {t.instructionsHint}
+              </p>
+            </div>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.mediaTitle}
+            </h2>
+
+            <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+              {t.galleryHint}
+            </p>
+
+            {media.length > 0 && (
+              <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {media.map((row) => (
+                  <li
+                    key={row.key}
+                    className="relative overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800"
+                  >
+                    <img
+                      src={row.url}
+                      alt=""
+                      className="h-32 w-full object-cover"
+                      loading="lazy"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMedia((current) =>
+                          current.filter((item) => item.key !== row.key),
+                        )
+                      }
+                      aria-label={t.removeMedia}
+                      className="absolute end-2 top-2 rounded-full bg-white/90 p-2 text-stone-700 shadow transition hover:text-red-600 dark:bg-stone-900/90 dark:text-stone-200 dark:hover:text-red-400"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <input
+                type="url"
+                value={mediaUrl}
+                onChange={(event) => setMediaUrl(event.target.value)}
+                placeholder={t.imageUrlPlaceholder}
+                aria-label={t.galleryLabel}
+                className={`${inputClass} sm:flex-1`}
+              />
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={addMediaUrl}
+                  className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+                >
+                  <Plus size={16} />
+                  {t.addMedia}
+                </button>
+
+                <input
+                  ref={galleryInputRef}
+                  type="file"
+                  id="recipe-gallery-upload"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) =>
+                    void handleGalleryUpload(event.target.files?.[0])
+                  }
+                />
+
+                <button
+                  type="button"
+                  onClick={() => galleryInputRef.current?.click()}
+                  disabled={isUploadingGallery}
+                  className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-orange-700 disabled:opacity-60 dark:border-stone-700 dark:text-stone-200"
+                >
+                  {isUploadingGallery ? (
+                    <LoaderCircle size={16} className="animate-spin" />
+                  ) : (
+                    <Upload size={16} />
+                  )}
+                  {isUploadingGallery ? t.uploading : t.upload}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {error && (
+            <p
+              role="alert"
+              className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
+            >
+              {error}
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={isSaving}
+              className="inline-flex items-center gap-2 rounded-2xl bg-orange-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-orange-800 disabled:opacity-70"
+            >
+              {isSaving && <LoaderCircle size={16} className="animate-spin" />}
+              {isSaving ? t.saving : t.save}
+            </button>
+
+            <Link
+              to="/chef/recipes"
+              className="rounded-2xl border border-stone-300 px-6 py-3.5 text-sm font-semibold text-stone-700 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+            >
+              {t.cancel}
+            </Link>
+          </div>
+        </form>
+      </div>
+    </main>
+  );
+}
+
+export default RecipeFormPage;

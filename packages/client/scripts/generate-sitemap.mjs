@@ -20,6 +20,8 @@ const NOT_INDEXED = [
   "/admin",
   "/hiring",
   "/my-applications",
+  "/settings",
+  "/recipes/new",
 ];
 const isIndexed = (path) =>
   path !== "*" && !NOT_INDEXED.some((p) => path === p || path.startsWith(`${p}/`));

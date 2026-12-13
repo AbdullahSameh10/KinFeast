@@ -1,4 +1,4 @@
-﻿import { hero as enHero } from "./en/hero";
+import { hero as enHero } from "./en/hero";
 import { hero as arHero } from "./ar/hero";
 
 import { cookWithWhatYouHave as enCookWithWhatYouHave } from "./en/cookWithWhatYouHave";
@@ -57,6 +57,16 @@ import { helpCenter as arHelpCenter } from "./ar/helpCenter";
 
 import { cookWithWhatYouHavePage as enCookWithWhatYouHavePage } from "./en/cookWithWhatYouHavePage";
 import { cookWithWhatYouHavePage as arCookWithWhatYouHavePage } from "./ar/cookWithWhatYouHavePage";
+import { search as enSearch } from "./en/search";
+import { search as arSearch } from "./ar/search";
+import { myRecipes as enMyRecipes } from "./en/myRecipes";
+import { myRecipes as arMyRecipes } from "./ar/myRecipes";
+import { settings as enSettings } from "./en/settings";
+import { settings as arSettings } from "./ar/settings";
+import { dashboard as enDashboard } from "./en/dashboard";
+import { dashboard as arDashboard } from "./ar/dashboard";
+import { recipeForm as enRecipeForm } from "./en/recipeForm";
+import { recipeForm as arRecipeForm } from "./ar/recipeForm";
 
 export const translations = {
   en: {
@@ -80,6 +90,11 @@ export const translations = {
     howItWorks: enHowItWorks,
     helpCenter: enHelpCenter,
     cookWithWhatYouHavePage: enCookWithWhatYouHavePage,
+    search: enSearch,
+    myRecipes: enMyRecipes,
+    settings: enSettings,
+    dashboard: enDashboard,
+    recipeForm: enRecipeForm,
   },
   ar: {
     navbar: arNavbar,
@@ -102,5 +117,10 @@ export const translations = {
     howItWorks: arHowItWorks,
     helpCenter: arHelpCenter,
     cookWithWhatYouHavePage: arCookWithWhatYouHavePage,
+    search: arSearch,
+    myRecipes: arMyRecipes,
+    settings: arSettings,
+    dashboard: arDashboard,
+    recipeForm: arRecipeForm,
   },
 } as const;

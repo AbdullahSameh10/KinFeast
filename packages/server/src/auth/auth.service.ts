@@ -178,3 +178,131 @@ export const getUserById = async (userId: string) => {
   }
   return result.rows[0];
 };
+
+export interface UpdateProfileInput {
+  name?: string;
+  bio?: string | null;
+  profile_image?: string | null;
+  currentPassword?: string;
+  newPassword?: string;
+}
+
+export const updateUserProfile = async (
+  userId: string,
+  input: UpdateProfileInput,
+) => {
+  const existing = await pool.query(
+    `
+      SELECT
+        id,
+        name,
+        email,
+        password_hash,
+        role,
+        bio,
+        profile_image,
+        created_at
+      FROM users
+      WHERE id = $1
+    `,
+    [userId],
+  );
+
+  if (existing.rows.length === 0) {
+    throw new Error("USER_NOT_FOUND");
+  }
+
+  const currentUser = existing.rows[0];
+
+  const name =
+    input.name === undefined ? undefined : String(input.name).trim();
+
+  if (name !== undefined && (name.length < 2 || name.length > 80)) {
+    throw new Error("NAME_INVALID");
+  }
+
+  const bio =
+    input.bio === undefined
+      ? undefined
+      : input.bio === null
+        ? ""
+        : String(input.bio).trim();
+
+  if (bio !== undefined && bio.length > 500) {
+    throw new Error("BIO_TOO_LONG");
+  }
+
+  const profileImage =
+    input.profile_image === undefined
+      ? undefined
+      : input.profile_image === null
+        ? ""
+        : String(input.profile_image).trim();
+
+  if (profileImage !== undefined && profileImage.length > 500) {
+    throw new Error("PROFILE_IMAGE_INVALID");
+  }
+
+  let passwordHash: string | null = null;
+
+  if (input.newPassword !== undefined) {
+    const currentPassword =
+      typeof input.currentPassword === "string"
+        ? input.currentPassword
+        : "";
+
+    if (!currentPassword) {
+      throw new Error("CURRENT_PASSWORD_REQUIRED");
+    }
+
+    if (
+      typeof input.newPassword !== "string" ||
+      input.newPassword.length < 8
+    ) {
+      throw new Error("NEW_PASSWORD_TOO_SHORT");
+    }
+
+    const matches = await bcrypt.compare(
+      currentPassword,
+      currentUser.password_hash,
+    );
+
+    if (!matches) {
+      throw new Error("CURRENT_PASSWORD_INVALID");
+    }
+
+    passwordHash = await bcrypt.hash(input.newPassword, 12);
+  }
+
+  const result = await pool.query(
+    `
+      UPDATE users
+      SET
+        name = CASE WHEN $1::boolean THEN $2 ELSE name END,
+        bio = CASE WHEN $3::boolean THEN $4 ELSE bio END,
+        profile_image = CASE WHEN $5::boolean THEN $6 ELSE profile_image END,
+        password_hash = COALESCE($7, password_hash)
+      WHERE id = $8
+      RETURNING
+        id,
+        name,
+        email,
+        role,
+        bio,
+        profile_image,
+        created_at
+    `,
+    [
+      name !== undefined,
+      name ?? null,
+      bio !== undefined,
+      bio ? bio : null,
+      profileImage !== undefined,
+      profileImage ? profileImage : null,
+      passwordHash,
+      userId,
+    ],
+  );
+
+  return result.rows[0];
+};

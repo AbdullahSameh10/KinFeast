@@ -1,4 +1,4 @@
-﻿import { createContext } from "react";
+import { createContext } from "react";
 import type {
   AuthUser,
   LoginData,
@@ -11,6 +11,7 @@ export interface AuthContextValue {
   isLoading: boolean;
   login: (data: LoginData) => Promise<AuthUser>;
   register: (data: RegisterData) => Promise<AuthUser>;
+  updateUser: (user: AuthUser) => void;
   logout: () => void;
 }
 export const AuthContext = createContext<AuthContextValue | undefined>(

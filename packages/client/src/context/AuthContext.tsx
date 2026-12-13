@@ -1,4 +1,4 @@
-﻿import {
+import {
   useCallback,
   useEffect,
   useMemo,
@@ -76,6 +76,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void restoreSession();
   }, [logout]);
 
+  const updateUser = useCallback((nextUser: AuthContextValue["user"]) => {
+    if (nextUser) {
+      setUser(nextUser);
+    }
+  }, []);
+
   const login = useCallback(async (data: LoginData) => {
     const response = await loginUser(data);
     if (!response.success || !response.token || !response.user) {
@@ -103,9 +109,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isLoading,
       login,
       register,
+      updateUser,
       logout,
     }),
-    [user, token, isLoading, login, register, logout],
+    [user, token, isLoading, login, register, updateUser, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

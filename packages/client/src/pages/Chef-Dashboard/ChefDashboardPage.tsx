@@ -51,21 +51,25 @@ function ChefDashboardPage() {
               title: "My Recipes",
               description: "Manage your published recipes and drafts.",
               icon: BookOpen,
+              to: "/chef/recipes",
             },
             {
               title: "Add Recipe",
               description: "Share your next recipe with the community.",
               icon: Plus,
+              to: "/recipes/new",
             },
             {
               title: "Analytics",
               description: "See how your recipes are performing.",
               icon: BarChart3,
+              to: "/chef/recipes",
             },
-          ].map(({ title, description, icon: Icon }) => (
-            <div
+          ].map(({ title, description, icon: Icon, to }) => (
+            <Link
               key={title}
-              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900"
+              to={to}
+              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-orange-400 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-orange-500/50"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
                 <Icon size={21} />
@@ -78,7 +82,7 @@ function ChefDashboardPage() {
               <p className="mt-2 text-sm leading-6 text-stone-500 dark:text-stone-400">
                 {description}
               </p>
-            </div>
+            </Link>
           ))}
           {[
             {

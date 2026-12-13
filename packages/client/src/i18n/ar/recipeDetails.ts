@@ -52,6 +52,12 @@ export const recipeDetails = {
     submitting: "جارٍ النشر...",
     requiredRating: "يرجى اختيار تقييم.",
     success: "تم نشر تقييمك.",
+    edit: "تعديل",
+    save: "حفظ",
+    cancel: "إلغاء",
+    saving: "جارٍ الحفظ...",
+    remove: "حذف",
+    confirmRemove: "هل تريد حذف هذا التقييم؟",
   },
 
   loading: "جارٍ تحميل الوصفة...",

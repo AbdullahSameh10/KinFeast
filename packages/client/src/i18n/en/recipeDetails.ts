@@ -52,6 +52,12 @@ export const recipeDetails = {
     submitting: "Publishing...",
     requiredRating: "Please choose a rating.",
     success: "Your review was published.",
+    edit: "Edit",
+    save: "Save",
+    cancel: "Cancel",
+    saving: "Saving...",
+    remove: "Delete",
+    confirmRemove: "Delete this review?",
   },
 
   loading: "Loading recipe...",

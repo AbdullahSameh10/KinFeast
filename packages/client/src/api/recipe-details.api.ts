@@ -313,3 +313,40 @@ export async function recordRecipeView(
     );
   }
 }
+export async function updateRecipeReview(
+  recipeId: number | string,
+  reviewId: number | string,
+  rating: number,
+  comment: string,
+): Promise<RecipeReview> {
+  const response = await apiClient.patch<ReviewMutationResponse>(
+    `/recipes/${recipeId}/reviews/${reviewId}`,
+    {
+      rating,
+      comment: comment.trim() || undefined,
+    },
+  );
+
+  if (!response.data.success || !response.data.review) {
+    throw new Error(
+      response.data.message ?? "Unable to update this review.",
+    );
+  }
+
+  return response.data.review;
+}
+
+export async function deleteRecipeReview(
+  recipeId: number | string,
+  reviewId: number | string,
+): Promise<void> {
+  const response = await apiClient.delete<ReviewMutationResponse>(
+    `/recipes/${recipeId}/reviews/${reviewId}`,
+  );
+
+  if (!response.data.success) {
+    throw new Error(
+      response.data.message ?? "Unable to delete this review.",
+    );
+  }
+}

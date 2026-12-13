@@ -1,10 +1,11 @@
-﻿import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Globe2,
   LogOut,
   Menu,
   Moon,
   Search,
+  Settings,
   Sun,
   UserRound,
   X,
@@ -18,6 +19,7 @@ import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useTheme } from "../../hooks/useTheme";
 import { LANGUAGES, LanguageMenuButton } from "./LanguageMenu";
+import SearchOverlay from "./SearchOverlay";
 import { ThemeToggleButton } from "./ThemeToggleButton";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useAuth } from "../../hooks/useAuth";
@@ -44,6 +46,7 @@ function Navbar() {
 
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileLanguageOpen, setIsMobileLanguageOpen] = useState(false);
 
@@ -227,6 +230,11 @@ function Navbar() {
           {/* Search */}
           <button
             type="button"
+            onClick={() => {
+              setIsSearchOpen(true);
+              setIsMenuOpen(false);
+              setIsProfileOpen(false);
+            }}
             aria-label={t.search}
             className="rounded-full p-2.5 text-stone-700 transition-colors hover:bg-stone-200 hover:text-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 dark:hover:text-white"
           >
@@ -299,6 +307,15 @@ function Navbar() {
                   </div>
 
                   <div className="my-1 border-t border-stone-100 dark:border-stone-800" />
+
+                  <Link
+                    to="/settings"
+                    onClick={() => setIsProfileOpen(false)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-stone-200 dark:hover:bg-stone-800 dark:hover:text-white"
+                  >
+                    <Settings size={18} strokeWidth={2} />
+                    <span>{translations[language].settings.docTitle}</span>
+                  </Link>
 
                   {/* Logout */}
                   <button
@@ -489,6 +506,18 @@ function Navbar() {
                 );
               })}
             </div>
+            {isAuthenticated && (
+              <Link
+                to="/settings"
+                onClick={closeMobileMenu}
+                tabIndex={isMenuOpen ? 0 : -1}
+                className="mt-3 flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-4 text-base font-medium text-stone-700 transition-colors hover:bg-stone-100 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+              >
+                <span>{translations[language].settings.docTitle}</span>
+                <Settings size={18} strokeWidth={2} />
+              </Link>
+            )}
+
             {/* Divider */}
             <div className="my-6 border-t border-stone-200 dark:border-stone-800" />
             {/* Mobile Auth Actions */}
@@ -641,6 +670,11 @@ function Navbar() {
           </div>
         </aside>
       </div>
+
+      <SearchOverlay
+        open={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
     </header>
   );
 }

@@ -1,7 +1,11 @@
 import { Router } from "express";
 import multer from "multer";
 import { authenticateToken, requireRole } from "../auth/auth.middleware.js";
-import { uploadCategoryImage, uploadRecipeImage } from "./upload.service.js";
+import {
+  uploadAvatarImage,
+  uploadCategoryImage,
+  uploadRecipeImage,
+} from "./upload.service.js";
 
 const router = Router();
 
@@ -95,6 +99,43 @@ router.post(
       res.status(500).json({
         success: false,
         message: "Unable to upload category image.",
+      });
+    }
+  },
+);
+
+router.post(
+  "/avatar",
+  authenticateToken,
+  upload.single("image"),
+  async (req, res) => {
+    try {
+      if (!req.file) {
+        res.status(400).json({
+          success: false,
+          message: "Profile image is required.",
+        });
+
+        return;
+      }
+
+      const result = await uploadAvatarImage(req.file.buffer);
+
+      res.status(201).json({
+        success: true,
+        image: {
+          url: result.secure_url,
+          publicId: result.public_id,
+          width: result.width,
+          height: result.height,
+        },
+      });
+    } catch (error) {
+      console.error("Avatar upload error:", error);
+
+      res.status(500).json({
+        success: false,
+        message: "Unable to upload profile image.",
       });
     }
   },

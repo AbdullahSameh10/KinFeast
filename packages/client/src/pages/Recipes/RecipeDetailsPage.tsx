@@ -6,7 +6,12 @@ import { useAuth } from "./../../hooks/useAuth";
 import { useLanguage } from "./../../hooks/useLanguage";
 import { translations } from "./../../i18n";
 
-import { createRecipeReview } from "./../../api/recipe-details.api";
+import {
+  createRecipeReview,
+  deleteRecipeReview,
+  updateRecipeReview,
+  type RecipeReview,
+} from "./../../api/recipe-details.api";
 import RecipeDetailsSkeleton from "./../../components/recipes/RecipeDetailsSkeleton";
 
 // Feature
@@ -75,6 +80,51 @@ function RecipeDetailsPage() {
         details.patch("reviews", [newReview, ...details.reviews]);
       } catch (err) {
         console.error("Review submission error:", err);
+      }
+    },
+    [details],
+  );
+
+  const handleReviewUpdate = useCallback(
+    async (review: RecipeReview, rating: number, comment: string) => {
+      if (!details.recipe) return;
+
+      try {
+        const updated = await updateRecipeReview(
+          details.recipe.id,
+          review.id,
+          rating,
+          comment,
+        );
+
+        details.patch(
+          "reviews",
+          details.reviews.map((item) =>
+            String(item.id) === String(review.id) ? updated : item,
+          ),
+        );
+      } catch (err) {
+        console.error("Review update error:", err);
+      }
+    },
+    [details],
+  );
+
+  const handleReviewDelete = useCallback(
+    async (review: RecipeReview) => {
+      if (!details.recipe) return;
+
+      try {
+        await deleteRecipeReview(details.recipe.id, review.id);
+
+        details.patch(
+          "reviews",
+          details.reviews.filter(
+            (item) => String(item.id) !== String(review.id),
+          ),
+        );
+      } catch (err) {
+        console.error("Review delete error:", err);
       }
     },
     [details],
@@ -224,6 +274,9 @@ function RecipeDetailsPage() {
         isAuthenticated={isAuthenticated}
         canReview={canReview}
         onReviewSubmit={handleReviewSubmit}
+        currentUserId={user?.id}
+        onReviewUpdate={handleReviewUpdate}
+        onReviewDelete={handleReviewDelete}
         t={t}
       />
     </main>

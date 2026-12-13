@@ -3,6 +3,7 @@ import {
   getUserById,
   loginUser,
   registerUser,
+  updateUserProfile,
 } from "./auth.service.js";
 import type { LoginInput, RegisterInput, UserRole } from "./auth.types.js";
 
@@ -206,5 +207,68 @@ export const getAdminArea = async (
     message: `Admin area accessed by user ${req.user?.userId}.`,
   });
 };
+export const updateMe = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
 
+      return;
+    }
 
+    const body = req.body as Record<string, unknown>;
+
+    const user = await updateUserProfile(req.user.userId, {
+      name: body.name as string | undefined,
+      bio: body.bio as string | null | undefined,
+      profile_image: body.profile_image as string | null | undefined,
+      currentPassword: body.currentPassword as string | undefined,
+      newPassword: body.newPassword as string | undefined,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Profile updated successfully.",
+      user,
+    });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "";
+
+    const known: Record<string, [number, string]> = {
+      USER_NOT_FOUND: [404, "User not found."],
+      NAME_INVALID: [400, "Name must be between 2 and 80 characters."],
+      BIO_TOO_LONG: [400, "Bio must be 500 characters or fewer."],
+      PROFILE_IMAGE_INVALID: [400, "Profile image link is not valid."],
+      CURRENT_PASSWORD_REQUIRED: [
+        400,
+        "Enter your current password to set a new one.",
+      ],
+      NEW_PASSWORD_TOO_SHORT: [
+        400,
+        "New password must be at least 8 characters long.",
+      ],
+      CURRENT_PASSWORD_INVALID: [400, "Current password is incorrect."],
+    };
+
+    if (known[code]) {
+      res.status(known[code][0]).json({
+        success: false,
+        message: known[code][1],
+      });
+
+      return;
+    }
+
+    console.error("Update profile error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to update profile.",
+    });
+  }
+};

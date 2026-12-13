@@ -8,7 +8,10 @@ import {
   getPendingRecipes,
   createRecipe,
   getTrendingRecipes,
-  searchRecipesByIngredients
+  searchRecipesByIngredients,
+  getRecipesByAuthor,
+  getOwnRecipeById,
+  deleteRecipe,
 } from "./recipe.service.js";
 import { getRecipeCategoryById } from "../recipe-categories/recipeCategory.service.js";
 import type { CreateRecipeInput, UpdateRecipeInput } from "./recipe.types.js";
@@ -580,6 +583,120 @@ export const searchRecipesByIngredientsController = async (
     res.status(500).json({
       success: false,
       message: "Unable to search recipes by ingredients.",
+    });
+  }
+};
+export const getMyRecipesController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+
+      return;
+    }
+
+    const recipes = await getRecipesByAuthor(req.user.userId);
+
+    res.status(200).json({
+      success: true,
+      recipes,
+    });
+  } catch (error) {
+    console.error("Get my recipes error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to fetch your recipes.",
+    });
+  }
+};
+
+export const getMyRecipeController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+
+      return;
+    }
+
+    const recipe = await getOwnRecipeById(
+      req.user.userId,
+      req.params.id as string,
+    );
+
+    res.status(200).json({
+      success: true,
+      recipe,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "RECIPE_NOT_FOUND") {
+      res.status(404).json({
+        success: false,
+        message: "Recipe not found.",
+      });
+
+      return;
+    }
+
+    console.error("Get my recipe error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to fetch this recipe.",
+    });
+  }
+};
+
+export const deleteRecipeController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+
+      return;
+    }
+
+    const recipe = await deleteRecipe(
+      req.user.userId,
+      req.params.id as string,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Recipe deleted.",
+      recipe,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "RECIPE_NOT_FOUND") {
+      res.status(404).json({
+        success: false,
+        message: "Recipe not found.",
+      });
+
+      return;
+    }
+
+    console.error("Delete recipe error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to delete this recipe.",
     });
   }
 };

@@ -822,3 +822,150 @@ export const searchRecipesByIngredients = async (
     recipes: [],
   };
 };
+
+export const getRecipesByAuthor = async (authorId: string) => {
+  const result = await pool.query(
+    `
+      SELECT
+        r.id,
+        r.title,
+        r.slug,
+        r.status,
+        r.recipe_image,
+        r.cooking_time,
+        r.difficulty,
+        r.created_at,
+        rc.name AS category_name,
+        (SELECT COUNT(*)::int FROM recipe_likes rl WHERE rl.recipe_id = r.id) AS like_count,
+        (SELECT COUNT(*)::int FROM recipe_reviews rv WHERE rv.recipe_id = r.id) AS review_count,
+        (SELECT COUNT(*)::int FROM recipe_views rw WHERE rw.recipe_id = r.id) AS view_count
+      FROM recipes r
+      JOIN recipe_categories rc
+        ON rc.id = r.category_id
+      WHERE r.author_id = $1
+      ORDER BY r.created_at DESC
+    `,
+    [authorId],
+  );
+
+  return result.rows;
+};
+
+export const getOwnRecipeById = async (
+  authorId: string,
+  recipeId: string,
+) => {
+  const recipeResult = await pool.query(
+    `
+      SELECT
+        id,
+        author_id,
+        cuisine_id,
+        category_id,
+        title,
+        slug,
+        description,
+        instructions,
+        cooking_time,
+        difficulty,
+        recipe_image,
+        created_at,
+        status
+      FROM recipes
+      WHERE id = $1
+        AND author_id = $2
+    `,
+    [recipeId, authorId],
+  );
+
+  if (recipeResult.rows.length === 0) {
+    throw new Error("RECIPE_NOT_FOUND");
+  }
+
+  const ingredientsResult = await pool.query(
+    `
+      SELECT
+        ri.ingredient_id,
+        i.name,
+        ri.quantity
+      FROM recipe_ingredients ri
+      JOIN ingredients i
+        ON i.id = ri.ingredient_id
+      WHERE ri.recipe_id = $1
+      ORDER BY i.name ASC
+    `,
+    [recipeId],
+  );
+
+  const mediaResult = await pool.query(
+    `
+      SELECT
+        id,
+        media_type,
+        media_url,
+        created_at
+      FROM recipe_media
+      WHERE recipe_id = $1
+      ORDER BY created_at ASC
+    `,
+    [recipeId],
+  );
+
+  return {
+    ...recipeResult.rows[0],
+    ingredients: ingredientsResult.rows,
+    media: mediaResult.rows,
+  };
+};
+
+export const deleteRecipe = async (
+  authorId: string,
+  recipeId: string,
+) => {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const owned = await client.query(
+      `
+        SELECT id
+        FROM recipes
+        WHERE id = $1
+          AND author_id = $2
+      `,
+      [recipeId, authorId],
+    );
+
+    if (owned.rows.length === 0) {
+      throw new Error("RECIPE_NOT_FOUND");
+    }
+
+    const dependentTables = [
+      "recipe_ingredients",
+      "recipe_media",
+      "recipe_keywords",
+      "recipe_reviews",
+      "recipe_likes",
+      "recipe_views",
+      "favorites",
+    ];
+
+    for (const table of dependentTables) {
+      await client.query(`DELETE FROM ${table} WHERE recipe_id = $1`, [
+        recipeId,
+      ]);
+    }
+
+    await client.query("DELETE FROM recipes WHERE id = $1", [recipeId]);
+
+    await client.query("COMMIT");
+
+    return { id: recipeId };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};

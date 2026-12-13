@@ -1,6 +1,6 @@
 import { ArrowRight, Flame, SlidersHorizontal, Utensils } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   getCuisines,
@@ -50,6 +50,8 @@ function RecipesPage() {
   const [categories, setCategories] = useState<RecipeCategory[]>([]);
   const [cuisines, setCuisines] = useState<Cuisine[]>([]);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+
   const [search, setSearch] = useState(() => getInitialRecipeFilters().search);
   const [categoryId, setCategoryId] = useState(
     () => getInitialRecipeFilters().categoryId,
@@ -71,6 +73,24 @@ function RecipesPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+
+  // The navbar search sends people here with ?search=; take the term into
+  // the filters, then drop it from the URL so it is not applied twice.
+  useEffect(() => {
+    const incoming = searchParams.get("search");
+
+    if (incoming === null) return;
+
+    setSearch(incoming);
+    setCategoryId("");
+    setCuisineId("");
+    setDifficulty(undefined);
+    setCurrentPage(1);
+
+    const next = new URLSearchParams(searchParams);
+    next.delete("search");
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
   
   useEffect(() => {
     const filters: RecipeFiltersState = {
