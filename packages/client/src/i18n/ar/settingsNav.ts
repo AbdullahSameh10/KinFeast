@@ -27,4 +27,8 @@ export const settingsNav = {
   chefSubtitle: "هذه هي الصفحة التي يراها الناس عندما يجدونك من خلال وصفة.",
   chefOpenPublic: "افتح صفحتي العامة",
   chefOpenRecipes: "إدارة وصفاتي",
+  countryLabel: "البلد",
+  countryUnset: "أفضّل عدم الذكر",
+  countryHint:
+    "الشيفات بيشوفوا جمهورهم من أنهي بلد. ما بنعرضش موقعك بالتفصيل لأي حد.",
 } as const;

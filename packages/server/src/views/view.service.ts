@@ -18,14 +18,16 @@ export const getRecipeForView = async (recipeId: string) => {
 export const recordRecipeView = async (
   userId: string,
   recipeId: string,
+  country: string | null = null,
 ) => {
   const result = await pool.query(
     `
       INSERT INTO recipe_views (
         recipe_id,
-        user_id
+        user_id,
+        country
       )
-      VALUES ($1, $2)
+      VALUES ($1, $2, $3)
       ON CONFLICT (user_id, recipe_id)
       DO NOTHING
       RETURNING
@@ -34,7 +36,7 @@ export const recordRecipeView = async (
         user_id,
         viewed_at
     `,
-    [recipeId, userId],
+    [recipeId, userId, country],
   );
   return result.rows[0] ?? null;
 };

@@ -5,19 +5,20 @@ const DAYS = 30;
 export const recordChefProfileView = async (
   chefId: string,
   viewerId: string | null,
+  country: string | null = null,
 ) => {
   if (viewerId && viewerId === chefId) return null;
 
   const result = await pool.query(
     `
-      INSERT INTO chef_profile_views (chef_id, viewer_id)
-      VALUES ($1, $2)
+      INSERT INTO chef_profile_views (chef_id, viewer_id, country)
+      VALUES ($1, $2, $3)
       ON CONFLICT (chef_id, viewer_id, viewed_on)
         WHERE viewer_id IS NOT NULL
       DO NOTHING
       RETURNING id
     `,
-    [chefId, viewerId],
+    [chefId, viewerId, country],
   );
 
   return result.rows[0] ?? null;
@@ -169,9 +170,106 @@ export const getChefAnalytics = async (chefId: string) => {
     [chefId, DAYS],
   );
 
+  const topCategories = await pool.query(
+    `
+      SELECT
+        c.id,
+        c.name,
+        c.slug,
+        COALESCE(v.view_count, 0)::int AS views,
+        COALESCE(l.like_count, 0)::int AS likes,
+        COALESCE(v.recipe_count, 0)::int AS recipes
+      FROM recipes r
+      JOIN recipe_categories c ON c.id = r.category_id
+      LEFT JOIN (
+        SELECT r2.category_id, COUNT(rv.id) AS view_count, COUNT(DISTINCT r2.id) AS recipe_count
+        FROM recipes r2
+        LEFT JOIN recipe_views rv ON rv.recipe_id = r2.id
+        WHERE r2.author_id = $1
+        GROUP BY r2.category_id
+      ) v ON v.category_id = c.id
+      LEFT JOIN (
+        SELECT r3.category_id, COUNT(rl.recipe_id) AS like_count
+        FROM recipes r3
+        LEFT JOIN recipe_likes rl ON rl.recipe_id = r3.id
+        WHERE r3.author_id = $1
+        GROUP BY r3.category_id
+      ) l ON l.category_id = c.id
+      WHERE r.author_id = $1
+      GROUP BY c.id, c.name, c.slug, v.view_count, l.like_count, v.recipe_count
+      ORDER BY COALESCE(v.view_count, 0) DESC, COALESCE(l.like_count, 0) DESC
+      LIMIT 8
+    `,
+    [chefId],
+  );
+
+  const audienceByCountry = await pool.query(
+    `
+      WITH visitors AS (
+        SELECT rv.country
+        FROM recipe_views rv
+        JOIN recipes r ON r.id = rv.recipe_id
+        WHERE r.author_id = $1
+        UNION ALL
+        SELECT pv.country
+        FROM chef_profile_views pv
+        WHERE pv.chef_id = $1
+      )
+      SELECT
+        COALESCE(country, 'unknown') AS country,
+        COUNT(*)::int AS views
+      FROM visitors
+      GROUP BY 1
+      ORDER BY views DESC
+      LIMIT 15
+    `,
+    [chefId],
+  );
+
+  const recipeCountries = await pool.query(
+    `
+      SELECT
+        r.id,
+        country_counts.country,
+        country_counts.total
+      FROM recipes r
+      JOIN LATERAL (
+        SELECT COALESCE(rv.country, 'unknown') AS country, COUNT(*)::int AS total
+        FROM recipe_views rv
+        WHERE rv.recipe_id = r.id
+        GROUP BY 1
+        ORDER BY total DESC
+        LIMIT 3
+      ) country_counts ON TRUE
+      WHERE r.author_id = $1
+      ORDER BY r.id
+    `,
+    [chefId],
+  );
+
+  const countriesByRecipe = new Map<
+    string,
+    { country: string; views: number }[]
+  >();
+
+  for (const row of recipeCountries.rows) {
+    const key = String(row.id);
+    const list = countriesByRecipe.get(key) ?? [];
+
+    list.push({ country: row.country, views: row.total });
+    countriesByRecipe.set(key, list);
+  }
+
+  const recipesWithCountries = recipes.rows.map((recipe) => ({
+    ...recipe,
+    countries: countriesByRecipe.get(String(recipe.id)) ?? [],
+  }));
+
   return {
     totals: totals.rows[0],
-    recipes: recipes.rows,
+    topCategories: topCategories.rows,
+    audienceByCountry: audienceByCountry.rows,
+    recipes: recipesWithCountries,
     viewsByDay: viewsByDay.rows,
     profileViewsByDay: profileViewsByDay.rows,
     followersByDay: followersByDay.rows,

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
 import { updateMyProfile } from "../../api/me.api";
+import { COUNTRIES } from "../../data/countries";
 import { uploadAvatar } from "../../api/uploads.api";
 import { useAuth } from "../../hooks/useAuth";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
@@ -37,6 +38,7 @@ function SettingsPage() {
   const [name, setName] = useState(user?.name ?? "");
   const [bio, setBio] = useState(user?.bio ?? "");
   const [photo, setPhoto] = useState(user?.profile_image ?? "");
+  const [country, setCountry] = useState(user?.country ?? "");
 
   const [isUploading, setIsUploading] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
@@ -58,7 +60,8 @@ function SettingsPage() {
     setName(user?.name ?? "");
     setBio(user?.bio ?? "");
     setPhoto(user?.profile_image ?? "");
-  }, [user?.name, user?.bio, user?.profile_image]);
+    setCountry(user?.country ?? "");
+  }, [user?.name, user?.bio, user?.profile_image, user?.country]);
 
   if (!user) return null;
 
@@ -103,6 +106,7 @@ function SettingsPage() {
         name: trimmedName,
         bio: bio.trim(),
         profile_image: photo.trim(),
+        country: country || null,
       });
 
       updateUser(updated);
@@ -340,6 +344,31 @@ function SettingsPage() {
                       autoComplete="name"
                       className={inputClass}
                     />
+                  </div>
+
+                  <div>
+                    <label htmlFor="settings-country" className={labelClass}>
+                      {nav.countryLabel}
+                    </label>
+
+                    <select
+                      id="settings-country"
+                      value={country}
+                      onChange={(event) => setCountry(event.target.value)}
+                      className={inputClass}
+                    >
+                      <option value="">{nav.countryUnset}</option>
+
+                      {COUNTRIES.map((option) => (
+                        <option key={option.code} value={option.code}>
+                          {option.name}
+                        </option>
+                      ))}
+                    </select>
+
+                    <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+                      {nav.countryHint}
+                    </p>
                   </div>
 
                   <div>

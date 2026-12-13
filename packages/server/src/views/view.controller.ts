@@ -5,6 +5,7 @@ import {
   getRecipeViewCount,
   recordRecipeView,
 } from "./view.service.js";
+import { resolveViewerCountry } from "../lib/country.js";
 export const recordRecipeViewController = async (
   req: AuthenticatedRequest,
   res: Response,
@@ -34,7 +35,8 @@ export const recordRecipeViewController = async (
       });
       return;
     }
-    const view = await recordRecipeView(req.user.userId, recipeId);
+    const country = await resolveViewerCountry(req, req.user.userId);
+    const view = await recordRecipeView(req.user.userId, recipeId, country);
     if (!view) {
       res.status(200).json({
         success: true,

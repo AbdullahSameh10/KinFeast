@@ -29,6 +29,7 @@ export interface UpdateProfileInput {
   name?: string;
   bio?: string | null;
   profile_image?: string | null;
+  country?: string | null;
   currentPassword?: string;
   newPassword?: string;
 }

@@ -12,6 +12,7 @@ export interface RegisterData {
     website?: string;
     description?: string;
   };
+  country?: string | null;
   marketingSourceId: string;
   marketingOtherDetails?: string | null;
 }
@@ -21,6 +22,7 @@ export interface LoginData {
 }
 export interface AuthUser {
   id: string;
+  country?: string | null;
   name: string;
   email: string;
   role: "user" | "chef" | "admin" | "employer";

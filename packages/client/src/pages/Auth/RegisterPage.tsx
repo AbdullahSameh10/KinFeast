@@ -33,6 +33,7 @@ import {
   getMarketingSources,
   type MarketingSource,
 } from "../../api/marketing.api";
+import { COUNTRIES } from "../../data/countries";
 import { useAuth } from "../../hooks/useAuth";
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
@@ -70,6 +71,7 @@ export default function RegisterPage() {
   const [orgName, setOrgName] = useState("");
   const [orgType, setOrgType] = useState("restaurant");
   const [marketingSourceId, setMarketingSourceId] = useState("");
+  const [country, setCountry] = useState("");
   const [marketingOtherDetails, setMarketingOtherDetails] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -291,6 +293,7 @@ export default function RegisterPage() {
           role === "employer"
             ? { orgName: orgName.trim(), orgType }
             : undefined,
+        country: country || null,
         marketingSourceId: selectedSource.id,
         marketingOtherDetails:
           selectedSource.source_key === "other"
@@ -708,6 +711,42 @@ export default function RegisterPage() {
                           </select>
                         </div>
                       )}
+
+                      <div className="pt-2">
+                        <label
+                          htmlFor="register-country"
+                          className="mb-1.5 block text-sm font-semibold text-stone-800 dark:text-stone-200"
+                        >
+                          {trCareers(
+                            "Where do you cook from? (optional)",
+                            "من وين تطبخ؟ (اختياري)",
+                          )}
+                        </label>
+
+                        <select
+                          id="register-country"
+                          value={country}
+                          onChange={(event) => setCountry(event.target.value)}
+                          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                        >
+                          <option value="">
+                            {trCareers("Prefer not to say", "أفضّل عدم الذكر")}
+                          </option>
+
+                          {COUNTRIES.map((option) => (
+                            <option key={option.code} value={option.code}>
+                              {option.name}
+                            </option>
+                          ))}
+                        </select>
+
+                        <p className="mt-1.5 text-xs text-stone-500 dark:text-stone-400">
+                          {trCareers(
+                            "Chefs see which countries their audience comes from. We never show anyone your exact location.",
+                            "الشيفات بيشوفوا جمهورهم من أنهي بلد. ما بنعرضش موقعك بالتفصيل لأي حد.",
+                          )}
+                        </p>
+                      </div>
                     </fieldset>
                   )}
 

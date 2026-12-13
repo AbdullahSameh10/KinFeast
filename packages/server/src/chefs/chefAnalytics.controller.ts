@@ -7,6 +7,7 @@ import {
   getChefIdByUsername,
   recordChefProfileView,
 } from "./chefAnalytics.service.js";
+import { resolveViewerCountry } from "../lib/country.js";
 
 const viewerFromRequest = (req: Request): string | null => {
   const header = req.headers.authorization;
@@ -52,7 +53,10 @@ export const recordChefProfileViewController = async (
       return;
     }
 
-    await recordChefProfileView(chefId, viewerFromRequest(req));
+    const viewerId = viewerFromRequest(req);
+    const country = await resolveViewerCountry(req, viewerId);
+
+    await recordChefProfileView(chefId, viewerId, country);
 
     res.status(200).json({ success: true });
   } catch (error) {

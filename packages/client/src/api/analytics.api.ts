@@ -13,6 +13,25 @@ export interface ChefAnalyticsTotals {
   average_rating: number | null;
 }
 
+export interface ChefAnalyticsCategory {
+  id: number;
+  name: string;
+  slug: string;
+  views: number;
+  likes: number;
+  recipes: number;
+}
+
+export interface ChefAnalyticsCountry {
+  country: string;
+  views: number;
+}
+
+export interface ChefAnalyticsRecipeCountry {
+  country: string;
+  views: number;
+}
+
 export interface ChefAnalyticsRecipe {
   id: string;
   title: string;
@@ -24,6 +43,7 @@ export interface ChefAnalyticsRecipe {
   views: number;
   reviews: number;
   average_rating: number | null;
+  countries: ChefAnalyticsRecipeCountry[];
 }
 
 export interface ChefAnalyticsPoint {
@@ -33,6 +53,8 @@ export interface ChefAnalyticsPoint {
 
 export interface ChefAnalytics {
   totals: ChefAnalyticsTotals;
+  topCategories: ChefAnalyticsCategory[];
+  audienceByCountry: ChefAnalyticsCountry[];
   recipes: ChefAnalyticsRecipe[];
   viewsByDay: ChefAnalyticsPoint[];
   profileViewsByDay: ChefAnalyticsPoint[];

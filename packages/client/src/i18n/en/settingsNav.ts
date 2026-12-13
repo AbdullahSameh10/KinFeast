@@ -27,4 +27,8 @@ export const settingsNav = {
   chefSubtitle: "This is the page people see when they find you through a recipe.",
   chefOpenPublic: "Open my public page",
   chefOpenRecipes: "Manage my recipes",
+  countryLabel: "Country",
+  countryUnset: "Prefer not to say",
+  countryHint:
+    "Chefs see which countries their audience comes from. Your exact location is never shown.",
 } as const;

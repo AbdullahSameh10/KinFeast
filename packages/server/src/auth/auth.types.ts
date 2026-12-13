@@ -12,6 +12,7 @@ export interface RegisterInput {
     website?: unknown;
     description?: unknown;
   };
+  country?: string | null;
   marketingSourceId: string;
   marketingOtherDetails?: string | null;
 }

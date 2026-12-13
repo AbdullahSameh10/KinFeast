@@ -16,6 +16,7 @@ import {
   type ChefAnalytics,
   type ChefAnalyticsPoint,
 } from "../../api/analytics.api";
+import { countryName } from "../../data/countries";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 const numberFormat = new Intl.NumberFormat("en");
@@ -232,6 +233,100 @@ function ChefAnalyticsPage() {
               </section>
             </div>
 
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+                <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+                  Top categories
+                </h2>
+
+                <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Which kinds of recipe pull the most attention.
+                </p>
+
+                {analytics.topCategories.length === 0 ? (
+                  <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+                    Publish a recipe and its category shows up here.
+                  </p>
+                ) : (
+                  <ul className="mt-5 space-y-3">
+                    {analytics.topCategories.map((category) => (
+                      <li
+                        key={category.id}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-stone-100 px-4 py-3 dark:border-stone-800"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-stone-900 dark:text-white">
+                            {category.name}
+                          </span>
+                          <span className="text-xs text-stone-500 dark:text-stone-400">
+                            {numberFormat.format(category.recipes)}{" "}
+                            {category.recipes === 1 ? "recipe" : "recipes"}
+                          </span>
+                        </span>
+
+                        <span className="flex shrink-0 items-center gap-3 text-xs text-stone-500 dark:text-stone-400">
+                          <span className="inline-flex items-center gap-1">
+                            <Eye size={13} />
+                            {numberFormat.format(category.views)}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Heart size={13} />
+                            {numberFormat.format(category.likes)}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+                <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+                  Where your audience is
+                </h2>
+
+                <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  Views of your recipes and visits to your chef page, by country.
+                </p>
+
+                {analytics.audienceByCountry.length === 0 ? (
+                  <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+                    No views recorded yet, so there is nothing to map.
+                  </p>
+                ) : (
+                  <ul className="mt-5 space-y-2.5">
+                    {analytics.audienceByCountry.map((row) => {
+                      const top = analytics.audienceByCountry[0]?.views || 1;
+                      const width = Math.max(
+                        6,
+                        Math.round((row.views / top) * 100),
+                      );
+
+                      return (
+                        <li key={row.country}>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="font-semibold text-stone-800 dark:text-stone-200">
+                              {countryName(row.country)}
+                            </span>
+                            <span className="tabular-nums text-stone-500 dark:text-stone-400">
+                              {numberFormat.format(row.views)}
+                            </span>
+                          </div>
+
+                          <div className="mt-1 h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800">
+                            <div
+                              className="h-2 rounded-full bg-orange-500/80"
+                              style={{ width: `${width}%` }}
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            </div>
+
             <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-stone-950 dark:text-white">
@@ -259,6 +354,7 @@ function ChefAnalyticsPage() {
                         <th className="pb-3 text-right font-semibold">Likes</th>
                         <th className="pb-3 text-right font-semibold">Reviews</th>
                         <th className="pb-3 text-right font-semibold">Rating</th>
+                        <th className="pb-3 pl-4 font-semibold">Top countries</th>
                       </tr>
                     </thead>
 
@@ -291,6 +387,16 @@ function ChefAnalyticsPage() {
                           </td>
                           <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
                             {recipe.average_rating ?? "—"}
+                          </td>
+                          <td className="py-3 pl-4 text-xs text-stone-500 dark:text-stone-400">
+                            {recipe.countries.length === 0
+                              ? "—"
+                              : recipe.countries
+                                  .map(
+                                    (entry) =>
+                                      `${countryName(entry.country)} ${numberFormat.format(entry.views)}`,
+                                  )
+                                  .join(" · ")}
                           </td>
                         </tr>
                       ))}

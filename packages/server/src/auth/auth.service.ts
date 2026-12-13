@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import pool from "../config/database.js";
+import { normalizeCountry } from "../lib/country.js";
 import type { RegisterInput, LoginInput } from "./auth.types.js";
 import { parseEmployerProfile } from "../careers/careers.service.js";
 export const registerUser = async (input: RegisterInput) => {
@@ -59,9 +60,10 @@ export const registerUser = async (input: RegisterInput) => {
           name,
           email,
           password_hash,
-          role
+          role,
+          country
         )
-        VALUES ($1, $2, $3, $4)
+        VALUES ($1, $2, $3, $4, $5)
         RETURNING
           id,
           name,
@@ -69,9 +71,10 @@ export const registerUser = async (input: RegisterInput) => {
           role,
           bio,
           profile_image,
+          country,
           created_at
       `,
-      [name, email, passwordHash, role],
+      [name, email, passwordHash, role, normalizeCountry(input.country)],
     );
     const user = userResult.rows[0];
     if (role === "employer") {
@@ -183,6 +186,7 @@ export interface UpdateProfileInput {
   name?: string;
   bio?: string | null;
   profile_image?: string | null;
+  country?: string | null;
   currentPassword?: string;
   newPassword?: string;
 }
@@ -243,6 +247,11 @@ export const updateUserProfile = async (
     throw new Error("PROFILE_IMAGE_INVALID");
   }
 
+  const country =
+    input.country === undefined
+      ? undefined
+      : normalizeCountry(input.country ?? "");
+
   let passwordHash: string | null = null;
 
   if (input.newPassword !== undefined) {
@@ -281,6 +290,7 @@ export const updateUserProfile = async (
         name = CASE WHEN $1::boolean THEN $2 ELSE name END,
         bio = CASE WHEN $3::boolean THEN $4 ELSE bio END,
         profile_image = CASE WHEN $5::boolean THEN $6 ELSE profile_image END,
+        country = CASE WHEN $9::boolean THEN $10 ELSE country END,
         password_hash = COALESCE($7, password_hash)
       WHERE id = $8
       RETURNING
@@ -290,6 +300,7 @@ export const updateUserProfile = async (
         role,
         bio,
         profile_image,
+        country,
         created_at
     `,
     [
@@ -301,6 +312,8 @@ export const updateUserProfile = async (
       profileImage ? profileImage : null,
       passwordHash,
       userId,
+      country !== undefined,
+      country ?? null,
     ],
   );
 
