@@ -272,7 +272,6 @@ function LoginPage() {
                   {t.login.noAccount}{" "}
                   <Link
                     to="/register"
-                    viewTransition
                     className="font-bold text-orange-600 transition-colors hover:text-orange-500 dark:text-orange-400"
                   >
                     {t.login.createAccount}

@@ -348,7 +348,7 @@ export default function RegisterPage() {
 
             <button
               type="button"
-              onClick={() => navigate("/login", { viewTransition: true })}
+              onClick={() => navigate("/login")}
               className="group mt-9 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_25px_-12px_rgba(249,115,22,0.8)] transition hover:bg-orange-800 hover:shadow-[0_16px_30px_-12px_rgba(249,115,22,0.9)] sm:w-auto sm:min-w-56"
             >
               {t.success.signIn}
@@ -1059,7 +1059,6 @@ export default function RegisterPage() {
                   {t.hasAccount}{" "}
                   <Link
                     to="/login"
-                    viewTransition
                     className="font-bold text-orange-600 transition-colors hover:text-orange-500 dark:text-orange-400"
                   >
                     {t.signIn}

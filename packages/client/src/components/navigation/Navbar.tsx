@@ -317,7 +317,6 @@ function Navbar() {
               {/* Desktop Login */}
               <Link
                 to="/login"
-                viewTransition
                 className="hidden rounded-full px-4 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-200 dark:text-stone-200 dark:hover:bg-stone-800 sm:block"
               >
                 {t.login}
@@ -326,7 +325,6 @@ function Navbar() {
               {/* Desktop Signup */}
               <Link
                 to="/register"
-                viewTransition
                 className="hidden rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200 sm:block"
               >
                 {t.signup}
@@ -508,7 +506,6 @@ function Navbar() {
               <div className="flex flex-col gap-3">
                 <Link
                   to="/login"
-                  viewTransition
                   onClick={closeMobileMenu}
                   tabIndex={isMenuOpen ? 0 : -1}
                   className="rounded-full border border-stone-200 px-5 py-3 text-center text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-900"
@@ -518,7 +515,6 @@ function Navbar() {
 
                 <Link
                   to="/register"
-                  viewTransition
                   onClick={closeMobileMenu}
                   tabIndex={isMenuOpen ? 0 : -1}
                   className="rounded-full bg-stone-900 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
