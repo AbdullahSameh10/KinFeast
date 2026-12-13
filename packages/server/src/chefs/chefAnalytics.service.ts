@@ -12,7 +12,9 @@ export const recordChefProfileView = async (
     `
       INSERT INTO chef_profile_views (chef_id, viewer_id)
       VALUES ($1, $2)
-      ON CONFLICT (chef_id, viewer_id, viewed_on) DO NOTHING
+      ON CONFLICT (chef_id, viewer_id, viewed_on)
+        WHERE viewer_id IS NOT NULL
+      DO NOTHING
       RETURNING id
     `,
     [chefId, viewerId],
