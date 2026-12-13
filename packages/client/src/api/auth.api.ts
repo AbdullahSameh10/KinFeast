@@ -48,3 +48,38 @@ export const getChefArea = async (): Promise<AuthResponse> =>
   (await apiClient.get<AuthResponse>("/auth/chef-area")).data;
 export const getAdminArea = async (): Promise<AuthResponse> =>
   (await apiClient.get<AuthResponse>("/auth/admin-area")).data;
+
+export interface SimpleAuthResponse {
+  success: boolean;
+  message: string;
+  code?: string;
+}
+
+export const requestPasswordReset = async (
+  email: string,
+): Promise<SimpleAuthResponse> =>
+  (
+    await apiClient.post<SimpleAuthResponse>("/auth/forgot-password", {
+      email,
+    })
+  ).data;
+
+export const submitPasswordReset = async (
+  token: string,
+  password: string,
+): Promise<SimpleAuthResponse> =>
+  (
+    await apiClient.post<SimpleAuthResponse>("/auth/reset-password", {
+      token,
+      password,
+    })
+  ).data;
+
+export const confirmEmailAddress = async (
+  token: string,
+): Promise<SimpleAuthResponse> =>
+  (
+    await apiClient.post<SimpleAuthResponse>("/auth/verify-email", {
+      token,
+    })
+  ).data;

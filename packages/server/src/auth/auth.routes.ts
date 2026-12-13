@@ -4,6 +4,10 @@ import {
   register,
   getMe,
   updateMe,
+  forgotPassword,
+  resetPassword,
+  verifyEmail,
+  resendVerification,
   getChefArea,
   getAdminArea,
 } from "./auth.controller.js";
@@ -16,6 +20,14 @@ router.post("/register", register);
 router.post("/login", login);
 router.get("/me", authenticateToken, getMe);
 router.put("/me", authenticateToken, updateMe);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
+router.post("/verify-email", verifyEmail);
+router.post(
+  "/resend-verification",
+  authenticateToken,
+  resendVerification,
+);
 router.get("/chef-area", authenticateToken, requireRole("chef"), getChefArea);
 router.get("/admin-area", authenticateToken, requireRole("admin"), getAdminArea);
 

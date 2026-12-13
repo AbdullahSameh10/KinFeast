@@ -1,10 +1,21 @@
 import type { Request, Response } from "express";
+import bcrypt from "bcrypt";
+
 import {
   getUserById,
   loginUser,
   registerUser,
   updateUserProfile,
 } from "./auth.service.js";
+import {
+  consumeAuthToken,
+  createAuthToken,
+  findUserByEmail,
+  isEmailVerified,
+  markEmailVerified,
+  setUserPassword,
+} from "./authToken.service.js";
+import { getAppUrl, isMailConfigured, sendMail } from "../mail/mail.service.js";
 import type { LoginInput, RegisterInput, UserRole } from "./auth.types.js";
 
 declare global {
@@ -269,6 +280,239 @@ export const updateMe = async (
     res.status(500).json({
       success: false,
       message: "Unable to update profile.",
+    });
+  }
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const mailNotConfigured = (res: Response): void => {
+  res.status(503).json({
+    success: false,
+    code: "EMAIL_NOT_CONFIGURED",
+    message: "Email sending is not set up yet.",
+  });
+};
+
+const resetEmail = (name: string, link: string) => ({
+  subject: "Reset your KinFeast password",
+  text: `Hello ${name},\n\nUse this link to choose a new password. It works once and expires in 15 minutes.\n\n${link}\n\nIf you did not ask for this, you can ignore this email.`,
+  html: `<p>Hello ${name},</p><p>Use the link below to choose a new password. It works once and expires in 15 minutes.</p><p><a href="${link}">Choose a new password</a></p><p>If you did not ask for this, you can ignore this email.</p>`,
+});
+
+const verificationEmail = (name: string, link: string) => ({
+  subject: "Confirm your KinFeast email",
+  text: `Hello ${name},\n\nConfirm your email address to finish setting up your KinFeast account. The link expires in 24 hours.\n\n${link}\n\nIf you did not create an account, you can ignore this email.`,
+  html: `<p>Hello ${name},</p><p>Confirm your email address to finish setting up your KinFeast account. The link expires in 24 hours.</p><p><a href="${link}">Confirm my email</a></p><p>If you did not create an account, you can ignore this email.</p>`,
+});
+
+export const forgotPassword = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { email } = req.body as { email?: string };
+
+    if (!email || !EMAIL_PATTERN.test(email.trim())) {
+      res.status(400).json({
+        success: false,
+        message: "Enter a valid email address.",
+      });
+
+      return;
+    }
+
+    if (!isMailConfigured()) {
+      mailNotConfigured(res);
+
+      return;
+    }
+
+    const user = await findUserByEmail(email);
+
+    if (user) {
+      const token = await createAuthToken(user.id, "password_reset", 15);
+      const link = `${getAppUrl()}/reset-password?token=${token}`;
+
+      await sendMail({
+        to: user.email,
+        ...resetEmail(user.name, link),
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "If that email has an account, a reset link is on its way.",
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "EMAIL_NOT_CONFIGURED") {
+      mailNotConfigured(res);
+
+      return;
+    }
+
+    console.error("Forgot password error:", error);
+
+    res.status(502).json({
+      success: false,
+      message: "We could not send the email. Try again in a moment.",
+    });
+  }
+};
+
+export const resetPassword = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { token, password } = req.body as {
+      token?: string;
+      password?: string;
+    };
+
+    if (!token || !password || password.length < 8) {
+      res.status(400).json({
+        success: false,
+        message: "Enter a new password of at least 8 characters.",
+      });
+
+      return;
+    }
+
+    const userId = await consumeAuthToken(token, "password_reset");
+
+    if (!userId) {
+      res.status(400).json({
+        success: false,
+        message: "This reset link is invalid or has expired.",
+      });
+
+      return;
+    }
+
+    await setUserPassword(userId, await bcrypt.hash(password, 12));
+
+    res.status(200).json({
+      success: true,
+      message: "Your password has been changed. You can sign in now.",
+    });
+  } catch (error) {
+    console.error("Reset password error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to reset the password.",
+    });
+  }
+};
+
+export const verifyEmail = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const { token } = req.body as { token?: string };
+
+    if (!token) {
+      res.status(400).json({
+        success: false,
+        message: "This confirmation link is incomplete.",
+      });
+
+      return;
+    }
+
+    const userId = await consumeAuthToken(token, "email_verification");
+
+    if (!userId) {
+      res.status(400).json({
+        success: false,
+        message: "This confirmation link is invalid or has expired.",
+      });
+
+      return;
+    }
+
+    await markEmailVerified(userId);
+
+    res.status(200).json({
+      success: true,
+      message: "Your email address is confirmed.",
+    });
+  } catch (error) {
+    console.error("Verify email error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to confirm the email address.",
+    });
+  }
+};
+
+export const resendVerification = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+
+      return;
+    }
+
+    if (!isMailConfigured()) {
+      mailNotConfigured(res);
+
+      return;
+    }
+
+    if (await isEmailVerified(req.user.userId)) {
+      res.status(200).json({
+        success: true,
+        message: "This email address is already confirmed.",
+      });
+
+      return;
+    }
+
+    const user = await getUserById(req.user.userId);
+
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+
+      return;
+    }
+
+    const token = await createAuthToken(user.id, "email_verification", 1440);
+    const link = `${getAppUrl()}/verify-email?token=${token}`;
+
+    await sendMail({
+      to: user.email,
+      ...verificationEmail(user.name, link),
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Confirmation email sent.",
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "EMAIL_NOT_CONFIGURED") {
+      mailNotConfigured(res);
+
+      return;
+    }
+
+    console.error("Resend verification error:", error);
+
+    res.status(502).json({
+      success: false,
+      message: "We could not send the email. Try again in a moment.",
     });
   }
 };

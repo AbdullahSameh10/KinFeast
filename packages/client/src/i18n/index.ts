@@ -67,6 +67,8 @@ import { dashboard as enDashboard } from "./en/dashboard";
 import { dashboard as arDashboard } from "./ar/dashboard";
 import { recipeForm as enRecipeForm } from "./en/recipeForm";
 import { recipeForm as arRecipeForm } from "./ar/recipeForm";
+import { passwordReset as enPasswordReset, passwordResetMore as enPasswordResetMore } from "./en/passwordReset";
+import { passwordReset as arPasswordReset, passwordResetMore as arPasswordResetMore } from "./ar/passwordReset";
 
 export const translations = {
   en: {
@@ -95,6 +97,8 @@ export const translations = {
     settings: enSettings,
     dashboard: enDashboard,
     recipeForm: enRecipeForm,
+    passwordReset: enPasswordReset,
+    passwordResetMore: enPasswordResetMore,
   },
   ar: {
     navbar: arNavbar,
@@ -122,5 +126,7 @@ export const translations = {
     settings: arSettings,
     dashboard: arDashboard,
     recipeForm: arRecipeForm,
+    passwordReset: arPasswordReset,
+    passwordResetMore: arPasswordResetMore,
   },
 } as const;

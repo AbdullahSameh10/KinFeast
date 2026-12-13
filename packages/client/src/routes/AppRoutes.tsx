@@ -56,6 +56,21 @@ const AdminEmployersPage = lazy(
 
 // Authentication pages
 const LoginPage = lazy(() => import("../pages/Auth/LoginPage"));
+const ForgotPasswordPage = lazy(() =>
+  import("../pages/Auth/PasswordResetPages").then((m) => ({
+    default: m.ForgotPasswordPage,
+  })),
+);
+const ResetPasswordPage = lazy(() =>
+  import("../pages/Auth/PasswordResetPages").then((m) => ({
+    default: m.ResetPasswordPage,
+  })),
+);
+const VerifyEmailPage = lazy(() =>
+  import("../pages/Auth/PasswordResetPages").then((m) => ({
+    default: m.VerifyEmailPage,
+  })),
+);
 const RegisterPage = lazy(() => import("../pages/Auth/RegisterPage"));
 
 // Chef pages
@@ -192,9 +207,9 @@ function AppRoutes() {
           <Route
             path="/dashboard"
             element={
-              <RoleRoute allowedRole="user">
+              <ProtectedRoute>
                 <UserDashboardPage />
-              </RoleRoute>
+              </ProtectedRoute>
             }
           />
 
@@ -300,6 +315,12 @@ function AppRoutes() {
               </GuestRoute>
             }
           />
+
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
 
           <Route path="/trending" element={<TrendingPage />} />
 
