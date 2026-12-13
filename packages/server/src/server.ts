@@ -68,7 +68,7 @@ app.listen(PORT, () => {
     !process.env.CLOUDINARY_API_SECRET?.trim()
   ) {
     console.warn(
-      "[images] CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY or CLOUDINARY_API_SECRET is missing; image uploads will fail.",
+      "[images] Cloudinary settings are incomplete; avatar and recipe image uploads will fail.",
     );
   }
 });
