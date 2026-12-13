@@ -5,7 +5,11 @@ import { StarRating } from "./StarRating";
 import { ReviewForm } from "./ReviewForm";
 import { Card } from "../../../components/ui/Card";
 import { computeAverageRating, formatRecipeDate } from "../utils";
-import type { RecipeReview } from "../../../api/recipe-details.api";
+import {
+  reportReview,
+  type RecipeReview,
+  type ReviewReportReason,
+} from "../../../api/recipe-details.api";
 
 interface ReviewsSectionProps {
   reviews: RecipeReview[];
@@ -117,6 +121,7 @@ export function ReviewsSection({
                     String(currentUserId) === String(review.user_id)
                   }
                   labels={t.reviews}
+                  canReport={isAuthenticated}
                   onUpdate={onReviewUpdate}
                   onDelete={onReviewDelete}
                 />
@@ -157,6 +162,7 @@ interface ReviewItemProps {
   review: RecipeReview;
   language: string;
   isOwn: boolean;
+  canReport: boolean;
   labels: {
     edit: string;
     save: string;
@@ -164,6 +170,7 @@ interface ReviewItemProps {
     saving: string;
     remove: string;
     confirmRemove: string;
+    [key: string]: string;
   };
   onUpdate?: (
     review: RecipeReview,
@@ -177,10 +184,32 @@ function ReviewItem({
   review,
   language,
   isOwn,
+  canReport,
   labels,
   onUpdate,
   onDelete,
 }: ReviewItemProps) {
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportMessage, setReportMessage] = useState("");
+  const [reportError, setReportError] = useState("");
+  const [isReporting, setIsReporting] = useState(false);
+
+  const sendReport = async (reason: ReviewReportReason) => {
+    setIsReporting(true);
+    setReportError("");
+    setReportMessage("");
+
+    try {
+      const result = await reportReview(String(review.id), reason);
+
+      setReportMessage(result.message || labels.reportSent);
+      setReportOpen(false);
+    } catch {
+      setReportError(labels.reportFailed);
+    } finally {
+      setIsReporting(false);
+    }
+  };
   const [isEditing, setIsEditing] = useState(false);
   const [rating, setRating] = useState(review.rating);
   const [comment, setComment] = useState(review.comment ?? "");
@@ -287,6 +316,73 @@ function ReviewItem({
               >
                 {labels.remove}
               </button>
+            </div>
+          )}
+
+          {!isOwn && canReport && (
+            <div className="mt-4">
+              {!reportOpen && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportOpen(true);
+                    setReportMessage("");
+                    setReportError("");
+                  }}
+                  className="text-xs font-semibold text-stone-500 underline-offset-4 transition hover:text-red-600 hover:underline dark:text-stone-400 dark:hover:text-red-400"
+                >
+                  {labels.report}
+                </button>
+              )}
+
+              {reportOpen && (
+                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-700 dark:bg-stone-950">
+                  <p className="text-xs font-semibold text-stone-700 dark:text-stone-300">
+                    {labels.reportTitle}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {(
+                      [
+                        ["spam", labels.reportSpam],
+                        ["abuse", labels.reportAbuse],
+                        ["off-topic", labels.reportOffTopic],
+                        ["other", labels.reportOther],
+                      ] as const
+                    ).map(([reason, label]) => (
+                      <button
+                        key={reason}
+                        type="button"
+                        disabled={isReporting}
+                        onClick={() => void sendReport(reason)}
+                        className="rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:text-red-600 disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                      >
+                        {label}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={() => setReportOpen(false)}
+                      className="rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-500 transition hover:text-stone-700 dark:text-stone-400"
+                    >
+                      {labels.cancelReport}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {reportMessage && (
+                <p className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  {reportMessage}
+                </p>
+              )}
+
+              {reportError && (
+                <p className="mt-2 text-xs font-semibold text-red-600 dark:text-red-400">
+                  {reportError}
+                </p>
+              )}
             </div>
           )}
         </>

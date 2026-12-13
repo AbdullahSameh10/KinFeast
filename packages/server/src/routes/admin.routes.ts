@@ -14,6 +14,11 @@ import {
 } from "../contact/contact.controller.js";
 
 import {
+  getReviewReportsController,
+  updateReviewReportStatusController,
+} from "../reviews/reviewReport.controller.js";
+
+import {
   getAdminChefsController,
   getAdminDashboardController,
   getAdminRecipeFiltersController,
@@ -104,6 +109,20 @@ router.patch(
   authenticateToken,
   requireRole("admin"),
   updateContactMessageStatusController,
+);
+
+router.get(
+  "/review-reports",
+  authenticateToken,
+  requireRole("admin"),
+  getReviewReportsController,
+);
+
+router.patch(
+  "/review-reports/:id",
+  authenticateToken,
+  requireRole("admin"),
+  updateReviewReportStatusController,
 );
 
 export default router;

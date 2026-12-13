@@ -350,3 +350,18 @@ export async function deleteRecipeReview(
     );
   }
 }
+
+export type ReviewReportReason = "spam" | "abuse" | "off-topic" | "other";
+
+export const reportReview = async (
+  reviewId: string,
+  reason: ReviewReportReason,
+  note?: string,
+): Promise<{ success: boolean; message: string }> => {
+  const { data } = await apiClient.post<{ success: boolean; message: string }>(
+    `/reviews/${reviewId}/report`,
+    { reason, note },
+  );
+
+  return data;
+};
