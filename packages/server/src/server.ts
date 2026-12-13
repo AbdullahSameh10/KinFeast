@@ -22,6 +22,7 @@ import chefRoutes from "./chefs/chef.routes.js";
 import contactRoutes from "./contact/contact.routes.js";
 import careersRoutes from "./careers/careers.routes.js";
 import newsletterRoutes from "./newsletter/newsletter.routes.js";
+import { isMailConfigured } from "./mail/mail.service.js";
 
 dotenv.config();
 const app = express();
@@ -55,4 +56,9 @@ const PORT = Number(process.env.PORT) || 5000;
 
 app.listen(PORT, () => {
   console.log(`🚀🚀 KinFeast API running on port ${PORT}`);
+  if (!isMailConfigured()) {
+    console.warn(
+      "[mail] RESEND_API_KEY or MAIL_FROM is missing; password reset and email confirmation stay disabled.",
+    );
+  }
 });
