@@ -44,6 +44,7 @@ export const register = async (
       marketingSourceId,
       marketingOtherDetails,
       employer,
+      country,
     } = req.body as RegisterInput;
     if (!name || !email || !password || !role || !marketingSourceId) {
       res.status(400).json({
@@ -75,6 +76,7 @@ export const register = async (
       marketingSourceId,
       marketingOtherDetails,
       employer,
+      country,
     });
     res.status(201).json({
       success: true,
