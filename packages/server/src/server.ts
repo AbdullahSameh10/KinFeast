@@ -61,4 +61,14 @@ app.listen(PORT, () => {
       "[mail] RESEND_API_KEY or MAIL_FROM is missing; password reset and email confirmation stay disabled.",
     );
   }
+
+  if (
+    !process.env.CLOUDINARY_CLOUD_NAME?.trim() ||
+    !process.env.CLOUDINARY_API_KEY?.trim() ||
+    !process.env.CLOUDINARY_API_SECRET?.trim()
+  ) {
+    console.warn(
+      "[images] CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY or CLOUDINARY_API_SECRET is missing; image uploads will fail.",
+    );
+  }
 });
