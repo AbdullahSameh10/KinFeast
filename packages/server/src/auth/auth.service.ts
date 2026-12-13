@@ -8,7 +8,7 @@ export const registerUser = async (input: RegisterInput) => {
   const email = input.email.trim().toLowerCase();
   const password = input.password;
   const role = input.role ?? "user";
-  const marketingSourceId = input.marketingSourceId.trim();
+  const marketingSourceId = String(input.marketingSourceId ?? "").trim();
   const marketingOtherDetails =
     input.marketingOtherDetails?.trim() || null;
   if (!marketingSourceId) {
