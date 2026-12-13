@@ -1,5 +1,4 @@
 import { ArrowRight, Clock, Sparkles, TrendingUp } from "lucide-react";
-import heroIllustration from "../../assets/hero illustration.webp";
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
 
@@ -53,7 +52,9 @@ export default function HeroSection() {
         <div className="relative mx-auto w-full max-w-2xl lg:-mr-8">
           <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-orange-400/20 to-amber-400/20 blur-2xl" />
           <img
-            src={heroIllustration}
+            src="/images/home/hero-illustration-1070.webp"
+            srcSet="/images/home/hero-illustration-400.webp 400w, /images/home/hero-illustration-680.webp 680w, /images/home/hero-illustration-800.webp 800w, /images/home/hero-illustration-1070.webp 1070w"
+            sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), (min-width: 720px) 672px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
             alt={t.imageAlt}
             width={800}
             height={765}

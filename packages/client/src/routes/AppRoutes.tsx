@@ -37,6 +37,7 @@ const RestaurantsPage = lazy(() => import("../pages/Marketing/RestaurantsPage"))
 const BrandsPage = lazy(() => import("../pages/Marketing/BrandsPage"));
 const AdvertisingPage = lazy(() => import("../pages/Marketing/AdvertisingPage"));
 const BusinessHomePage = lazy(() => import("../pages/Business/BusinessHomePage"));
+const BusinessTermsPage = lazy(() => import("../pages/Business/BusinessTermsPage"));
 
 // Careers pages
 const CareersPage = lazy(() => import("../pages/Careers/CareersPage"));
@@ -331,6 +332,8 @@ function AppRoutes() {
           <Route path="/press" element={<PressPage />} />
 
           <Route path="/business" element={<BusinessHomePage />} />
+
+          <Route path="/business/terms" element={<BusinessTermsPage />} />
 
           <Route path="/business/restaurants" element={<RestaurantsPage />} />
 

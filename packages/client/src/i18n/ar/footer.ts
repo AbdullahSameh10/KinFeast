@@ -64,12 +64,14 @@
         "العلامات التجارية",
         "الإعلانات",
         "واجهة API والترخيص",
+        "شروط وسياسات الأعمال",
       ],
       hrefs: [
         "/business/restaurants",
         "/business/brands",
         "/business/advertising",
         "/business/api",
+        "/business/terms",
       ],
     },
 

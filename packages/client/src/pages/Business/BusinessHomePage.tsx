@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Megaphone, Package, Store } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import BusinessTermsLink from "../../components/business/BusinessTermsLink";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useLanguage } from "../../hooks/useLanguage";
 
@@ -166,14 +167,17 @@ function BusinessHomePage() {
             {t.closingText}
           </p>
 
-          <Link
-            to="/contact?subject=Business"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
-          >
-            {t.closingCta}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <Link
+              to="/contact?subject=Business"
+              className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
+            >
+              {t.closingCta}
 
-            <Arrow size={16} aria-hidden="true" />
-          </Link>
+              <Arrow size={16} aria-hidden="true" />
+            </Link>
+            <BusinessTermsLink />
+          </div>
 
           <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
             {t.closingNote}

@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
+import BusinessTermsLink from "./BusinessTermsLink";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useLanguage } from "../../hooks/useLanguage";
 
@@ -227,14 +228,17 @@ function BusinessSectionPage({ icon: EyebrowIcon, content }: BusinessSectionPage
             {t.closing.text}
           </p>
 
-          <Link
-            to={t.closing.cta.to}
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
-          >
-            {t.closing.cta.label}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <Link
+              to={t.closing.cta.to}
+              className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-200"
+            >
+              {t.closing.cta.label}
 
-            <Arrow size={16} aria-hidden="true" />
-          </Link>
+              <Arrow size={16} aria-hidden="true" />
+            </Link>
+            <BusinessTermsLink />
+          </div>
 
           {t.replyNote && (
             <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">

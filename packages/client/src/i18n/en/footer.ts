@@ -64,12 +64,14 @@
         "Brands",
         "Advertising",
         "API & Licensing",
+        "Business Terms & Policies",
       ],
       hrefs: [
         "/business/restaurants",
         "/business/brands",
         "/business/advertising",
         "/business/api",
+        "/business/terms",
       ],
     },
 

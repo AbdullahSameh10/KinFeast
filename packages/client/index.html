@@ -36,6 +36,19 @@
 
     <link rel="preconnect" href="https://images.weserv.nl" crossorigin />
 
+    <script>
+      // Only the homepage uses this responsive image. Start before React loads.
+      if (window.location.pathname === "/") {
+        const hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.fetchPriority = "high";
+        hero.imageSrcset = "/images/home/hero-illustration-400.webp 400w, /images/home/hero-illustration-680.webp 680w, /images/home/hero-illustration-800.webp 800w, /images/home/hero-illustration-1070.webp 1070w";
+        hero.imageSizes = "(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), (min-width: 720px) 672px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)";
+        document.head.append(hero);
+      }
+    </script>
+
     <meta name="color-scheme" content="light dark" />
 
     <!-- =========================
