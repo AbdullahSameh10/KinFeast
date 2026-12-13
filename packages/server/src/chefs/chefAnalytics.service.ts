@@ -103,22 +103,22 @@ export const getChefAnalytics = async (chefId: string) => {
   const viewsByDay = await pool.query(
     `
       SELECT
-        TO_CHAR(day, 'YYYY-MM-DD') AS day,
+        TO_CHAR(series.day::date, 'YYYY-MM-DD') AS day,
         COALESCE(counts.total, 0)::int AS total
       FROM generate_series(
         CURRENT_DATE - ($2::int - 1),
         CURRENT_DATE,
         INTERVAL '1 day'
-      ) AS day
+      ) AS series(day)
       LEFT JOIN (
-        SELECT DATE_TRUNC('day', v.viewed_at) AS day, COUNT(*) AS total
+        SELECT DATE_TRUNC('day', v.viewed_at)::date AS view_day, COUNT(*) AS total
         FROM recipe_views v
         JOIN recipes r ON r.id = v.recipe_id
         WHERE r.author_id = $1
           AND v.viewed_at >= CURRENT_DATE - ($2::int - 1)
         GROUP BY 1
-      ) counts ON counts.day = day
-      ORDER BY day
+      ) counts ON counts.view_day = series.day::date
+      ORDER BY series.day
     `,
     [chefId, DAYS],
   );
@@ -126,21 +126,21 @@ export const getChefAnalytics = async (chefId: string) => {
   const profileViewsByDay = await pool.query(
     `
       SELECT
-        TO_CHAR(day, 'YYYY-MM-DD') AS day,
+        TO_CHAR(series.day::date, 'YYYY-MM-DD') AS day,
         COALESCE(counts.total, 0)::int AS total
       FROM generate_series(
         CURRENT_DATE - ($2::int - 1),
         CURRENT_DATE,
         INTERVAL '1 day'
-      ) AS day
+      ) AS series(day)
       LEFT JOIN (
-        SELECT DATE_TRUNC('day', viewed_at) AS day, COUNT(*) AS total
+        SELECT DATE_TRUNC('day', viewed_at)::date AS view_day, COUNT(*) AS total
         FROM chef_profile_views
         WHERE chef_id = $1
           AND viewed_at >= CURRENT_DATE - ($2::int - 1)
         GROUP BY 1
-      ) counts ON counts.day = day
-      ORDER BY day
+      ) counts ON counts.view_day = series.day::date
+      ORDER BY series.day
     `,
     [chefId, DAYS],
   );
@@ -148,21 +148,21 @@ export const getChefAnalytics = async (chefId: string) => {
   const followersByDay = await pool.query(
     `
       SELECT
-        TO_CHAR(day, 'YYYY-MM-DD') AS day,
+        TO_CHAR(series.day::date, 'YYYY-MM-DD') AS day,
         COALESCE(counts.total, 0)::int AS total
       FROM generate_series(
         CURRENT_DATE - ($2::int - 1),
         CURRENT_DATE,
         INTERVAL '1 day'
-      ) AS day
+      ) AS series(day)
       LEFT JOIN (
-        SELECT DATE_TRUNC('day', created_at) AS day, COUNT(*) AS total
+        SELECT DATE_TRUNC('day', created_at)::date AS view_day, COUNT(*) AS total
         FROM follows
         WHERE following_id = $1
           AND created_at >= CURRENT_DATE - ($2::int - 1)
         GROUP BY 1
-      ) counts ON counts.day = day
-      ORDER BY day
+      ) counts ON counts.view_day = series.day::date
+      ORDER BY series.day
     `,
     [chefId, DAYS],
   );
