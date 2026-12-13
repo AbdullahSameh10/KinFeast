@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Heart,
@@ -202,8 +203,8 @@ function WhoWeAreSection() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
+              <Link
+                to="/about"
                 className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/40 active:scale-95"
               >
                 {t.actions.discoverStory}
@@ -212,14 +213,14 @@ function WhoWeAreSection() {
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 />
-              </button>
+              </Link>
 
-              <button
-                type="button"
+              <Link
+                to="/register"
                 className="group inline-flex items-center gap-2 rounded-full border-2 border-stone-200 bg-white/80 px-8 py-3.5 text-sm font-semibold text-stone-700 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-600 hover:shadow-lg dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:border-orange-700 dark:hover:bg-orange-950/30 dark:hover:text-orange-400"
               >
                 {t.actions.joinCommunity}
-              </button>
+              </Link>
             </div>
           </div>
         </div>
