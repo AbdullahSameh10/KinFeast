@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import AdminShell from "./AdminShell";
 import BusinessShell from "../business/BusinessShell";
 import Footer from "./Footer";
+import RouteTransitionOverlay from "./RouteTransitionOverlay";
 import Navbar from "../navigation/Navbar";
 
 import { useAuth } from "../../hooks/useAuth";
@@ -36,23 +37,30 @@ function AppShell({ children }: AppShellProps) {
     location.pathname === "/business" ||
     location.pathname.startsWith("/business/");
 
-  if (isBusinessSection) {
-    return <BusinessShell>{children}</BusinessShell>;
-  }
+  let shell;
 
-  if (!isLoading && user?.role === "admin") {
-    return <AdminShell>{children}</AdminShell>;
+  if (isBusinessSection) {
+    shell = <BusinessShell>{children}</BusinessShell>;
+  } else if (!isLoading && user?.role === "admin") {
+    shell = <AdminShell>{children}</AdminShell>;
+  } else {
+    shell = (
+      <div className="app-shell relative overflow-x-clip">
+        <Navbar />
+
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <main className="app-main">{children}</main>
+          <Footer />
+        </Suspense>
+      </div>
+    );
   }
 
   return (
-    <div className="app-shell relative overflow-x-clip">
-      <Navbar />
-
-      <Suspense fallback={<RouteLoadingFallback />}>
-        <main className="app-main">{children}</main>
-        <Footer />
-      </Suspense>
-    </div>
+    <>
+      <RouteTransitionOverlay />
+      {shell}
+    </>
   );
 }
 

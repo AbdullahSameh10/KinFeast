@@ -17,15 +17,12 @@ import logoLight from "../../assets/logo (light).webp";
 import logoLightSm from "../../assets/logo (light)-160.webp";
 
 import { useTheme } from "../../hooks/useTheme";
+import { LANGUAGES, LanguageMenuButton } from "./LanguageMenu";
+import { ThemeToggleButton } from "./ThemeToggleButton";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useAuth } from "../../hooks/useAuth";
 import type { Language } from "../../context/LanguageContext";
 import { translations } from "../../i18n";
-
-const languages: { code: Language; label: string }[] = [
-  { code: "en", label: "English" },
-  { code: "ar", label: "العربية" },
-];
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -46,7 +43,6 @@ function Navbar() {
         location.pathname.startsWith(`${href}/`);
 
 
-  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileLanguageOpen, setIsMobileLanguageOpen] = useState(false);
@@ -101,7 +97,6 @@ function Navbar() {
 
   const handleLanguageChange = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
-    setIsLanguageOpen(false);
     setIsMobileLanguageOpen(false);
   };
 
@@ -121,7 +116,6 @@ function Navbar() {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
-        setIsLanguageOpen(false);
         setIsMobileLanguageOpen(false);
         setIsProfileOpen(false);
       }
@@ -240,62 +234,10 @@ function Navbar() {
           </button>
 
           {/* Language Selector */}
-          <div className="relative hidden sm:block">
-            <button
-              type="button"
-              onClick={() => {
-                setIsLanguageOpen((current) => !current);
-                setIsProfileOpen(false);
-              }}
-              aria-label={t.language}
-              aria-expanded={isLanguageOpen}
-              className="rounded-full p-2.5 text-stone-700 transition-colors hover:bg-stone-200 hover:text-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 dark:hover:text-white"
-            >
-              <Globe2 size={19} strokeWidth={2} />
-            </button>
-
-            {isLanguageOpen && (
-              <div className="absolute right-0 top-full mt-2 w-44 overflow-hidden rounded-2xl border border-stone-200 bg-white p-1.5 shadow-xl dark:border-stone-700 dark:bg-stone-900">
-                {languages.map((item) => (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onClick={() => handleLanguageChange(item.code)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors ${
-                      language === item.code
-                        ? "bg-orange-500/10 font-semibold text-orange-600 dark:bg-orange-400/10 dark:text-orange-400"
-                        : "text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-
-                    {language === item.code && (
-                      <span
-                        className="text-xs text-orange-500 dark:text-orange-400"
-                        aria-hidden="true"
-                      >
-                        ✓
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <LanguageMenuButton label={t.language} className="hidden sm:block" />
 
           {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? t.lightMode : t.darkMode}
-            className="rounded-full p-2.5 text-stone-700 transition-colors hover:bg-stone-200 hover:text-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 dark:hover:text-white"
-          >
-            {theme === "dark" ? (
-              <Sun size={19} strokeWidth={2} />
-            ) : (
-              <Moon size={19} strokeWidth={2} />
-            )}
-          </button>
+          <ThemeToggleButton lightLabel={t.lightMode} darkLabel={t.darkMode} />
 
           {/* Auth Actions */}
           {isAuthenticated && user ? (
@@ -397,7 +339,6 @@ function Navbar() {
             type="button"
             onClick={() => {
               setIsMenuOpen((current) => !current);
-              setIsLanguageOpen(false);
               setIsProfileOpen(false);
             }}
             aria-label={t.menu}
@@ -609,7 +550,7 @@ function Navbar() {
 
     <span className="flex items-center gap-2">
       <span className="text-sm font-medium text-orange-500 dark:text-orange-400">
-        {languages.find((item) => item.code === language)?.label}
+        {LANGUAGES.find((item) => item.code === language)?.label}
       </span>
 
       <svg
@@ -653,7 +594,7 @@ function Navbar() {
         dark:bg-stone-900
       "
     >
-      {languages.map((item) => (
+      {LANGUAGES.map((item) => (
         <button
           key={item.code}
           type="button"
