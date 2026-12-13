@@ -1,25 +1,101 @@
 import {
-  Briefcase,
+  ArrowUpRight,
   BarChart3,
   BookOpen,
   ChefHat,
+  Clock3,
+  Eye,
+  Heart,
+  LoaderCircle,
+  MessageSquare,
   Plus,
+  Settings,
+  Users,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+import {
+  getChefAnalytics,
+  type ChefAnalytics,
+  type ChefAnalyticsPoint,
+} from "../../api/analytics.api";
 import { useAuth } from "../../hooks/useAuth";
-import { useEffect } from "react";
+
+const numberFormat = new Intl.NumberFormat("en");
+
+const sum = (points: ChefAnalyticsPoint[] | undefined, days: number) =>
+  (points ?? [])
+    .slice(-days)
+    .reduce((total, point) => total + point.total, 0);
 
 function ChefDashboardPage() {
   const { user } = useAuth();
 
+  const [analytics, setAnalytics] = useState<ChefAnalytics | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, []);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    let active = true;
+
+    getChefAnalytics()
+      .then((result) => {
+        if (active) setAnalytics(result);
+      })
+      .catch(() => {
+        // The dashboard still works without the numbers.
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const totals = analytics?.totals;
+
+  const stats = [
+    {
+      label: "Views this week",
+      value: sum(analytics?.viewsByDay, 7),
+      hint: `${numberFormat.format(totals?.views ?? 0)} all time`,
+      icon: Eye,
+    },
+    {
+      label: "New followers this week",
+      value: sum(analytics?.followersByDay, 7),
+      hint: `${numberFormat.format(totals?.followers ?? 0)} in total`,
+      icon: Users,
+    },
+    {
+      label: "Likes",
+      value: totals?.likes ?? 0,
+      hint: `${numberFormat.format(totals?.reviews ?? 0)} reviews`,
+      icon: Heart,
+    },
+    {
+      label: "In review",
+      value: totals?.recipes_pending ?? 0,
+      hint: `${numberFormat.format(totals?.recipes_published ?? 0)} published`,
+      icon: Clock3,
+    },
+  ];
+
+  const pendingRecipes =
+    analytics?.recipes.filter((recipe) => recipe.status === "pending") ?? [];
+
+  const topRecipes = (analytics?.recipes ?? [])
+    .filter((recipe) => recipe.status === "published")
+    .slice(0, 4);
 
   return (
     <main className="min-h-[calc(100vh-5rem)] bg-stone-50 dark:bg-stone-950">
       <div className="page-container py-10 sm:py-14">
-        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400">
               <ChefHat size={14} />
@@ -31,39 +107,187 @@ function ChefDashboardPage() {
             </h1>
 
             <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
-              Create recipes, manage your kitchen, and grow your presence on
-              KinFeast.
+              {pendingRecipes.length > 0
+                ? `${pendingRecipes.length} of your recipes ${
+                    pendingRecipes.length === 1 ? "is" : "are"
+                  } waiting on review, and your kitchen got ${numberFormat.format(
+                    sum(analytics?.viewsByDay, 7),
+                  )} views this week.`
+                : `Your kitchen got ${numberFormat.format(
+                    sum(analytics?.viewsByDay, 7),
+                  )} views and ${numberFormat.format(
+                    sum(analytics?.followersByDay, 7),
+                  )} new followers this week.`}
             </p>
           </div>
 
-          <Link
-            to="/recipes/new"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
-          >
-            <Plus size={18} />
-            Add recipe
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/recipes/new"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
+            >
+              <Plus size={18} />
+              Add recipe
+            </Link>
+
+            <Link
+              to="/chef/analytics"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-300 px-5 py-3 text-sm font-bold text-stone-800 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-100"
+            >
+              <BarChart3 size={16} />
+              Analytics
+            </Link>
+          </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map(({ label, value, hint, icon: Icon }) => (
+            <div
+              key={label}
+              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900"
+            >
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold text-stone-500 dark:text-stone-400">
+                  {label}
+                </p>
+
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                  <Icon size={17} />
+                </span>
+              </div>
+
+              <p className="mt-3 text-3xl font-bold text-stone-950 dark:text-white">
+                {isLoading ? "—" : numberFormat.format(value)}
+              </p>
+
+              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                {hint}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+                Waiting on review
+              </h2>
+
+              <Link
+                to="/chef/recipes"
+                className="text-sm font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
+              >
+                All recipes
+              </Link>
+            </div>
+
+            {isLoading ? (
+              <p className="mt-6 flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+                <LoaderCircle size={16} className="animate-spin" />
+                Checking your recipes...
+              </p>
+            ) : pendingRecipes.length === 0 ? (
+              <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+                Nothing is waiting. Everything you sent is already live.
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-3">
+                {pendingRecipes.slice(0, 5).map((recipe) => (
+                  <li
+                    key={recipe.id}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-stone-100 px-4 py-3 dark:border-stone-800"
+                  >
+                    <span className="min-w-0 truncate text-sm font-semibold text-stone-900 dark:text-white">
+                      {recipe.title}
+                    </span>
+
+                    <Link
+                      to={`/recipes/${recipe.id}/edit`}
+                      className="shrink-0 text-xs font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
+                    >
+                      Edit
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+                Your best recipes
+              </h2>
+
+              <Link
+                to="/chef/analytics"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
+              >
+                See numbers
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            {isLoading ? (
+              <p className="mt-6 flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+                <LoaderCircle size={16} className="animate-spin" />
+                Loading...
+              </p>
+            ) : topRecipes.length === 0 ? (
+              <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+                Publish a recipe and it shows up here with its views and likes.
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-3">
+                {topRecipes.map((recipe) => (
+                  <li
+                    key={recipe.id}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-stone-100 px-4 py-3 dark:border-stone-800"
+                  >
+                    <Link
+                      to={`/recipes/${recipe.slug}`}
+                      className="min-w-0 truncate text-sm font-semibold text-stone-900 hover:text-orange-700 dark:text-white dark:hover:text-orange-400"
+                    >
+                      {recipe.title}
+                    </Link>
+
+                    <span className="flex shrink-0 items-center gap-3 text-xs text-stone-500 dark:text-stone-400">
+                      <span className="inline-flex items-center gap-1">
+                        <Eye size={13} />
+                        {numberFormat.format(recipe.views)}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Heart size={13} />
+                        {numberFormat.format(recipe.likes)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              title: "My Recipes",
-              description: "Manage your published recipes and drafts.",
+              title: "My recipes",
+              description: "Everything you published, plus what is in review.",
               icon: BookOpen,
               to: "/chef/recipes",
             },
             {
-              title: "Add Recipe",
-              description: "Share your next recipe with the community.",
-              icon: Plus,
-              to: "/recipes/new",
+              title: "Reviews",
+              description: "What people said after cooking your recipes.",
+              icon: MessageSquare,
+              to: "/chef/analytics",
             },
             {
-              title: "Analytics",
-              description: "See how your recipes are performing.",
-              icon: BarChart3,
-              to: "/chef/analytics",
+              title: "Settings",
+              description: "Your name, photo, language and password.",
+              icon: Settings,
+              to: "/settings",
             },
           ].map(({ title, description, icon: Icon, to }) => (
             <Link
@@ -79,35 +303,6 @@ function ChefDashboardPage() {
                 {title}
               </h2>
 
-              <p className="mt-2 text-sm leading-6 text-stone-500 dark:text-stone-400">
-                {description}
-              </p>
-            </Link>
-          ))}
-          {[
-            {
-              title: "Hiring",
-              description:
-                "Post jobs for your restaurant, channel or brand and review applicants.",
-              to: "/hiring",
-            },
-            {
-              title: "My applications",
-              description: "Track the jobs you applied to on KinFeast Careers.",
-              to: "/my-applications",
-            },
-          ].map(({ title, description, to }) => (
-            <Link
-              key={to}
-              to={to}
-              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-orange-400 dark:border-stone-800 dark:bg-stone-900"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
-                <Briefcase size={21} />
-              </div>
-              <h2 className="mt-5 font-bold text-stone-950 dark:text-white">
-                {title}
-              </h2>
               <p className="mt-2 text-sm leading-6 text-stone-500 dark:text-stone-400">
                 {description}
               </p>
