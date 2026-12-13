@@ -54,10 +54,10 @@ export const getChefAnalytics = async (chefId: string) => {
         (SELECT COUNT(*)::int FROM recipe_views v
            JOIN recipes r ON r.id = v.recipe_id
           WHERE r.author_id = $1) AS views,
-        (SELECT COUNT(*)::int FROM reviews rv
+        (SELECT COUNT(*)::int FROM recipe_reviews rv
            JOIN recipes r ON r.id = rv.recipe_id
           WHERE r.author_id = $1) AS reviews,
-        (SELECT ROUND(AVG(rv.rating)::numeric, 2) FROM reviews rv
+        (SELECT ROUND(AVG(rv.rating)::numeric, 2) FROM recipe_reviews rv
            JOIN recipes r ON r.id = rv.recipe_id
           WHERE r.author_id = $1) AS average_rating
     `,
@@ -90,7 +90,7 @@ export const getChefAnalytics = async (chefId: string) => {
       ) v ON v.recipe_id = r.id
       LEFT JOIN (
         SELECT recipe_id, COUNT(*) AS review_count, ROUND(AVG(rating)::numeric, 2) AS average_rating
-        FROM reviews
+        FROM recipe_reviews
         GROUP BY recipe_id
       ) rv ON rv.recipe_id = r.id
       WHERE r.author_id = $1
