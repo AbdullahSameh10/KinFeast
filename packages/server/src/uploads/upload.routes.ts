@@ -57,7 +57,11 @@ router.post(
         },
       });
     } catch (error) {
-      console.error("Recipe image upload error:", error);
+      console.error(
+        "Recipe image upload error:",
+        error instanceof Error ? error.message : error,
+        (error as { error?: unknown }).error ?? "",
+      );
 
       res.status(500).json({
         success: false,
@@ -94,7 +98,11 @@ router.post(
         },
       });
     } catch (error) {
-      console.error("Category image upload error:", error);
+      console.error(
+        "Category image upload error:",
+        error instanceof Error ? error.message : error,
+        (error as { error?: unknown }).error ?? "",
+      );
 
       res.status(500).json({
         success: false,
@@ -131,7 +139,11 @@ router.post(
         },
       });
     } catch (error) {
-      console.error("Avatar upload error:", error);
+      console.error(
+        "Avatar upload error:",
+        error instanceof Error ? error.message : error,
+        (error as { error?: unknown }).error ?? "",
+      );
 
       res.status(500).json({
         success: false,
