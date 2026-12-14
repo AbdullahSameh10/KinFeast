@@ -411,6 +411,7 @@ function RecipesPage() {
                   onPageChange={handlePageChange}
                   previousLabel={t.pagination.previous}
                   nextLabel={t.pagination.next}
+                  ariaLabel={t.pagination.label}
                 />
               </>
             )}

@@ -38,6 +38,7 @@ export const categoriesPage = {
     browseRecipes: "Browse all recipes",
   },
   pagination: {
+    label: "Pagination",
     previous: "Previous page",
     next: "Next page",
   },

@@ -8,17 +8,21 @@ import RouteTransitionOverlay, { RouteReadyMarker } from "./RouteTransitionOverl
 import Navbar from "../navigation/Navbar";
 
 import { useAuth } from "../../hooks/useAuth";
+import { useLanguage } from "../../hooks/useLanguage";
+import { translations } from "../../i18n";
 
 interface AppShellProps {
   children: ReactNode;
 }
 
 function RouteLoadingFallback() {
+  const { language } = useLanguage();
+
   return (
     <div
       className="flex min-h-[60vh] items-center justify-center"
       role="status"
-      aria-label="Loading page"
+      aria-label={translations[language].a11y.loadingPage}
     >
       <div
         className="h-8 w-8 motion-safe:animate-spin rounded-full border-2 border-stone-300 border-t-orange-500 dark:border-stone-700 dark:border-t-orange-400"
@@ -30,6 +34,8 @@ function RouteLoadingFallback() {
 
 function AppShell({ children }: AppShellProps) {
   const { user, isLoading } = useAuth();
+  const { language } = useLanguage();
+  const a11y = translations[language].a11y;
   const location = useLocation();
 
   // The business section is its own site: own header, own nav, own footer.
@@ -64,7 +70,7 @@ function AppShell({ children }: AppShellProps) {
         <Navbar />
 
         <Suspense fallback={<RouteLoadingFallback />}>
-          <main className="app-main">{routeContent}</main>
+          <main id="main-content" className="app-main">{routeContent}</main>
           <Footer />
         </Suspense>
       </div>
@@ -73,6 +79,14 @@ function AppShell({ children }: AppShellProps) {
 
   return (
     <>
+      {/* Keyboard users land here first: one Tab reveals it, Enter jumps the
+          navigation and goes straight to the page content. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-xl focus:bg-orange-700 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        {a11y.skipToContent}
+      </a>
       <RouteTransitionOverlay />
       {shell}
     </>

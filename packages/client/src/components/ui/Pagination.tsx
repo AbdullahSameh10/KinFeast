@@ -10,6 +10,7 @@ interface RecipePaginationProps {
   onPageChange: (page: number) => void;
   previousLabel?: string;
   nextLabel?: string;
+  ariaLabel?: string;
 }
 
 function Pagination({
@@ -18,6 +19,7 @@ function Pagination({
   onPageChange,
   previousLabel = "Previous page",
   nextLabel = "Next page",
+  ariaLabel = "Pagination",
 }: RecipePaginationProps) {
   if (totalPages <= 1) {
     return null;
@@ -112,7 +114,7 @@ function Pagination({
 
   return (
     <nav
-      aria-label="Recipe pagination"
+      aria-label={ariaLabel}
       className="mt-10 w-full"
     >
       {/* Desktop pagination */}

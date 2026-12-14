@@ -10,6 +10,7 @@ import logoLight1x from "../../assets/business-logo-light-148.webp";
 import logoLight2x from "../../assets/business-logo-light-296.webp";
 import logoLight3x from "../../assets/business-logo-light-444.webp";
 import { useLanguage } from "../../hooks/useLanguage";
+import { translations } from "../../i18n";
 import { useTheme } from "../../hooks/useTheme";
 import Footer from "../layout/Footer";
 import { LanguageList, LanguageMenuButton } from "../navigation/LanguageMenu";
@@ -65,6 +66,7 @@ function BusinessShell({ children }: BusinessShellProps) {
   const location = useLocation();
   const isArabic = language === "ar";
   const t = copy[language];
+  const a11y = translations[language].a11y;
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -134,7 +136,7 @@ function BusinessShell({ children }: BusinessShellProps) {
           <Link
             to="/business"
             className="shrink-0"
-            aria-label="KinFeast Business"
+            aria-label={a11y.businessHome}
           >
             {lockup}
           </Link>
@@ -253,7 +255,7 @@ function BusinessShell({ children }: BusinessShellProps) {
           <div className="flex h-20 shrink-0 items-center justify-between border-b border-stone-200 px-5 dark:border-stone-800">
             <Link
               to="/business"
-              aria-label="KinFeast Business"
+              aria-label={a11y.businessHome}
               onClick={() => setIsMenuOpen(false)}
             >
               {lockup}
@@ -394,7 +396,7 @@ function BusinessShell({ children }: BusinessShellProps) {
         </aside>
       </div>
 
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
 
       <Footer />
     </div>

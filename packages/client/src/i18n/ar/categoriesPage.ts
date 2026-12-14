@@ -38,6 +38,7 @@ export const categoriesPage = {
     browseRecipes: "تصفح جميع الوصفات",
   },
   pagination: {
+    label: "ترقيم الصفحات",
     previous: "الصفحة السابقة",
     next: "الصفحة التالية",
   },

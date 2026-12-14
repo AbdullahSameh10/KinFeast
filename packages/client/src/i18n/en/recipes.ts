@@ -75,6 +75,7 @@ export const recipes = {
   },
 
   pagination: {
+    label: "Pagination",
     previous: "Previous page",
     next: "Next page",
     page: "Page",

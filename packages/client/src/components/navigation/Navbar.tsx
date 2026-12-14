@@ -32,6 +32,7 @@ function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
 
   const t = translations[language].navbar;
+  const a11y = translations[language].a11y;
 
   const location = useLocation();
 
@@ -166,13 +167,13 @@ function Navbar() {
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-stone-50/95 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
       <nav
         className="page-container flex h-20 items-center justify-between gap-6"
-        aria-label="Main navigation"
+        aria-label={a11y.mainNavigation}
       >
         {/* Logo */}
         <Link
           to="/"
           className="user-select-none shrink-0"
-          aria-label="KinFeast home"
+          aria-label={a11y.home}
           onClick={closeMobileMenu}
         >
           <img
@@ -407,14 +408,14 @@ function Navbar() {
         {/* Sidebar */}
         <aside
           id="mobile-navigation"
-          aria-label="Mobile navigation"
+          aria-label={a11y.mobileNavigation}
           className={`absolute right-0 top-0 flex h-dvh w-full flex-col bg-stone-50 shadow-2xl transition-transform duration-300 ease-out dark:bg-stone-950 ${
             isMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Sidebar Header */}
           <div className="flex h-20 shrink-0 items-center justify-between border-b border-stone-200 px-5 dark:border-stone-800">
-            <Link to="/" aria-label="KinFeast home" onClick={closeMobileMenu}>
+            <Link to="/" aria-label={a11y.home} onClick={closeMobileMenu}>
               <img
                 src={logoDark}
                 srcSet={`${logoDarkSm} 160w, ${logoDark} 320w`}

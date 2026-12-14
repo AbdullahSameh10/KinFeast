@@ -75,6 +75,7 @@ export const recipes = {
   },
 
   pagination: {
+    label: "ترقيم الصفحات",
     previous: "الصفحة السابقة",
     next: "الصفحة التالية",
     page: "صفحة",
