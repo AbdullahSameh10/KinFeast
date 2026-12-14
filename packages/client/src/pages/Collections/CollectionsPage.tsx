@@ -1,6 +1,6 @@
 import { ArrowLeft, FolderPlus, Globe2, Lock, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import {
   createCollection,
@@ -12,14 +12,12 @@ import {
   type Collection,
   type CollectionRecipe,
 } from "../../api/collections.api";
-import { useAuth } from "../../hooks/useAuth";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useLanguage } from "../../hooks/useLanguage";
 import { translations } from "../../i18n";
 import { getCardImageSources } from "../../utils/cardImage";
 
 function CollectionsPage() {
-  const { user } = useAuth();
   const { language } = useLanguage();
   const t = translations[language].collections;
 
@@ -153,12 +151,6 @@ function CollectionsPage() {
       setError(removeError instanceof Error ? removeError.message : t.error);
     }
   };
-
-  // Collections belong to clients and chefs; the admin workspace has no use
-  // for them, so an admin account is sent back to the dashboard.
-  if (user?.role === "admin") {
-    return <Navigate to="/admin" replace />;
-  }
 
   if (selected) {
     return (

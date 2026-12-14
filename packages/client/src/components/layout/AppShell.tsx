@@ -43,6 +43,12 @@ function AppShell({ children }: AppShellProps) {
     location.pathname === "/business" ||
     location.pathname.startsWith("/business/");
 
+  // The admin workspace is site administration only: it covers /admin and
+  // nothing else. An admin account browsing the site gets the normal site.
+  const isAdminSection =
+    location.pathname === "/admin" ||
+    location.pathname.startsWith("/admin/");
+
   const routeContent = (
     <>
       {children}
@@ -58,7 +64,7 @@ function AppShell({ children }: AppShellProps) {
         <Suspense fallback={<RouteLoadingFallback />}>{routeContent}</Suspense>
       </BusinessShell>
     );
-  } else if (!isLoading && user?.role === "admin") {
+  } else if (!isLoading && user?.role === "admin" && isAdminSection) {
     shell = (
       <AdminShell>
         <Suspense fallback={<RouteLoadingFallback />}>{routeContent}</Suspense>
