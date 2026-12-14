@@ -26,6 +26,21 @@ import { translations } from "../../i18n";
 
 const numberFormat = new Intl.NumberFormat("en");
 
+// Arabic uses the singular after zero as well as after one.
+const countLabel = (
+  language: string,
+  count: number,
+  one: string,
+  other: string,
+) =>
+  language === "ar"
+    ? count === 0 || count === 1
+      ? one
+      : other
+    : count === 1
+      ? one
+      : other;
+
 const sum = (points: ChefAnalyticsPoint[] | undefined, days: number) =>
   (points ?? [])
     .slice(-days)
@@ -126,12 +141,20 @@ function ChefDashboardPage() {
               {(() => {
                 const weekViews = sum(analytics?.viewsByDay, 7);
                 const weekFollowers = sum(analytics?.followersByDay, 7);
-                const viewsLabel = `${numberFormat.format(weekViews)} ${
-                  weekViews === 1 ? t.view : t.views
-                }`;
+                const viewsLabel = `${numberFormat.format(weekViews)} ${countLabel(
+                  language,
+                  weekViews,
+                  t.view,
+                  t.views,
+                )}`;
                 const followersLabel = `${numberFormat.format(
                   weekFollowers,
-                )} ${weekFollowers === 1 ? t.newFollower : t.newFollowers}`;
+                )} ${countLabel(
+                  language,
+                  weekFollowers,
+                  t.newFollower,
+                  t.newFollowers,
+                )}`;
 
                 if (pendingRecipes.length === 1) {
                   return t.summaryPendingOne.replace("{views}", viewsLabel);
