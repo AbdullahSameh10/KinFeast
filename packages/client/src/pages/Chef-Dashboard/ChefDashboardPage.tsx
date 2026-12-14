@@ -107,17 +107,24 @@ function ChefDashboardPage() {
             </h1>
 
             <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
-              {pendingRecipes.length > 0
-                ? `${pendingRecipes.length} of your recipes ${
+              {(() => {
+                const weekViews = sum(analytics?.viewsByDay, 7);
+                const weekFollowers = sum(analytics?.followersByDay, 7);
+                const viewsLabel = `${numberFormat.format(weekViews)} ${
+                  weekViews === 1 ? "view" : "views"
+                }`;
+                const followersLabel = `${numberFormat.format(
+                  weekFollowers,
+                )} new ${weekFollowers === 1 ? "follower" : "followers"}`;
+
+                if (pendingRecipes.length > 0) {
+                  return `${pendingRecipes.length} of your recipes ${
                     pendingRecipes.length === 1 ? "is" : "are"
-                  } waiting on review, and your kitchen got ${numberFormat.format(
-                    sum(analytics?.viewsByDay, 7),
-                  )} views this week.`
-                : `Your kitchen got ${numberFormat.format(
-                    sum(analytics?.viewsByDay, 7),
-                  )} views and ${numberFormat.format(
-                    sum(analytics?.followersByDay, 7),
-                  )} new followers this week.`}
+                  } waiting on review, and your kitchen got ${viewsLabel} this week.`;
+                }
+
+                return `Your kitchen got ${viewsLabel} and ${followersLabel} this week.`;
+              })()}
             </p>
           </div>
 

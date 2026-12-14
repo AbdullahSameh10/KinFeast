@@ -70,5 +70,7 @@ app.listen(PORT, () => {
     console.warn(
       "[images] Cloudinary settings are incomplete; avatar and recipe image uploads will fail.",
     );
+  } else {
+    console.log("[images] Cloudinary uploads are configured.");
   }
 });
