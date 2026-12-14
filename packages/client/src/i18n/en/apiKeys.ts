@@ -1,0 +1,38 @@
+export const apiKeys = {
+  tab: "API keys",
+  group: "Developer",
+  title: "API keys",
+  subtitle:
+    "Keys open the KinFeast public API: published recipes, categories and public chef profiles. Every key is read-only.",
+  docsButton: "Read the API documentation",
+  createTitle: "Create a key",
+  createSubtitle:
+    "Name it after where it runs, so you know what to revoke later.",
+  nameLabel: "Key name",
+  namePlaceholder: "My recipe app",
+  createButton: "Create key",
+  creating: "Creating...",
+  createdTitle: "Your new key",
+  createdWarning:
+    "Copy it now. This is the only time it is shown, and we only keep a hash of it.",
+  copy: "Copy",
+  copied: "Copied",
+  listTitle: "Your keys",
+  empty: "You have no API keys yet.",
+  nameColumn: "Name",
+  keyColumn: "Key",
+  createdColumn: "Created",
+  lastUsedColumn: "Last used",
+  usageColumn: "Today",
+  never: "Never",
+  revokedBadge: "Revoked",
+  revoke: "Revoke",
+  revokeConfirm: "Revoke it?",
+  cancel: "Cancel",
+  limitNote:
+    "The free plan allows 1000 requests a day per key. When the allowance is used up the API waits 24 hours before it refills. Paid plans raise the limit and will be sold later; they never add write access.",
+  createFailed: "Unable to create a key.",
+  loadFailed: "Unable to load your keys.",
+  revokeFailed: "Unable to revoke that key.",
+  nameRequired: "Give the key a name first.",
+} as const;

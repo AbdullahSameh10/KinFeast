@@ -7,8 +7,11 @@ import {
   getMyReviewsController,
 } from "./me.controller.js";
 import { getChefAnalyticsController } from "../chefs/chefAnalytics.controller.js";
+import apiKeyRoutes from "../public-api/apiKey.routes.js";
 
 const router = Router();
+
+router.use("/api-keys", apiKeyRoutes);
 
 router.get("/favorites", authenticateToken, getMyFavoritesController);
 router.get("/reviews", authenticateToken, getMyReviewsController);

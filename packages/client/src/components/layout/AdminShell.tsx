@@ -1,6 +1,7 @@
 import {
   Briefcase,
   BarChart3,
+  KeyRound,
   Bell,
   ChefHat,
   LayoutDashboard,
@@ -43,6 +44,7 @@ const navigation = [
   { label: "Reports", href: "/admin/reports", icon: Flag, enabled: true },
   { label: "Moderation", href: "/admin/moderation", icon: ShieldCheck, enabled: true },
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3, enabled: true },
+  { label: "API keys", href: "/admin/api-keys", icon: KeyRound, enabled: true },
 ];
 
 function AdminShell({ children }: AdminShellProps) {

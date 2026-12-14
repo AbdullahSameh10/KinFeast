@@ -29,7 +29,7 @@ const content = {
       "KinFeast brings together recipes, food creators, and people who love to cook. This page explains our current approach to API access, content use, attribution, and third-party software.",
     noticeTitle: "A free public API",
     notice:
-      "The read-only public API is open today: published recipes, categories and public chef profiles, up to 100 requests a day per address, no key and no billing. Higher limits and commercial access can be arranged with us.",
+      "The read-only public API is open today: published recipes, categories and public chef profiles. Calls without a key are limited to 100 requests a day per address, and a free API key raises that to 1000 requests a day and keeps the usage on your account. Higher limits and commercial access can be arranged with us.",
     sections: [
       {
         icon: Code2,
@@ -116,7 +116,7 @@ const content = {
       "تجمع KinFeast بين الوصفات وصنّاع المحتوى ومحبي الطهي. توضح هذه الصفحة نهجنا الحالي بشأن الوصول إلى واجهات البرمجة واستخدام المحتوى ونسبه إلى أصحابه والبرمجيات الخارجية.",
     noticeTitle: "واجهة برمجة مجانية",
     notice:
-      "واجهة البرمجة العامة للقراءة فقط متاحة الآن: الوصفات المنشورة والتصنيفات والملفات العامة للشيفات، حتى ١٠٠ طلب في اليوم لكل عنوان، بدون مفتاح وبدون أي رسوم. الحدود الأعلى والاستخدام التجاري ممكن الاتفاق عليهما معنا.",
+      "الواجهة العامة للقراءة فقط متاحة اليوم: الوصفات المنشورة والتصنيفات وملفات الشيفات العامة. والنداءات بلا مفتاح محدودة بـ 100 طلب في اليوم لكل عنوان، ومفتاح API مجاني يرفعها إلى 1000 طلب في اليوم ويحفظ الاستخدام على حسابك. ويمكن ترتيب حدود أعلى ووصول تجاري معنا.",
     sections: [
       {
         icon: Code2,
@@ -286,6 +286,14 @@ export default function ApiLicensingPage() {
                 <BookOpen size={18} />
                 {isArabic ? "استكشف التفاصيل" : "Explore the details"}
               </a>
+              <Link
+                to="/developers"
+                className="inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-white/80 px-6 py-3 font-bold text-orange-700 transition hover:border-orange-400 hover:bg-orange-50 dark:border-orange-900 dark:bg-stone-900/80 dark:text-orange-300 dark:hover:bg-stone-900"
+              >
+                <Code2 size={18} />
+                {isArabic ? "توثيق المطوّرين" : "Developer documentation"}
+                <Arrow size={17} />
+              </Link>
             </div>
           </div>
         </div>

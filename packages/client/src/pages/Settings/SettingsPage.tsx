@@ -2,6 +2,7 @@ import {
   Camera,
   Check,
   ChefHat,
+  KeyRound,
   Languages,
   LoaderCircle,
   Mail,
@@ -11,6 +12,7 @@ import {
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
+import ApiKeysPanel from "./ApiKeysPanel";
 import { updateMyProfile } from "../../api/me.api";
 import { COUNTRIES } from "../../data/countries";
 import { uploadAvatar } from "../../api/uploads.api";
@@ -20,7 +22,13 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { useTheme } from "../../hooks/useTheme";
 import { translations } from "../../i18n";
 
-type SettingsTab = "profile" | "password" | "email" | "preferences" | "chef";
+type SettingsTab =
+  | "profile"
+  | "password"
+  | "email"
+  | "preferences"
+  | "chef"
+  | "api";
 
 function SettingsPage() {
   const { user, updateUser } = useAuth();
@@ -28,6 +36,7 @@ function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
   const t = translations[language].settings;
   const nav = translations[language].settingsNav;
+  const apiKeysText = translations[language].apiKeys;
 
   useDocumentTitle(t.docTitle);
 
@@ -190,6 +199,10 @@ function SettingsPage() {
       items: [
         { id: "preferences", label: nav.preferencesTab, icon: Languages },
       ],
+    },
+    {
+      title: apiKeysText.group,
+      items: [{ id: "api", label: apiKeysText.tab, icon: KeyRound }],
     },
   ];
 
@@ -630,6 +643,8 @@ function SettingsPage() {
                 </div>
               </>
             )}
+
+            {tab === "api" && <ApiKeysPanel />}
 
             {tab === "chef" && isChef && (
               <>

@@ -1,69 +1,54 @@
-import { Router, type NextFunction, type Request, type Response } from "express";
+import { Router } from "express";
 
 import {
   DAILY_LIMIT,
-  consumeDailyAllowance,
   getPublicChef,
   getPublicRecipe,
   listPublicCategories,
   listPublicChefs,
   listPublicRecipes,
 } from "./publicApi.service.js";
+import { FREE_PLAN_DAILY_LIMIT } from "./apiKey.service.js";
+import { publicApiGuard } from "./publicApi.guard.js";
+import { buildOpenApiDocument } from "./openapi.js";
 
 const router = Router();
 
-const clientIp = (req: Request): string => {
-  const forwarded = req.headers["x-forwarded-for"];
-  const first = Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0];
+const siteOrigin = (req: { headers: Record<string, unknown>; protocol: string }): string => {
+  const forwardedProto = req.headers["x-forwarded-proto"];
+  const proto =
+    (Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto)
+      ?.split(",")[0]
+      ?.trim() || req.protocol;
+  const forwardedHost = req.headers["x-forwarded-host"];
+  const host =
+    (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost)
+      ?.split(",")[0]
+      ?.trim() || (req.headers.host as string | undefined) || "localhost";
 
-  return (first?.trim() || req.ip || "unknown").slice(0, 64);
+  return `${proto}://${host}`;
 };
 
-const dailyLimit = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    const usage = await consumeDailyAllowance(clientIp(req));
+// Served before the limiter: fetching the specification is how a client builds
+// its integration, and it is one static document.
+router.get("/openapi.json", (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=300");
 
-    res.setHeader("X-RateLimit-Limit", String(usage.limit));
-    res.setHeader(
-      "X-RateLimit-Remaining",
-      String(Math.max(0, usage.limit - usage.used)),
-    );
+  res.status(200).json(buildOpenApiDocument(siteOrigin(req)));
+});
 
-    if (!usage.allowed) {
-      res.setHeader("Retry-After", "86400");
+router.use(publicApiGuard);
 
-      res.status(429).json({
-        success: false,
-        message: `Free access is limited to ${DAILY_LIMIT} requests a day per address. Try again tomorrow.`,
-        limit: DAILY_LIMIT,
-      });
-
-      return;
-    }
-
-    next();
-  } catch (error) {
-    console.error("Public API rate limit error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "The public API is unavailable right now.",
-    });
-  }
-};
-
-router.use(dailyLimit);
-
-router.get("/", (_req, res) => {
+router.get("/", (req, res) => {
   res.status(200).json({
     success: true,
     name: "KinFeast public API",
     version: "1",
-    dailyLimit: DAILY_LIMIT,
+    readOnly: true,
+    anonymousDailyLimit: DAILY_LIMIT,
+    keyDailyLimit: FREE_PLAN_DAILY_LIMIT,
+    docs: `${siteOrigin(req)}/developers`,
+    openapi: `${siteOrigin(req)}/api/public/openapi.json`,
     endpoints: [
       "GET /api/public/recipes?page=1&limit=20&category=&q=",
       "GET /api/public/recipes/:slug",

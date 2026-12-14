@@ -53,6 +53,41 @@ const MyApplicationsPage = lazy(
 const AdminEmployersPage = lazy(
   () => import("../pages/Admin/AdminEmployersPage"),
 );
+const AdminApiKeysPage = lazy(
+  () => import("../pages/Admin/AdminApiKeysPage"),
+);
+
+// Developer documentation
+const DevelopersLayout = lazy(
+  () => import("../pages/Developers/DevelopersLayout"),
+);
+const DevelopersIntroductionPage = lazy(
+  () => import("../pages/Developers/IntroductionPage"),
+);
+const DevelopersAuthenticationPage = lazy(
+  () => import("../pages/Developers/AuthenticationPage"),
+);
+const DevelopersReferencePage = lazy(
+  () => import("../pages/Developers/ApiReferencePage"),
+);
+const DevelopersChangelogPage = lazy(
+  () => import("../pages/Developers/ChangelogPage"),
+);
+const DevelopersRateLimitsPage = lazy(() =>
+  import("../pages/Developers/GuidesPages").then((module) => ({
+    default: module.RateLimitsPage,
+  })),
+);
+const DevelopersErrorsPage = lazy(() =>
+  import("../pages/Developers/GuidesPages").then((module) => ({
+    default: module.ErrorsPage,
+  })),
+);
+const DevelopersPaginationPage = lazy(() =>
+  import("../pages/Developers/GuidesPages").then((module) => ({
+    default: module.PaginationPage,
+  })),
+);
 
 // Authentication pages
 const LoginPage = lazy(() => import("../pages/Auth/LoginPage"));
@@ -425,6 +460,15 @@ function AppRoutes() {
           />
 
           <Route
+            path="/admin/api-keys"
+            element={
+              <RoleRoute allowedRole="admin">
+                <AdminApiKeysPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
             path="/how-it-works"
             element={<HowItWorksPage />}
           />
@@ -445,6 +489,40 @@ function AppRoutes() {
             path="/business/api"
             element={<ApiLicensingPage />}
           />
+
+          <Route path="/developers" element={<DevelopersLayout />}>
+            <Route index element={<DevelopersIntroductionPage />} />
+
+            <Route
+              path="/developers/authentication"
+              element={<DevelopersAuthenticationPage />}
+            />
+
+            <Route
+              path="/developers/api-reference"
+              element={<DevelopersReferencePage />}
+            />
+
+            <Route
+              path="/developers/guides/rate-limits"
+              element={<DevelopersRateLimitsPage />}
+            />
+
+            <Route
+              path="/developers/guides/errors"
+              element={<DevelopersErrorsPage />}
+            />
+
+            <Route
+              path="/developers/guides/pagination"
+              element={<DevelopersPaginationPage />}
+            />
+
+            <Route
+              path="/developers/changelog"
+              element={<DevelopersChangelogPage />}
+            />
+          </Route>
 
           <Route path="/help" element={<HelpCenterPage />} />
 

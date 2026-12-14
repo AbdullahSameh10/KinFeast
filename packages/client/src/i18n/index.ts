@@ -69,8 +69,10 @@ import { myRecipes as enMyRecipes } from "./en/myRecipes";
 import { myRecipes as arMyRecipes } from "./ar/myRecipes";
 import { settings as enSettings } from "./en/settings";
 import { settingsNav as enSettingsNav } from "./en/settingsNav";
+import { apiKeys as enApiKeys } from "./en/apiKeys";
 import { settings as arSettings } from "./ar/settings";
 import { settingsNav as arSettingsNav } from "./ar/settingsNav";
+import { apiKeys as arApiKeys } from "./ar/apiKeys";
 import { dashboard as enDashboard } from "./en/dashboard";
 import { dashboard as arDashboard } from "./ar/dashboard";
 import { recipeForm as enRecipeForm } from "./en/recipeForm";
@@ -104,6 +106,7 @@ export const translations = {
     myRecipes: enMyRecipes,
     settings: enSettings,
     settingsNav: enSettingsNav,
+    apiKeys: enApiKeys,
     dashboard: enDashboard,
     chefDashboard: enChefDashboard,
     chefAnalytics: enChefAnalytics,
@@ -137,6 +140,7 @@ export const translations = {
     myRecipes: arMyRecipes,
     settings: arSettings,
     settingsNav: arSettingsNav,
+    apiKeys: arApiKeys,
     dashboard: arDashboard,
     chefDashboard: arChefDashboard,
     chefAnalytics: arChefAnalytics,

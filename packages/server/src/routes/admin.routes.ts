@@ -18,6 +18,8 @@ import {
   updateReviewReportStatusController,
 } from "../reviews/reviewReport.controller.js";
 
+import { getAdminApiKeysController } from "../public-api/apiKey.controller.js";
+
 import {
   getAdminChefsController,
   getAdminDashboardController,
@@ -96,6 +98,13 @@ router.get(
   authenticateToken,
   requireRole("admin"),
   getAdminAnalyticsController,
+);
+
+router.get(
+  "/api-keys",
+  authenticateToken,
+  requireRole("admin"),
+  getAdminApiKeysController,
 );
 router.get(
   "/contact-messages",
