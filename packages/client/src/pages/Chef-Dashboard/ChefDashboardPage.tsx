@@ -21,6 +21,8 @@ import {
   type ChefAnalyticsPoint,
 } from "../../api/analytics.api";
 import { useAuth } from "../../hooks/useAuth";
+import { useLanguage } from "../../hooks/useLanguage";
+import { translations } from "../../i18n";
 
 const numberFormat = new Intl.NumberFormat("en");
 
@@ -31,6 +33,8 @@ const sum = (points: ChefAnalyticsPoint[] | undefined, days: number) =>
 
 function ChefDashboardPage() {
   const { user } = useAuth();
+  const { language } = useLanguage();
+  const t = translations[language].chefDashboard;
 
   const [analytics, setAnalytics] = useState<ChefAnalytics | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -60,27 +64,39 @@ function ChefDashboardPage() {
 
   const stats = [
     {
-      label: "Views this week",
+      label: t.stats.viewsThisWeek,
       value: sum(analytics?.viewsByDay, 7),
-      hint: `${numberFormat.format(totals?.views ?? 0)} all time`,
+      hint: t.stats.viewsAllTime.replace(
+        "{count}",
+        numberFormat.format(totals?.views ?? 0),
+      ),
       icon: Eye,
     },
     {
-      label: "New followers this week",
+      label: t.stats.followersThisWeek,
       value: sum(analytics?.followersByDay, 7),
-      hint: `${numberFormat.format(totals?.followers ?? 0)} in total`,
+      hint: t.stats.followersTotal.replace(
+        "{count}",
+        numberFormat.format(totals?.followers ?? 0),
+      ),
       icon: Users,
     },
     {
-      label: "Likes",
+      label: t.stats.likes,
       value: totals?.likes ?? 0,
-      hint: `${numberFormat.format(totals?.reviews ?? 0)} reviews`,
+      hint: t.stats.reviews.replace(
+        "{count}",
+        numberFormat.format(totals?.reviews ?? 0),
+      ),
       icon: Heart,
     },
     {
-      label: "In review",
+      label: t.stats.inReview,
       value: totals?.recipes_pending ?? 0,
-      hint: `${numberFormat.format(totals?.recipes_published ?? 0)} published`,
+      hint: t.stats.published.replace(
+        "{count}",
+        numberFormat.format(totals?.recipes_published ?? 0),
+      ),
       icon: Clock3,
     },
   ];
@@ -99,11 +115,11 @@ function ChefDashboardPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400">
               <ChefHat size={14} />
-              Chef workspace
+              {t.badge}
             </span>
 
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-4xl">
-              Welcome back, {user?.name}.
+              {t.welcome.replace("{name}", user?.name ?? "")}
             </h1>
 
             <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
@@ -111,19 +127,26 @@ function ChefDashboardPage() {
                 const weekViews = sum(analytics?.viewsByDay, 7);
                 const weekFollowers = sum(analytics?.followersByDay, 7);
                 const viewsLabel = `${numberFormat.format(weekViews)} ${
-                  weekViews === 1 ? "view" : "views"
+                  weekViews === 1 ? t.view : t.views
                 }`;
                 const followersLabel = `${numberFormat.format(
                   weekFollowers,
-                )} new ${weekFollowers === 1 ? "follower" : "followers"}`;
+                )} ${weekFollowers === 1 ? t.newFollower : t.newFollowers}`;
 
-                if (pendingRecipes.length > 0) {
-                  return `${pendingRecipes.length} of your recipes ${
-                    pendingRecipes.length === 1 ? "is" : "are"
-                  } waiting on review, and your kitchen got ${viewsLabel} this week.`;
+                if (pendingRecipes.length === 1) {
+                  return t.summaryPendingOne.replace("{views}", viewsLabel);
                 }
 
-                return `Your kitchen got ${viewsLabel} and ${followersLabel} this week.`;
+                if (pendingRecipes.length > 1) {
+                  return t.summaryPending
+                    .replace("{count}", String(pendingRecipes.length))
+                    .replace("{verb}", language === "ar" ? "قيد" : "are")
+                    .replace("{views}", viewsLabel);
+                }
+
+                return t.summary
+                  .replace("{views}", viewsLabel)
+                  .replace("{followers}", followersLabel);
               })()}
             </p>
           </div>
@@ -134,7 +157,7 @@ function ChefDashboardPage() {
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
             >
               <Plus size={18} />
-              Add recipe
+              {t.addRecipe}
             </Link>
 
             <Link
@@ -142,7 +165,7 @@ function ChefDashboardPage() {
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-300 px-5 py-3 text-sm font-bold text-stone-800 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-100"
             >
               <BarChart3 size={16} />
-              Analytics
+              {t.analytics}
             </Link>
           </div>
         </div>
@@ -178,25 +201,25 @@ function ChefDashboardPage() {
           <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-stone-950 dark:text-white">
-                Waiting on review
+                {t.pending.title}
               </h2>
 
               <Link
                 to="/chef/recipes"
                 className="text-sm font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
               >
-                All recipes
+                {t.pending.allRecipes}
               </Link>
             </div>
 
             {isLoading ? (
               <p className="mt-6 flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
                 <LoaderCircle size={16} className="animate-spin" />
-                Checking your recipes...
+                {t.pending.checking}
               </p>
             ) : pendingRecipes.length === 0 ? (
               <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
-                Nothing is waiting. Everything you sent is already live.
+                {t.pending.empty}
               </p>
             ) : (
               <ul className="mt-5 space-y-3">
@@ -213,7 +236,7 @@ function ChefDashboardPage() {
                       to={`/recipes/${recipe.id}/edit`}
                       className="shrink-0 text-xs font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
                     >
-                      Edit
+                      {t.pending.edit}
                     </Link>
                   </li>
                 ))}
@@ -224,14 +247,14 @@ function ChefDashboardPage() {
           <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-stone-950 dark:text-white">
-                Your best recipes
+                {t.best.title}
               </h2>
 
               <Link
                 to="/chef/analytics"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-400"
               >
-                See numbers
+                {t.best.seeNumbers}
                 <ArrowUpRight size={14} />
               </Link>
             </div>
@@ -239,11 +262,11 @@ function ChefDashboardPage() {
             {isLoading ? (
               <p className="mt-6 flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
                 <LoaderCircle size={16} className="animate-spin" />
-                Loading...
+                {t.best.loading}
               </p>
             ) : topRecipes.length === 0 ? (
               <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
-                Publish a recipe and it shows up here with its views and likes.
+                {t.best.empty}
               </p>
             ) : (
               <ul className="mt-5 space-y-3">
@@ -279,20 +302,17 @@ function ChefDashboardPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              title: "My recipes",
-              description: "Everything you published, plus what is in review.",
+              ...t.links.myRecipes,
               icon: BookOpen,
               to: "/chef/recipes",
             },
             {
-              title: "Reviews",
-              description: "What people said after cooking your recipes.",
+              ...t.links.reviews,
               icon: MessageSquare,
               to: "/chef/analytics",
             },
             {
-              title: "Settings",
-              description: "Your name, photo, language and password.",
+              ...t.links.settings,
               icon: Settings,
               to: "/settings",
             },
