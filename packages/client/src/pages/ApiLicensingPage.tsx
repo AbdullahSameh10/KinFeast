@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../hooks/useLanguage";
@@ -27,9 +27,9 @@ const content = {
     introTitle: "A clear path to working with KinFeast",
     intro:
       "KinFeast brings together recipes, food creators, and people who love to cook. This page explains our current approach to API access, content use, attribution, and third-party software.",
-    noticeTitle: "API availability",
+    noticeTitle: "A free public API",
     notice:
-      "Public API access is not currently guaranteed. Please contact our team before building an integration, collecting data automatically, or relying on KinFeast services in another application. We will confirm what access, if any, is available.",
+      "The read-only public API is open today: published recipes, categories and public chef profiles, up to 100 requests a day per address, no key and no billing. Higher limits and commercial access can be arranged with us.",
     sections: [
       {
         icon: Code2,
@@ -114,9 +114,9 @@ const content = {
     introTitle: "طريق واضح للتعاون مع KinFeast",
     intro:
       "تجمع KinFeast بين الوصفات وصنّاع المحتوى ومحبي الطهي. توضح هذه الصفحة نهجنا الحالي بشأن الوصول إلى واجهات البرمجة واستخدام المحتوى ونسبه إلى أصحابه والبرمجيات الخارجية.",
-    noticeTitle: "إتاحة واجهة البرمجة",
+    noticeTitle: "واجهة برمجة مجانية",
     notice:
-      "لا نضمن حاليًا إتاحة واجهة برمجة تطبيقات عامة. يرجى التواصل مع فريقنا قبل إنشاء تكامل أو جمع البيانات آليًا أو الاعتماد على خدمات KinFeast داخل تطبيق آخر. سنوضح لك إمكانية الوصول المتاحة، إن وجدت.",
+      "واجهة البرمجة العامة للقراءة فقط متاحة الآن: الوصفات المنشورة والتصنيفات والملفات العامة للشيفات، حتى ١٠٠ طلب في اليوم لكل عنوان، بدون مفتاح وبدون أي رسوم. الحدود الأعلى والاستخدام التجاري ممكن الاتفاق عليهما معنا.",
     sections: [
       {
         icon: Code2,
@@ -199,6 +199,40 @@ export default function ApiLicensingPage() {
   const { language } = useLanguage();
   const isArabic = language === "ar";
   const t = content[isArabic ? "ar" : "en"];
+
+  const [apiSample, setApiSample] = useState("");
+
+  useEffect(() => {
+    const base =
+      import.meta.env.VITE_API_URL ?? "https://kinfeast-backend.vercel.app/api";
+
+    let active = true;
+
+    fetch(`${base}/public/recipes?limit=1`)
+      .then((response) => response.json())
+      .then((data) => {
+        if (!active) return;
+
+        setApiSample(
+          JSON.stringify(
+            {
+              success: data.success,
+              total: data.total,
+              first: data.recipes?.[0]?.title ?? null,
+            },
+            null,
+            2,
+          ),
+        );
+      })
+      .catch(() => {
+        if (active) setApiSample("");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
 
   useDocumentTitle("API & Licensing");
@@ -282,6 +316,36 @@ export default function ApiLicensingPage() {
               <p className="mt-4 text-sm leading-7 text-stone-700 dark:text-stone-300">
                 {t.notice}
               </p>
+
+              <div className="mt-5 space-y-2 rounded-2xl bg-white/70 p-4 font-mono text-[12px] leading-6 text-stone-700 dark:bg-stone-900/60 dark:text-stone-300">
+                {[
+                  "GET /api/public/recipes",
+                  "GET /api/public/recipes/:slug",
+                  "GET /api/public/categories",
+                  "GET /api/public/chefs",
+                  "GET /api/public/chefs/:username",
+                ].map((endpoint) => (
+                  <p key={endpoint} className="truncate">
+                    {endpoint}
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-2xl border border-amber-200/70 bg-white/70 p-4 dark:border-amber-900/50 dark:bg-stone-900/60">
+                <p className="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+                  {isArabic ? "جرّبها الآن" : "Live sample"}
+                </p>
+
+                {apiSample ? (
+                  <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-words text-[11px] leading-5 text-stone-600 dark:text-stone-400">
+                    {apiSample}
+                  </pre>
+                ) : (
+                  <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+                    {isArabic ? "جارٍ التحميل..." : "Loading..."}
+                  </p>
+                )}
+              </div>
             </aside>
           </div>
 
