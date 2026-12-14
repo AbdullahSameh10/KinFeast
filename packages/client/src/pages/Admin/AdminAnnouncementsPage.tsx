@@ -31,6 +31,7 @@ const content = {
     historyTitle: "Sent announcements",
     empty: "No announcements sent yet.",
     recipients: "{count} recipients",
+    recipientOne: "1 recipient",
     loading: "Loading...",
     invalid: "Write a title and a message first.",
   },
@@ -51,6 +52,7 @@ const content = {
     historyTitle: "الإعلانات المرسلة",
     empty: "لم يُرسل أي إعلان بعد.",
     recipients: "{count} مستلمًا",
+    recipientOne: "مستلم واحد",
     loading: "جارٍ التحميل...",
     invalid: "اكتب عنوانًا ورسالة أولًا.",
   },
@@ -206,7 +208,12 @@ function AdminAnnouncementsPage() {
                 </p>
                 <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
                   {dateFormat.format(new Date(announcement.created_at))} ·{" "}
-                  {t.recipients.replace("{count}", String(announcement.recipients))}
+                  {announcement.recipients === 1
+                    ? t.recipientOne
+                    : t.recipients.replace(
+                        "{count}",
+                        String(announcement.recipients),
+                      )}
                 </p>
               </li>
             ))}

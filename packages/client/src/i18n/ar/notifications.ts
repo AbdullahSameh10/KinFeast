@@ -2,7 +2,8 @@ export const notifications = {
   docTitle: "الإشعارات",
   badge: "آخر التحديثات",
   title: "الإشعارات",
-  subtitle: "التقييمات والمتابعات والقرارات الخاصة بوصفاتك.",
+  subtitle:
+    "قرارات وصفاتك وطلبات التوظيف وإعلانات فريق KinFeast.",
   markAllRead: "تعليم الكل كمقروء",
   filterAll: "الكل",
   filterUnread: "غير المقروء",

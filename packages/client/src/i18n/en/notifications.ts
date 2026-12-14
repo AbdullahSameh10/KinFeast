@@ -2,7 +2,8 @@ export const notifications = {
   docTitle: "Notifications",
   badge: "Your updates",
   title: "Notifications",
-  subtitle: "Reviews, new followers and decisions about your recipes.",
+  subtitle:
+    "Decisions about your recipes, your job applications and announcements from the KinFeast team.",
   markAllRead: "Mark all as read",
   filterAll: "All",
   filterUnread: "Unread",
