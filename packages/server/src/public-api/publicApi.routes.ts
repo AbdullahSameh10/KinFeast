@@ -12,6 +12,11 @@ import { FREE_PLAN_DAILY_LIMIT } from "./apiKey.service.js";
 import { publicApiGuard } from "./publicApi.guard.js";
 import { buildOpenApiDocument } from "./openapi.js";
 
+const SITE_URL = (process.env.SITE_URL ?? "https://kinfeast.vercel.app").replace(
+  /\/+$/,
+  "",
+);
+
 const router = Router();
 
 const siteOrigin = (req: { headers: Record<string, unknown>; protocol: string }): string => {
@@ -47,7 +52,7 @@ router.get("/", (req, res) => {
     readOnly: true,
     anonymousDailyLimit: DAILY_LIMIT,
     keyDailyLimit: FREE_PLAN_DAILY_LIMIT,
-    docs: `${siteOrigin(req)}/developers`,
+    docs: `${SITE_URL}/developers`,
     openapi: `${siteOrigin(req)}/api/public/openapi.json`,
     endpoints: [
       "GET /api/public/recipes?page=1&limit=20&category=&q=",

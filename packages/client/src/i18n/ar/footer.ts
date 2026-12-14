@@ -64,6 +64,7 @@
         "العلامات التجارية",
         "الإعلانات",
         "واجهة API والترخيص",
+        "توثيق المطوّرين",
         "شروط وسياسات الأعمال",
       ],
       hrefs: [
@@ -71,6 +72,7 @@
         "/business/brands",
         "/business/advertising",
         "/business/api",
+        "/developers",
         "/business/terms",
       ],
     },

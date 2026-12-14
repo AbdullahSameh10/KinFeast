@@ -64,6 +64,7 @@
         "Brands",
         "Advertising",
         "API & Licensing",
+        "Developer Docs",
         "Business Terms & Policies",
       ],
       hrefs: [
@@ -71,6 +72,7 @@
         "/business/brands",
         "/business/advertising",
         "/business/api",
+        "/developers",
         "/business/terms",
       ],
     },
