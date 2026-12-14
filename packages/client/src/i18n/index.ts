@@ -58,6 +58,8 @@ import { helpCenter as arHelpCenter } from "./ar/helpCenter";
 import { cookWithWhatYouHavePage as enCookWithWhatYouHavePage } from "./en/cookWithWhatYouHavePage";
 import { cookWithWhatYouHavePage as arCookWithWhatYouHavePage } from "./ar/cookWithWhatYouHavePage";
 import { chefDashboard as enChefDashboard } from "./en/chefDashboard";
+import { chefAnalytics as enChefAnalytics } from "./en/chefAnalytics";
+import { chefAnalytics as arChefAnalytics } from "./ar/chefAnalytics";
 import { chefDashboard as arChefDashboard } from "./ar/chefDashboard";
 import { search as enSearch } from "./en/search";
 import { search as arSearch } from "./ar/search";
@@ -102,6 +104,7 @@ export const translations = {
     settingsNav: enSettingsNav,
     dashboard: enDashboard,
     chefDashboard: enChefDashboard,
+    chefAnalytics: enChefAnalytics,
     recipeForm: enRecipeForm,
     passwordReset: enPasswordReset,
     passwordResetMore: enPasswordResetMore,
@@ -133,6 +136,7 @@ export const translations = {
     settingsNav: arSettingsNav,
     dashboard: arDashboard,
     chefDashboard: arChefDashboard,
+    chefAnalytics: arChefAnalytics,
     recipeForm: arRecipeForm,
     passwordReset: arPasswordReset,
     passwordResetMore: arPasswordResetMore,

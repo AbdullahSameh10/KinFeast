@@ -78,8 +78,22 @@ export const COUNTRIES: CountryOption[] = [
 
 const countryNames = new Map(COUNTRIES.map((item) => [item.code, item.name]));
 
-export const countryName = (code: string): string => {
-  if (!code || code === "unknown") return "Unknown";
+export const countryName = (code: string, language = "en"): string => {
+  if (!code || code === "unknown") {
+    return language === "ar" ? "غير معروف" : "Unknown";
+  }
 
-  return countryNames.get(code.toUpperCase()) ?? code.toUpperCase();
+  const upper = code.toUpperCase();
+
+  if (language === "ar") {
+    try {
+      const arabic = new Intl.DisplayNames(["ar"], { type: "region" }).of(upper);
+
+      if (arabic) return arabic;
+    } catch {
+      // Older browsers without region display names fall back to English.
+    }
+  }
+
+  return countryNames.get(upper) ?? upper;
 };

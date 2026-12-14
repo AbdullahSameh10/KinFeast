@@ -18,21 +18,30 @@ import {
 } from "../../api/analytics.api";
 import { countryName } from "../../data/countries";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import { useLanguage } from "../../hooks/useLanguage";
+import { translations } from "../../i18n";
 
 const numberFormat = new Intl.NumberFormat("en");
 
-const shortDay = (day: string) => {
+const shortDay = (day: string, language: string) => {
   const date = new Date(`${day}T00:00:00`);
 
-  return date.toLocaleDateString("en", { month: "short", day: "numeric" });
+  return date.toLocaleDateString(language === "ar" ? "ar-EG" : "en", {
+    month: "short",
+    day: "numeric",
+  });
 };
 
 function BarSeries({
   points,
   label,
+  language,
+  last30DaysLabel,
 }: {
   points: ChefAnalyticsPoint[];
   label: string;
+  language: string;
+  last30DaysLabel: string;
 }) {
   const max = Math.max(1, ...points.map((point) => point.total));
   const last = points.slice(-14);
@@ -45,10 +54,12 @@ function BarSeries({
         </p>
 
         <p className="text-xs text-stone-500 dark:text-stone-400">
-          {numberFormat.format(
-            points.reduce((total, point) => total + point.total, 0),
-          )}{" "}
-          in the last 30 days
+          {last30DaysLabel.replace(
+            "{count}",
+            numberFormat.format(
+              points.reduce((total, point) => total + point.total, 0),
+            ),
+          )}
         </p>
       </div>
 
@@ -57,7 +68,7 @@ function BarSeries({
           <div
             key={point.day}
             className="group flex flex-1 flex-col items-center justify-end"
-            title={`${shortDay(point.day)}: ${point.total}`}
+            title={`${shortDay(point.day, language)}: ${point.total}`}
           >
             <div
               className="w-full rounded-t-md bg-orange-500/80 transition group-hover:bg-orange-600"
@@ -70,15 +81,20 @@ function BarSeries({
       </div>
 
       <div className="mt-2 flex justify-between text-[11px] text-stone-400 dark:text-stone-500">
-        <span>{last.length ? shortDay(last[0].day) : ""}</span>
-        <span>{last.length ? shortDay(last[last.length - 1].day) : ""}</span>
+        <span>{last.length ? shortDay(last[0].day, language) : ""}</span>
+        <span>
+          {last.length ? shortDay(last[last.length - 1].day, language) : ""}
+        </span>
       </div>
     </div>
   );
 }
 
 function ChefAnalyticsPage() {
-  useDocumentTitle("Analytics");
+  const { language } = useLanguage();
+  const t = translations[language].chefAnalytics;
+
+  useDocumentTitle(t.title);
 
   const [analytics, setAnalytics] = useState<ChefAnalytics | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -94,7 +110,7 @@ function ChefAnalyticsPage() {
         if (active) setAnalytics(result);
       })
       .catch(() => {
-        if (active) setError("We couldn't load your analytics. Try again.");
+        if (active) setError(t.error);
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -103,45 +119,48 @@ function ChefAnalyticsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [t.error]);
 
   const totals = analytics?.totals;
 
   const stats = [
     {
-      label: "Profile views",
+      label: t.stats.profileViews,
       value: totals?.profile_views ?? 0,
-      hint: `${numberFormat.format(totals?.profile_views_30d ?? 0)} in the last 30 days`,
+      hint: t.stats.profileViews30d.replace(
+        "{count}",
+        numberFormat.format(totals?.profile_views_30d ?? 0),
+      ),
       icon: Eye,
     },
     {
-      label: "Followers",
+      label: t.stats.followers,
       value: totals?.followers ?? 0,
-      hint: "People who follow your kitchen",
+      hint: t.stats.followersHint,
       icon: Users,
     },
     {
-      label: "Recipe views",
+      label: t.stats.recipeViews,
       value: totals?.views ?? 0,
-      hint: "Across all your recipes",
+      hint: t.stats.recipeViewsHint,
       icon: BookOpen,
     },
     {
-      label: "Likes",
+      label: t.stats.likes,
       value: totals?.likes ?? 0,
-      hint: "On your recipes",
+      hint: t.stats.likesHint,
       icon: Heart,
     },
     {
-      label: "Reviews",
+      label: t.stats.reviews,
       value: totals?.reviews ?? 0,
-      hint: "Written by people who cooked",
+      hint: t.stats.reviewsHint,
       icon: MessageSquare,
     },
     {
-      label: "Average rating",
+      label: t.stats.averageRating,
       value: totals?.average_rating ?? "—",
-      hint: "Out of 5",
+      hint: t.stats.averageRatingHint,
       icon: Star,
     },
   ];
@@ -153,16 +172,15 @@ function ChefAnalyticsPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400">
               <ChefHat size={14} />
-              Chef workspace
+              {t.badge}
             </span>
 
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-4xl">
-              Analytics
+              {t.title}
             </h1>
 
             <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
-              How your kitchen is doing: who finds you, what they open, and what
-              they save for later.
+              {t.subtitle}
             </p>
           </div>
 
@@ -171,14 +189,14 @@ function ChefAnalyticsPage() {
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-300 px-5 py-3 text-sm font-bold text-stone-800 transition hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-100 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
           >
             <BookOpen size={16} />
-            My recipes
+            {t.myRecipes}
           </Link>
         </div>
 
         {isLoading && (
           <div className="flex items-center gap-3 rounded-3xl border border-stone-200 bg-white p-8 text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
             <LoaderCircle size={18} className="animate-spin" />
-            Loading your numbers...
+            {t.loading}
           </div>
         )}
 
@@ -222,13 +240,20 @@ function ChefAnalyticsPage() {
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
-                <BarSeries points={analytics.viewsByDay} label="Recipe views" />
+                <BarSeries
+                  points={analytics.viewsByDay}
+                  label={t.charts.recipeViews}
+                  language={language}
+                  last30DaysLabel={t.charts.last30Days}
+                />
               </section>
 
               <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
                 <BarSeries
                   points={analytics.profileViewsByDay}
-                  label="Profile visits"
+                  label={t.charts.profileVisits}
+                  language={language}
+                  last30DaysLabel={t.charts.last30Days}
                 />
               </section>
             </div>
@@ -236,16 +261,16 @@ function ChefAnalyticsPage() {
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
                 <h2 className="text-lg font-bold text-stone-950 dark:text-white">
-                  Top categories
+                  {t.categories.title}
                 </h2>
 
                 <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-                  Which kinds of recipe pull the most attention.
+                  {t.categories.subtitle}
                 </p>
 
                 {analytics.topCategories.length === 0 ? (
                   <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
-                    Publish a recipe and its category shows up here.
+                    {t.categories.empty}
                   </p>
                 ) : (
                   <ul className="mt-5 space-y-3">
@@ -260,7 +285,10 @@ function ChefAnalyticsPage() {
                           </span>
                           <span className="text-xs text-stone-500 dark:text-stone-400">
                             {numberFormat.format(category.recipes)}{" "}
-                            {category.recipes === 1 ? "recipe" : "recipes"}
+                            {category.recipes === 1 ||
+                            (language === "ar" && category.recipes === 0)
+                              ? t.categories.recipe
+                              : t.categories.recipes}
                           </span>
                         </span>
 
@@ -282,16 +310,16 @@ function ChefAnalyticsPage() {
 
               <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
                 <h2 className="text-lg font-bold text-stone-950 dark:text-white">
-                  Where your audience is
+                  {t.audience.title}
                 </h2>
 
                 <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-                  Views of your recipes and visits to your chef page, by country.
+                  {t.audience.subtitle}
                 </p>
 
                 {analytics.audienceByCountry.length === 0 ? (
                   <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
-                    No views recorded yet, so there is nothing to map.
+                    {t.audience.empty}
                   </p>
                 ) : (
                   <ul className="mt-5 space-y-2.5">
@@ -306,7 +334,7 @@ function ChefAnalyticsPage() {
                         <li key={row.country}>
                           <div className="flex items-center justify-between text-sm">
                             <span className="font-semibold text-stone-800 dark:text-stone-200">
-                              {countryName(row.country)}
+                              {countryName(row.country, language)}
                             </span>
                             <span className="tabular-nums text-stone-500 dark:text-stone-400">
                               {numberFormat.format(row.views)}
@@ -330,31 +358,52 @@ function ChefAnalyticsPage() {
             <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-stone-950 dark:text-white">
-                  Your recipes
+                  {t.recipes.title}
                 </h2>
 
                 <span className="text-xs text-stone-500 dark:text-stone-400">
-                  {numberFormat.format(totals?.recipes_published ?? 0)} published ·{" "}
-                  {numberFormat.format(totals?.recipes_pending ?? 0)} in review
+                  {t.recipes.counts
+                    .replace(
+                      "{published}",
+                      numberFormat.format(totals?.recipes_published ?? 0),
+                    )
+                    .replace(
+                      "{pending}",
+                      numberFormat.format(totals?.recipes_pending ?? 0),
+                    )}
                 </span>
               </div>
 
               {analytics.recipes.length === 0 ? (
                 <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
-                  No recipes yet. Once you publish one, its numbers show up here.
+                  {t.recipes.empty}
                 </p>
               ) : (
                 <div className="mt-5 overflow-x-auto">
                   <table className="w-full min-w-[560px] text-left text-sm">
                     <thead>
                       <tr className="text-xs uppercase tracking-wide text-stone-400 dark:text-stone-500">
-                        <th className="pb-3 font-semibold">Recipe</th>
-                        <th className="pb-3 font-semibold">Status</th>
-                        <th className="pb-3 text-right font-semibold">Views</th>
-                        <th className="pb-3 text-right font-semibold">Likes</th>
-                        <th className="pb-3 text-right font-semibold">Reviews</th>
-                        <th className="pb-3 text-right font-semibold">Rating</th>
-                        <th className="pb-3 pl-4 font-semibold">Top countries</th>
+                        <th className="pb-3 font-semibold">
+                          {t.recipes.columns.recipe}
+                        </th>
+                        <th className="pb-3 font-semibold">
+                          {t.recipes.columns.status}
+                        </th>
+                        <th className="pb-3 text-right font-semibold">
+                          {t.recipes.columns.views}
+                        </th>
+                        <th className="pb-3 text-right font-semibold">
+                          {t.recipes.columns.likes}
+                        </th>
+                        <th className="pb-3 text-right font-semibold">
+                          {t.recipes.columns.reviews}
+                        </th>
+                        <th className="pb-3 text-right font-semibold">
+                          {t.recipes.columns.rating}
+                        </th>
+                        <th className="pb-3 pl-4 font-semibold">
+                          {t.recipes.columns.countries}
+                        </th>
                       </tr>
                     </thead>
 
@@ -371,9 +420,9 @@ function ChefAnalyticsPage() {
                           </td>
                           <td className="py-3 pr-4 text-stone-500 dark:text-stone-400">
                             {recipe.status === "published"
-                              ? "Published"
+                              ? t.recipes.status.published
                               : recipe.status === "pending"
-                                ? "In review"
+                                ? t.recipes.status.pending
                                 : recipe.status}
                           </td>
                           <td className="py-3 text-right tabular-nums text-stone-700 dark:text-stone-300">
@@ -394,7 +443,7 @@ function ChefAnalyticsPage() {
                               : recipe.countries
                                   .map(
                                     (entry) =>
-                                      `${countryName(entry.country)} ${numberFormat.format(entry.views)}`,
+                                      `${countryName(entry.country, language)} ${numberFormat.format(entry.views)}`,
                                   )
                                   .join(" · ")}
                           </td>
