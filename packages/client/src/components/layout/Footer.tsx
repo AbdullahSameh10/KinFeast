@@ -292,10 +292,11 @@ function Footer() {
             © {new Date().getFullYear()} KinFeast. {t.legal.copyright}
           </p>
 
-          {/* Made with care */}
-          <p className="text-xs text-stone-500 dark:text-stone-500 lg:text-end">
-            {t.madeWithCare}
-          </p>
+          {/* Made with care, and who operates the site */}
+          <div className="text-xs text-stone-500 dark:text-stone-500 lg:text-end">
+            <p>{t.madeWithCare}</p>
+            <p className="mt-1">{t.operator}</p>
+          </div>
         </div>
       </div>
     </footer>

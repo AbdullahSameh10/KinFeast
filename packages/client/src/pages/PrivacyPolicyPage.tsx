@@ -106,6 +106,14 @@ const sections = {
         "Please review this page periodically to stay informed about our privacy practices.",
       ],
     },
+    {
+      id: "operator",
+      icon: FileText,
+      title: "10. Who Operates KinFeast",
+      paragraphs: [
+        "KinFeast is operated by Abdullah Sameh Abdo Mohamed, Alexandria, Egypt, who is responsible for the platform and for the processing described in this policy.",
+      ],
+    },
   ],
   ar: [
     {
@@ -193,6 +201,14 @@ const sections = {
       paragraphs: [
         "قد نحدّث سياسة الخصوصية عندما تتغير خدماتنا أو ممارساتنا أو التزاماتنا القانونية. وسننشر النسخة المعدلة في هذه الصفحة مع تحديث تاريخ المراجعة.",
         "يرجى مراجعة هذه الصفحة دوريًا للاطلاع على ممارسات الخصوصية لدينا.",
+      ],
+    },
+    {
+      id: "operator",
+      icon: FileText,
+      title: "١٠. من يدير KinFeast",
+      paragraphs: [
+        "تُدار منصة KinFeast بواسطة عبد الله سامح عبده محمد، الإسكندرية، مصر، وهو المسؤول عن المنصة وعن المعالجة الموضحة في هذه السياسة.",
       ],
     },
   ],

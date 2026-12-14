@@ -131,4 +131,6 @@
   languageSelectorLabel: "Choose language",
 
   madeWithCare: "Made with care in Alexandria, shared with the world.",
+  operator:
+    "KinFeast is operated by Abdullah Sameh Abdo Mohamed, Alexandria, Egypt.",
 };

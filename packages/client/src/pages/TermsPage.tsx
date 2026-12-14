@@ -149,6 +149,7 @@ function TermsPage() {
           title: "15. التواصل معنا",
           content: [
             "إذا كانت لديك أسئلة حول شروط الاستخدام هذه، فيمكنك التواصل مع فريق KinFeast من خلال صفحة الاتصال.",
+            "تُدار منصة KinFeast بواسطة عبد الله سامح عبده محمد، الإسكندرية، مصر.",
           ],
         },
       ]
@@ -276,6 +277,7 @@ function TermsPage() {
           title: "15. Contact Us",
           content: [
             "If you have questions about these Terms of Use, please contact the KinFeast team through our Contact Us page.",
+            "KinFeast is operated by Abdullah Sameh Abdo Mohamed, Alexandria, Egypt.",
           ],
         },
       ];
