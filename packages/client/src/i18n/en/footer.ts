@@ -13,30 +13,24 @@
         "Cook With What You Have",
         "Trending",
         "Categories",
-        "Featured Chefs",
       ],
       hrefs: [
         "/recipes",
         "/cook-with-what-you-have",
         "/trending",
         "/categories",
-        "/featured-chefs",
       ],
     },
 
     joinKinFeast: {
       title: "Join KinFeast",
       links: [
-        "Become a KinFeast Chef",
         "Creator Program",
         "Partner With KinFeast",
-        "Careers",
       ],
       hrefs: [
-        "/become-a-chef",
         "/creator-program",
         "/partner-with-us",
-        "/careers",
       ],
       hiringBadge: "We're hiring",
     },

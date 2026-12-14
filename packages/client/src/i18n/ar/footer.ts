@@ -13,30 +13,24 @@
         "اطبخ بما لديك",
         "الرائج",
         "التصنيفات",
-        "أبرز الطهاة",
       ],
       hrefs: [
         "/recipes",
         "/cook-with-what-you-have",
         "/trending",
         "/categories",
-        "/featured-chefs",
       ],
     },
 
     joinKinFeast: {
       title: "انضم إلى KinFeast",
       links: [
-        "كن شيفًا في KinFeast",
         "برنامج صُنّاع المحتوى",
         "شاركنا كشريك",
-        "الوظائف",
       ],
       hrefs: [
-        "/become-a-chef",
         "/creator-program",
         "/partner-with-us",
-        "/careers",
       ],
       hiringBadge: "نوظّف الآن",
     },

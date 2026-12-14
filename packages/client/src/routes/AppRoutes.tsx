@@ -30,6 +30,16 @@ const AdminUsersPage = lazy(
 
 // Marketing pages
 const FeaturedChefsPage = lazy(() => import("../pages/Marketing/FeaturedChefsPage"));
+const UnderDevelopmentPage = lazy(
+  () => import("../pages/UnderDevelopmentPage"),
+);
+
+/**
+ * Pages that are built but not ready to show: their content would be empty or
+ * repetitive with the demo data. Their routes and components stay in place;
+ * flip this to true to bring them back.
+ */
+const SHOW_HIDDEN_PAGES = false;
 const BecomeChefPage = lazy(() => import("../pages/Marketing/BecomeChefPage"));
 const CreatorProgramPage = lazy(() => import("../pages/Marketing/CreatorProgramPage"));
 const PartnerPage = lazy(() => import("../pages/Marketing/PartnerPage"));
@@ -400,15 +410,25 @@ function AppRoutes() {
             element={<CategoriesPage />}
           />
 
-          <Route path="/featured-chefs" element={<FeaturedChefsPage />} />
+          {/* Built but hidden until its content is real: see UnderDevelopmentPage. */}
+          <Route
+            path="/featured-chefs"
+            element={SHOW_HIDDEN_PAGES ? <FeaturedChefsPage /> : <UnderDevelopmentPage />}
+          />
 
-          <Route path="/become-a-chef" element={<BecomeChefPage />} />
+          <Route
+            path="/become-a-chef"
+            element={SHOW_HIDDEN_PAGES ? <BecomeChefPage /> : <UnderDevelopmentPage />}
+          />
 
           <Route path="/creator-program" element={<CreatorProgramPage />} />
 
           <Route path="/partner-with-us" element={<PartnerPage />} />
 
-          <Route path="/careers" element={<CareersPage />} />
+          <Route
+            path="/careers"
+            element={SHOW_HIDDEN_PAGES ? <CareersPage /> : <UnderDevelopmentPage />}
+          />
           <Route path="/careers/:slug" element={<CareerDetailPage />} />
           <Route
             path="/hiring"
