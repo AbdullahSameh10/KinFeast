@@ -1,11 +1,10 @@
 import apiClient from "./client";
 
 export type NotificationType =
-  | "review"
-  | "follow"
   | "recipe_approved"
   | "recipe_rejected"
-  | "application_status";
+  | "application_status"
+  | "announcement";
 
 export interface AppNotification {
   id: string;
@@ -19,6 +18,8 @@ export interface AppNotification {
     jobTitle?: string | null;
     jobSlug?: string | null;
     applicationId?: string | null;
+    title?: string | null;
+    message?: string | null;
   };
   read_at: string | null;
   created_at: string;

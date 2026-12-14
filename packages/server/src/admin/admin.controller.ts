@@ -1,6 +1,7 @@
 import type { Response } from "express";
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 import { listNewsletterSubscribers } from "../newsletter/newsletter.service.js";
+import { createAnnouncement, listAnnouncements } from "../notifications/notification.service.js";
 import { getAdminDashboard } from "./admin.service.js";
 import { getAdminUsers } from "./admin.users.service.js";
 import { getAdminChefs } from "./admin.chefs.service.js";
@@ -244,6 +245,58 @@ export const getAdminNewsletterController = async (
     res.status(500).json({
       success: false,
       message: "Unable to load newsletter subscribers.",
+    });
+  }
+};
+
+export const getAdminAnnouncementsController = async (
+  _req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const announcements = await listAnnouncements();
+    res.status(200).json({ success: true, announcements });
+  } catch (error) {
+    console.error("Admin announcements error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to load announcements.",
+    });
+  }
+};
+
+export const sendAdminAnnouncementController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
+    const message =
+      typeof req.body?.message === "string" ? req.body.message.trim() : "";
+
+    if (title.length < 3 || title.length > 120) {
+      res.status(400).json({
+        success: false,
+        message: "Give the announcement a title of 3 to 120 characters.",
+      });
+      return;
+    }
+
+    if (message.length < 3 || message.length > 1000) {
+      res.status(400).json({
+        success: false,
+        message: "Write a message of 3 to 1000 characters.",
+      });
+      return;
+    }
+
+    const result = await createAnnouncement(title, message);
+    res.status(201).json({ success: true, ...result });
+  } catch (error) {
+    console.error("Send announcement error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to send the announcement.",
     });
   }
 };

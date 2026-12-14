@@ -1,11 +1,10 @@
 import pool from "../config/database.js";
 
 export type NotificationType =
-  | "review"
-  | "follow"
   | "recipe_approved"
   | "recipe_rejected"
-  | "application_status";
+  | "application_status"
+  | "announcement";
 
 export interface CreateNotificationInput {
   userId: string | number | null | undefined;
@@ -130,4 +129,44 @@ export const markAllNotificationsRead = async (userId: string | number) => {
   );
 
   return result.rowCount ?? 0;
+};
+
+export const createAnnouncement = async (title: string, message: string) => {
+  const announcementId = `ann-${Date.now().toString(36)}-${Math.random()
+    .toString(36)
+    .slice(2, 8)}`;
+
+  const result = await pool.query(
+    `
+      INSERT INTO notifications (user_id, type, metadata)
+      SELECT id, 'announcement', $1::jsonb
+      FROM users
+      WHERE role <> 'admin'
+      RETURNING id
+    `,
+    [JSON.stringify({ announcementId, title, message })],
+  );
+
+  return { announcementId, recipients: result.rowCount ?? 0 };
+};
+
+export const listAnnouncements = async (limit = 20) => {
+  const result = await pool.query(
+    `
+      SELECT
+        metadata->>'announcementId' AS id,
+        metadata->>'title' AS title,
+        metadata->>'message' AS message,
+        MIN(created_at) AS created_at,
+        COUNT(*)::int AS recipients
+      FROM notifications
+      WHERE type = 'announcement'
+      GROUP BY 1, 2, 3
+      ORDER BY MIN(created_at) DESC
+      LIMIT $1
+    `,
+    [Math.min(Math.max(Number(limit) || 20, 1), 100)],
+  );
+
+  return result.rows;
 };

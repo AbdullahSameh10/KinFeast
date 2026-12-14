@@ -12,14 +12,11 @@ export const notifications = {
   loadMore: "تحميل الأقدم",
   emptyTitle: "لا يوجد شيء بعد",
   emptyBody:
-    "عندما يقيّم أحدهم وصفتك أو يتابعك أو تُعتمد إحدى وصفاتك، سيظهر ذلك هنا.",
+    "قرارات وصفاتك وطلبات التوظيف وإعلانات فريق KinFeast تظهر هنا.",
   emptyUnreadTitle: "لا شيء غير مقروء",
   emptyUnreadBody: "قرأت كل الإشعارات.",
   unreadLabel: "غير مقروء",
-  review: (actor: string, recipe: string, rating: number) =>
-    `${actor} قيّم ${recipe} بـ${rating} من ٥`,
-  reviewNoRecipe: (actor: string) => `${actor} قيّم وصفتك`,
-  follow: (actor: string) => `${actor} بدأ متابعتك`,
+  announcement: (title: string) => title,
   recipeApproved: (recipe: string) => `وصفتك ${recipe} أصبحت منشورة`,
   recipeRejected: (recipe: string) => `وصفتك ${recipe} لم تُعتمد`,
   applicationStatus: (job: string, status: string) =>

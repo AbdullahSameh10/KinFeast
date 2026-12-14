@@ -12,14 +12,11 @@ export const notifications = {
   loadMore: "Load older",
   emptyTitle: "Nothing here yet",
   emptyBody:
-    "When someone reviews your recipe, follows you or a recipe of yours is approved, it shows up here.",
+    "Decisions about your recipes, your job applications and announcements from the KinFeast team show up here.",
   emptyUnreadTitle: "You're all caught up",
   emptyUnreadBody: "No unread notifications.",
   unreadLabel: "Unread",
-  review: (actor: string, recipe: string, rating: number) =>
-    `${actor} rated ${recipe} ${rating} out of 5`,
-  reviewNoRecipe: (actor: string) => `${actor} reviewed your recipe`,
-  follow: (actor: string) => `${actor} started following you`,
+  announcement: (title: string) => title,
   recipeApproved: (recipe: string) => `Your recipe ${recipe} is now live`,
   recipeRejected: (recipe: string) => `Your recipe ${recipe} was not approved`,
   applicationStatus: (job: string, status: string) =>

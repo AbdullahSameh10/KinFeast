@@ -3,6 +3,7 @@ import {
   BarChart3,
   KeyRound,
   Send,
+  Megaphone,
   Bell,
   ChefHat,
   LayoutDashboard,
@@ -47,6 +48,7 @@ const navigation = [
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3, enabled: true },
   { label: "API keys", href: "/admin/api-keys", icon: KeyRound, enabled: true },
   { label: "Newsletter", href: "/admin/newsletter", icon: Send, enabled: true },
+  { label: "Announcements", href: "/admin/announcements", icon: Megaphone, enabled: true },
 ];
 
 function AdminShell({ children }: AdminShellProps) {

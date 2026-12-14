@@ -1,4 +1,4 @@
-import { Bell, Briefcase, ChefHat, Star, UserPlus, XCircle } from "lucide-react";
+import { Bell, Briefcase, ChefHat, Megaphone, XCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -119,17 +119,14 @@ function NotificationsPage() {
     const meta = item.metadata ?? {};
 
     switch (item.type) {
-      case "review":
       case "recipe_approved":
       case "recipe_rejected":
         if (item.type === "recipe_rejected") return "/chef/recipes";
         return meta.recipeSlug ? `/recipes/${meta.recipeSlug}` : "/chef/recipes";
-      case "follow":
-        return item.actor_username ? `/chefs/${item.actor_username}` : "/chefs";
       case "application_status":
         return "/my-applications";
       default:
-        return "/dashboard";
+        return "/notifications";
     }
   };
 
@@ -157,16 +154,11 @@ function NotificationsPage() {
 
   const describe = (item: AppNotification) => {
     const meta = item.metadata ?? {};
-    const actor = item.actor_name ?? "KinFeast";
     const recipe = meta.recipeTitle ?? "";
 
     switch (item.type) {
-      case "review":
-        return recipe
-          ? t.review(actor, recipe, meta.rating ?? 0)
-          : t.reviewNoRecipe(actor);
-      case "follow":
-        return t.follow(actor);
+      case "announcement":
+        return meta.title ?? "";
       case "recipe_approved":
         return t.recipeApproved(recipe);
       case "recipe_rejected":
@@ -183,10 +175,8 @@ function NotificationsPage() {
 
   const iconFor = (item: AppNotification) => {
     switch (item.type) {
-      case "review":
-        return <Star size={18} strokeWidth={2} />;
-      case "follow":
-        return <UserPlus size={18} strokeWidth={2} />;
+      case "announcement":
+        return <Megaphone size={18} strokeWidth={2} />;
       case "recipe_approved":
         return <ChefHat size={18} strokeWidth={2} />;
       case "recipe_rejected":
@@ -302,6 +292,11 @@ function NotificationsPage() {
                   <span className="block text-sm font-medium text-stone-900 dark:text-stone-100">
                     {describe(item)}
                   </span>
+                  {item.type === "announcement" && item.metadata?.message && (
+                    <span className="mt-1 block text-sm text-stone-600 dark:text-stone-300">
+                      {item.metadata.message}
+                    </span>
+                  )}
                   <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">
                     {relativeTime(item.created_at, locale)}
                   </span>

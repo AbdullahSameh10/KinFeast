@@ -28,6 +28,8 @@ import {
   getAdminUsersController,
   getAdminAnalyticsController,
   getAdminNewsletterController,
+  getAdminAnnouncementsController,
+  sendAdminAnnouncementController,
   getAdminModerationController,
 } from "../admin/admin.controller.js";
 
@@ -95,10 +97,26 @@ router.get(
   getAdminModerationController,
 );
 router.get(
+  "/announcements",
+  authenticateToken,
+  requireRole("admin"),
+  getAdminAnnouncementsController,
+);
+
+router.post(
+  "/announcements",
+  authenticateToken,
+  requireRole("admin"),
+  sendAdminAnnouncementController,
+);
+
+router.get(
   "/newsletter",
   authenticateToken,
   requireRole("admin"),
   getAdminNewsletterController,
+  getAdminAnnouncementsController,
+  sendAdminAnnouncementController,
 );
 
 router.get(
@@ -107,6 +125,8 @@ router.get(
   requireRole("admin"),
   getAdminAnalyticsController,
   getAdminNewsletterController,
+  getAdminAnnouncementsController,
+  sendAdminAnnouncementController,
 );
 
 router.get(

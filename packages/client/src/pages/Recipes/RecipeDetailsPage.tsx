@@ -286,7 +286,7 @@ function RecipeDetailsPage() {
               onShare={() => void share.share()}
               onPrint={() => window.print()}
               extraActions={
-                isAuthenticated && details.recipe ? (
+                isAuthenticated && details.recipe && user?.role !== "admin" ? (
                   <SaveToCollectionButton recipeId={String(details.recipe.id)} />
                 ) : null
               }
