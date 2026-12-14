@@ -23,6 +23,7 @@ export const recipeDetails = {
     like: "Like recipe",
     liked: "Liked",
     share: "Share",
+    print: "Print recipe",
     copied: "Link copied",
     loginToSave: "Sign in to save",
     loginToLike: "Sign in to like",

@@ -1,4 +1,4 @@
-import { Bookmark, Check, Heart, Share2 } from "lucide-react";
+import { Bookmark, Check, Heart, Printer, Share2 } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
 
 interface RecipeActionsProps {
@@ -9,6 +9,7 @@ interface RecipeActionsProps {
   onFavorite: () => void;
   onLike: () => void;
   onShare: () => void;
+  onPrint: () => void;
   labels: {
     save: string;
     saved: string;
@@ -16,6 +17,7 @@ interface RecipeActionsProps {
     liked: string;
     share: string;
     copied: string;
+    print: string;
   };
 }
 
@@ -27,6 +29,7 @@ export function RecipeActions({
   onFavorite,
   onLike,
   onShare,
+  onPrint,
   labels,
 }: RecipeActionsProps) {
   return (
@@ -66,6 +69,14 @@ export function RecipeActions({
         className="hover:border-cyan-300 hover:text-cyan-700 dark:hover:border-cyan-800 dark:hover:text-cyan-400"
       >
         {shareCopied ? labels.copied : labels.share}
+      </Button>
+
+      <Button
+        variant="secondary"
+        onClick={onPrint}
+        leftIcon={<Printer size={18} />}
+      >
+        {labels.print}
       </Button>
     </div>
   );

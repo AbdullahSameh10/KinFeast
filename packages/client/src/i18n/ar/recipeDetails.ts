@@ -23,6 +23,7 @@ export const recipeDetails = {
     like: "الإعجاب بالوصفة",
     liked: "تم الإعجاب",
     share: "مشاركة",
+    print: "طباعة الوصفة",
     copied: "تم نسخ الرابط",
     loginToSave: "سجّل الدخول للحفظ",
     loginToLike: "سجّل الدخول للإعجاب",

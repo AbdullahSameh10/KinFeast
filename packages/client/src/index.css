@@ -175,3 +175,56 @@
     }
   }
 }
+
+/* Printing a recipe: strip the app chrome and the parts that make no sense on
+   paper, and keep the sheet readable in black on white. */
+@media print {
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  main {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+  }
+
+  main {
+    overflow: visible !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+
+  li,
+  tr {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

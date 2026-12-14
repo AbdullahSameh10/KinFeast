@@ -204,10 +204,10 @@ function RecipeDetailsPage() {
   return (
     <main className="overflow-hidden bg-gradient-to-br from-stone-50 via-orange-50/30 to-stone-50 dark:from-stone-950 dark:via-stone-900 dark:to-stone-950">
       {/* Hero */}
-      <section className="page-container py-8 sm:py-10 lg:py-14">
+      <section className="page-container py-8 sm:py-10 lg:py-14 print:py-0">
         <Link
           to="/recipes"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 transition hover:text-orange-600 dark:text-stone-400 dark:hover:text-orange-400"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 transition hover:text-orange-600 print:hidden dark:text-stone-400 dark:hover:text-orange-400"
         >
           <ArrowLeft size={17} className="rtl:rotate-180" />
           {t.backToRecipes}
@@ -282,6 +282,7 @@ function RecipeDetailsPage() {
                 })
               }
               onShare={() => void share.share()}
+              onPrint={() => window.print()}
               labels={{
                 save: t.actions.save,
                 saved: t.actions.saved,
@@ -289,11 +290,17 @@ function RecipeDetailsPage() {
                 liked: t.actions.liked,
                 share: t.actions.share,
                 copied: t.actions.copied,
+                print: t.actions.print,
               }}
             />
           </div>
         </div>
       </section>
+
+      {/* Print-only source line: the URL is useless once the sheet is on paper. */}
+      <p className="hidden print:mb-4 print:block print:text-xs print:text-stone-600">
+        {recipe.title} — KinFeast · https://kinfeast.vercel.app/recipes/{recipe.slug ?? slug}
+      </p>
 
       {/* Ingredients + Instructions */}
       <section className="page-container py-8 sm:py-10">
@@ -311,13 +318,16 @@ function RecipeDetailsPage() {
         </div>
       </section>
 
+      <div className="print:hidden">
       <MediaGallery
         media={details.media}
         title={recipe.title}
         heading={t.labels.media}
         videoLabel={t.media.video}
       />
+      </div>
 
+      <div className="print:hidden">
       <ReviewsSection
         reviews={details.reviews}
         language={language}
@@ -329,6 +339,7 @@ function RecipeDetailsPage() {
         onReviewDelete={handleReviewDelete}
         t={t}
       />
+      </div>
     </main>
   );
 }
