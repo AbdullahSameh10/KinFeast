@@ -76,3 +76,24 @@ export const recordChefProfileView = async (
 ): Promise<void> => {
   await apiClient.post(`/chefs/${encodeURIComponent(username)}/profile-view`);
 };
+
+export interface ChefFollower {
+  id: string;
+  name: string;
+  username: string | null;
+  profile_image: string | null;
+  followed_at: string;
+  recipe_count: number;
+}
+
+export const getMyFollowers = async (): Promise<{
+  followers: ChefFollower[];
+  total: number;
+}> => {
+  const response = await apiClient.get("/chefs/me/followers");
+
+  return {
+    followers: response.data.followers ?? [],
+    total: Number(response.data.total) || 0,
+  };
+};

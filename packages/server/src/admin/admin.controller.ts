@@ -1,5 +1,6 @@
 import type { Response } from "express";
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
+import { listNewsletterSubscribers } from "../newsletter/newsletter.service.js";
 import { getAdminDashboard } from "./admin.service.js";
 import { getAdminUsers } from "./admin.users.service.js";
 import { getAdminChefs } from "./admin.chefs.service.js";
@@ -227,6 +228,22 @@ export const getAdminModerationController = async (
     res.status(500).json({
       success: false,
       message: "Unable to load moderation queue.",
+    });
+  }
+};
+
+export const getAdminNewsletterController = async (
+  _req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const newsletter = await listNewsletterSubscribers();
+    res.status(200).json({ success: true, ...newsletter });
+  } catch (error) {
+    console.error("Admin newsletter error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to load newsletter subscribers.",
     });
   }
 };

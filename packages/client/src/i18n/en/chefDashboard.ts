@@ -24,6 +24,14 @@ export const chefDashboard = {
     published: "{count} published",
   },
 
+  followers: {
+    title: "Recent followers",
+    empty: "No one follows you yet. Publish a recipe and share it.",
+    total: "{count} in total",
+    view: "View profile",
+    loading: "Loading your followers...",
+  },
+
   pending: {
     title: "Waiting on review",
     allRecipes: "All recipes",

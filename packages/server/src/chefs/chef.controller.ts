@@ -3,7 +3,13 @@ import type {
   Response,
 } from "express";
 
-import { getPublicChefs, getChefByUsername, getFeaturedChefs } from "./chef.service.js";
+import {
+  getPublicChefs,
+  getChefByUsername,
+  getFeaturedChefs,
+  getMyFollowers,
+} from "./chef.service.js";
+import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 
 export const getPublicChefsController = async (
   req: Request,
@@ -94,5 +100,21 @@ export const getFeaturedChefsController = async (
   } catch (error) {
     console.error("Featured chefs error:", error);
     res.status(500).json({ success: false, message: "Unable to load chefs." });
+  }
+};
+
+export const getMyFollowersController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const result = await getMyFollowers(req.user!.userId);
+    res.status(200).json({ success: true, ...result });
+  } catch (error) {
+    console.error("Chef followers error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to load your followers.",
+    });
   }
 };

@@ -27,6 +27,7 @@ import {
   getAdminRecipesController,
   getAdminUsersController,
   getAdminAnalyticsController,
+  getAdminNewsletterController,
   getAdminModerationController,
 } from "../admin/admin.controller.js";
 
@@ -94,10 +95,18 @@ router.get(
   getAdminModerationController,
 );
 router.get(
+  "/newsletter",
+  authenticateToken,
+  requireRole("admin"),
+  getAdminNewsletterController,
+);
+
+router.get(
   "/analytics",
   authenticateToken,
   requireRole("admin"),
   getAdminAnalyticsController,
+  getAdminNewsletterController,
 );
 
 router.get(

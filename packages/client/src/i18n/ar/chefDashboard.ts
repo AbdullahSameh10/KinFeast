@@ -24,6 +24,14 @@ export const chefDashboard = {
     published: "{count} منشورة",
   },
 
+  followers: {
+    title: "أحدث المتابعين",
+    empty: "لا يتابعك أحد بعد. انشر وصفة وشاركها.",
+    total: "{count} في الإجمالي",
+    view: "عرض الملف",
+    loading: "جارٍ تحميل المتابعين...",
+  },
+
   pending: {
     title: "بانتظار المراجعة",
     allRecipes: "كل الوصفات",

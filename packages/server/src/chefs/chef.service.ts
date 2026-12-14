@@ -263,3 +263,35 @@ export const getFeaturedChefs = async (limit = 10) => {
   );
   return result.rows;
 };
+
+export const getMyFollowers = async (chefId: string, limit = 24) => {
+  const result = await pool.query(
+    `
+      SELECT
+        u.id,
+        u.name,
+        u.username,
+        u.profile_image,
+        f.created_at AS followed_at,
+        (
+          SELECT COUNT(*)::int
+          FROM recipes r
+          WHERE r.author_id = u.id
+            AND r.status = 'published'
+        ) AS recipe_count
+      FROM follows f
+      JOIN users u ON u.id = f.follower_id
+      WHERE f.following_id = $1
+      ORDER BY f.created_at DESC
+      LIMIT $2
+    `,
+    [chefId, Math.min(Math.max(Number(limit) || 24, 1), 100)],
+  );
+
+  const total = await pool.query(
+    `SELECT COUNT(*)::int AS followers FROM follows WHERE following_id = $1`,
+    [chefId],
+  );
+
+  return { followers: result.rows, total: total.rows[0]?.followers ?? 0 };
+};

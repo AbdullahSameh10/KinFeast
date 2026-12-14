@@ -17,8 +17,10 @@ import { Link } from "react-router-dom";
 
 import {
   getChefAnalytics,
+  getMyFollowers,
   type ChefAnalytics,
   type ChefAnalyticsPoint,
+  type ChefFollower,
 } from "../../api/analytics.api";
 import { useAuth } from "../../hooks/useAuth";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -52,12 +54,24 @@ function ChefDashboardPage() {
   const t = translations[language].chefDashboard;
 
   const [analytics, setAnalytics] = useState<ChefAnalytics | null>(null);
+  const [followers, setFollowers] = useState<ChefFollower[]>([]);
+  const [followerTotal, setFollowerTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     let active = true;
+
+    getMyFollowers()
+      .then((result) => {
+        if (!active) return;
+        setFollowers(result.followers);
+        setFollowerTotal(result.total);
+      })
+      .catch(() => {
+        // The list is optional; the dashboard still works without it.
+      });
 
     getChefAnalytics()
       .then((result) => {
@@ -219,6 +233,58 @@ function ChefDashboardPage() {
             </div>
           ))}
         </div>
+
+        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-stone-950 dark:text-white">
+              {t.followers.title}
+            </h2>
+
+            <span className="text-sm font-semibold text-stone-500 dark:text-stone-400">
+              {t.followers.total.replace(
+                "{count}",
+                numberFormat.format(followerTotal),
+              )}
+            </span>
+          </div>
+
+          {isLoading ? (
+            <p className="mt-6 flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+              <LoaderCircle size={16} className="animate-spin" />
+              {t.followers.loading}
+            </p>
+          ) : followers.length === 0 ? (
+            <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">
+              {t.followers.empty}
+            </p>
+          ) : (
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {followers.slice(0, 12).map((follower) => (
+                <li key={follower.id}>
+                  <Link
+                    to={follower.username ? `/chefs/${follower.username}` : "/chefs"}
+                    className="flex items-center gap-3 rounded-2xl border border-stone-100 px-3 py-2 transition-colors hover:border-orange-300 dark:border-stone-800 dark:hover:border-orange-500/40"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-400">
+                      {follower.profile_image ? (
+                        <img
+                          src={follower.profile_image}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Users size={16} strokeWidth={2} />
+                      )}
+                    </span>
+                    <span className="text-sm font-semibold text-stone-900 dark:text-white">
+                      {follower.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
