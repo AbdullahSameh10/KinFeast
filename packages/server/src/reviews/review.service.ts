@@ -8,6 +8,7 @@ export const getPublishedRecipeForReview = async (recipeId: string) => {
         id,
         author_id,
         title,
+        slug,
         status
       FROM recipes
       WHERE id = $1

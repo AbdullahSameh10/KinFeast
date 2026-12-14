@@ -10,6 +10,7 @@ import {
   updateReview,
 } from "./review.service.js";
 import type { CreateReviewInput, UpdateReviewInput } from "./review.types.js";
+import { createNotification } from "../notifications/notification.service.js";
 
 export const createReviewController = async (
   req: AuthenticatedRequest,
@@ -106,6 +107,18 @@ export const createReviewController = async (
         typeof input.comment === "string"
           ? input.comment.trim() || undefined
           : undefined,
+    });
+
+    await createNotification({
+      userId: recipe.author_id,
+      type: "review",
+      actorId: req.user.userId,
+      recipeId: recipe.id,
+      metadata: {
+        recipeTitle: recipe.title,
+        recipeSlug: recipe.slug ?? null,
+        rating: input.rating,
+      },
     });
 
     res.status(201).json({

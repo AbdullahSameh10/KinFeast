@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 import * as svc from "./careers.service.js";
+import { createNotification } from "../notifications/notification.service.js";
 
 const ERRORS: Record<string, [number, string]> = {
   EMPLOYER_DETAILS_INVALID: [400, "Organization name and type are required."],
@@ -145,6 +146,16 @@ export const setApplicationStatusController = wrap(async (req, res) => {
     param(req, "id"),
     (req.body ?? {}).status,
   );
+  await createNotification({
+    userId: application.chef_id,
+    type: "application_status",
+    metadata: {
+      status: application.status,
+      jobTitle: application.title,
+      jobSlug: application.slug ?? null,
+      applicationId: application.id,
+    },
+  });
   res.status(200).json({ success: true, application });
 });
 

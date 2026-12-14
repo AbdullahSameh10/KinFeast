@@ -17,6 +17,7 @@ import { getRecipeCategoryById } from "../recipe-categories/recipeCategory.servi
 import type { CreateRecipeInput, UpdateRecipeInput } from "./recipe.types.js";
 import { AuthenticatedRequest } from "../auth/auth.middleware.js";
 import { validateRecipeKeywords } from "./../recipe-keyword/recipeKeyword.utils.js";
+import { createNotification } from "../notifications/notification.service.js";
 
 export const createRecipeController = async (
   req: AuthenticatedRequest,
@@ -440,6 +441,13 @@ export const approveRecipeController = async (
   try {
     const recipe = await approveRecipe(req.params.id as string);
 
+    await createNotification({
+      userId: recipe.author_id,
+      type: "recipe_approved",
+      recipeId: recipe.id,
+      metadata: { recipeTitle: recipe.title, recipeSlug: recipe.slug ?? null },
+    });
+
     res.status(200).json({
       success: true,
       message: "Recipe approved successfully.",
@@ -470,6 +478,13 @@ export const rejectRecipeController = async (
 ): Promise<void> => {
   try {
     const recipe = await rejectRecipe(req.params.id as string);
+
+    await createNotification({
+      userId: recipe.author_id,
+      type: "recipe_rejected",
+      recipeId: recipe.id,
+      metadata: { recipeTitle: recipe.title, recipeSlug: recipe.slug ?? null },
+    });
 
     res.status(200).json({
       success: true,

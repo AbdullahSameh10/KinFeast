@@ -435,7 +435,7 @@ export const setApplicationStatus = async (
      FROM jobs j
      WHERE a.id = $1 AND a.job_id = j.id AND j.employer_id = $2
        AND a.status <> 'withdrawn'
-     RETURNING a.id, a.status`,
+     RETURNING a.id, a.status, a.chef_id, j.title, j.slug`,
     [applicationId, userId, next],
   );
   if (result.rows.length === 0) throw new Error("APPLICATION_NOT_FOUND");

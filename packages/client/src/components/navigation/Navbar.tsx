@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import {
+  Bell,
   Globe2,
   LogOut,
   Menu,
@@ -23,6 +24,7 @@ import SearchOverlay from "./SearchOverlay";
 import { ThemeToggleButton } from "./ThemeToggleButton";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useAuth } from "../../hooks/useAuth";
+import { useUnreadNotifications } from "../../hooks/useUnreadNotifications";
 import type { Language } from "../../context/LanguageContext";
 import { translations } from "../../i18n";
 
@@ -30,6 +32,7 @@ function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
   const { user, isAuthenticated, logout } = useAuth();
+  const unreadNotifications = useUnreadNotifications(isAuthenticated);
 
   const t = translations[language].navbar;
   const a11y = translations[language].a11y;
@@ -247,6 +250,22 @@ function Navbar() {
 
           {/* Theme Toggle */}
           <ThemeToggleButton lightLabel={t.lightMode} darkLabel={t.darkMode} />
+
+          {/* Notifications */}
+          {isAuthenticated && (
+            <Link
+              to="/notifications"
+              aria-label={translations[language].notifications.docTitle}
+              className="relative rounded-full p-2.5 text-stone-700 transition-colors hover:bg-stone-200 hover:text-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 dark:hover:text-white"
+            >
+              <Bell size={19} strokeWidth={2} />
+              {unreadNotifications > 0 && (
+                <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-600 px-1 text-[10px] font-bold leading-none text-white">
+                  {unreadNotifications > 9 ? "9+" : unreadNotifications}
+                </span>
+              )}
+            </Link>
+          )}
 
           {/* Auth Actions */}
           {isAuthenticated && user ? (

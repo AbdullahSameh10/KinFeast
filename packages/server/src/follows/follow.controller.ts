@@ -2,6 +2,7 @@ import type { Response } from "express";
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 
 import { followChef, unfollowChef, isFollowing } from "./follow.service.js";
+import { createNotification } from "../notifications/notification.service.js";
 
 export const followChefController = async (
   req: AuthenticatedRequest,
@@ -39,6 +40,12 @@ export const followChefController = async (
 
       return;
     }
+
+    await createNotification({
+      userId: followingId,
+      type: "follow",
+      actorId: req.user.userId,
+    });
 
     res.status(201).json({
       success: true,

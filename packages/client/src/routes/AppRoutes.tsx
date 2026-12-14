@@ -155,6 +155,9 @@ const RecipeFormPage = lazy(
 const NotFoundPage = lazy(
   () => import("../pages/NotFoundPage"),
 );
+const NotificationsPage = lazy(
+  () => import("../pages/Notifications/NotificationsPage"),
+);
 
 // Recipe pages
 const RecipesPage = lazy(
@@ -299,6 +302,15 @@ function AppRoutes() {
             element={
               <ProtectedRoute>
                 <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute>
+                <NotificationsPage />
               </ProtectedRoute>
             }
           />
