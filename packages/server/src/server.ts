@@ -23,6 +23,7 @@ import contactRoutes from "./contact/contact.routes.js";
 import careersRoutes from "./careers/careers.routes.js";
 import newsletterRoutes from "./newsletter/newsletter.routes.js";
 import notificationRoutes from "./notifications/notification.routes.js";
+import collectionRoutes from "./collections/collection.routes.js";
 import { isMailConfigured } from "./mail/mail.service.js";
 import publicApiRoutes from "./public-api/publicApi.routes.js";
 
@@ -54,6 +55,7 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/careers", careersRoutes);
 app.use("/api/newsletter", newsletterRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/collections", collectionRoutes);
 app.use("/api/public", publicApiRoutes);
 
 const PORT = Number(process.env.PORT) || 5000;

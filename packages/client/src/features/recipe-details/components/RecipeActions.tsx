@@ -1,4 +1,5 @@
 import { Bookmark, Check, Heart, Printer, Share2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "../../../components/ui/Button";
 
 interface RecipeActionsProps {
@@ -10,6 +11,7 @@ interface RecipeActionsProps {
   onLike: () => void;
   onShare: () => void;
   onPrint: () => void;
+  extraActions?: ReactNode;
   labels: {
     save: string;
     saved: string;
@@ -30,6 +32,7 @@ export function RecipeActions({
   onLike,
   onShare,
   onPrint,
+  extraActions,
   labels,
 }: RecipeActionsProps) {
   return (
@@ -78,6 +81,8 @@ export function RecipeActions({
       >
         {labels.print}
       </Button>
+
+      {extraActions}
     </div>
   );
 }

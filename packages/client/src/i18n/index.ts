@@ -79,8 +79,10 @@ import { recipeForm as enRecipeForm } from "./en/recipeForm";
 import { recipeForm as arRecipeForm } from "./ar/recipeForm";
 import { passwordReset as enPasswordReset, passwordResetMore as enPasswordResetMore } from "./en/passwordReset";
 import { notifications as enNotifications } from "./en/notifications";
+import { collections as enCollections } from "./en/collections";
 import { passwordReset as arPasswordReset, passwordResetMore as arPasswordResetMore } from "./ar/passwordReset";
 import { notifications as arNotifications } from "./ar/notifications";
+import { collections as arCollections } from "./ar/collections";
 
 export const translations = {
   en: {
@@ -117,6 +119,7 @@ export const translations = {
     passwordReset: enPasswordReset,
     passwordResetMore: enPasswordResetMore,
     notifications: enNotifications,
+    collections: enCollections,
   },
   ar: {
     navbar: arNavbar,
@@ -152,5 +155,6 @@ export const translations = {
     passwordReset: arPasswordReset,
     passwordResetMore: arPasswordResetMore,
     notifications: arNotifications,
+    collections: arCollections,
   },
 } as const;

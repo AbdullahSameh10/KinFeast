@@ -26,6 +26,7 @@ import {
 import { RecipeHero } from "./../../features/recipe-details/components/RecipeHero";
 import { RecipeFactsGrid } from "./../../features/recipe-details/components/RecipeFactsGrid";
 import { RecipeActions } from "./../../features/recipe-details/components/RecipeActions";
+import { SaveToCollectionButton } from "../../features/collections/SaveToCollectionButton";
 import { IngredientsPanel } from "./../../features/recipe-details/components/IngredientsPanel";
 import { InstructionsPanel } from "./../../features/recipe-details/components/InstructionsPanel";
 import { MediaGallery } from "./../../features/recipe-details/components/MediaGallery";
@@ -284,6 +285,11 @@ function RecipeDetailsPage() {
               }
               onShare={() => void share.share()}
               onPrint={() => window.print()}
+              extraActions={
+                isAuthenticated && details.recipe ? (
+                  <SaveToCollectionButton recipeId={String(details.recipe.id)} />
+                ) : null
+              }
               labels={{
                 save: t.actions.save,
                 saved: t.actions.saved,

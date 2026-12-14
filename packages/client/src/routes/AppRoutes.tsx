@@ -158,6 +158,12 @@ const NotFoundPage = lazy(
 const NotificationsPage = lazy(
   () => import("../pages/Notifications/NotificationsPage"),
 );
+const CollectionsPage = lazy(
+  () => import("../pages/Collections/CollectionsPage"),
+);
+const PublicCollectionPage = lazy(
+  () => import("../pages/Collections/PublicCollectionPage"),
+);
 
 // Recipe pages
 const RecipesPage = lazy(
@@ -314,6 +320,17 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+
+          <Route
+            path="/collections"
+            element={
+              <ProtectedRoute>
+                <CollectionsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/collections/:id" element={<PublicCollectionPage />} />
 
           <Route path="/about" element={<AboutPage />} />
 
