@@ -73,10 +73,27 @@ export function SaveToCollectionButton({ recipeId }: SaveToCollectionButtonProps
         setMemberships((current) =>
           current.filter((id) => id !== String(collection.id)),
         );
+        setCollections((current) =>
+          current.map((entry) =>
+            entry.id === collection.id
+              ? {
+                  ...entry,
+                  recipe_count: Math.max((entry.recipe_count ?? 1) - 1, 0),
+                }
+              : entry,
+          ),
+        );
         setNotice(t.removeFrom(collection.name));
       } else {
         await addRecipeToCollection(collection.id, recipeId);
         setMemberships((current) => [...current, String(collection.id)]);
+        setCollections((current) =>
+          current.map((entry) =>
+            entry.id === collection.id
+              ? { ...entry, recipe_count: (entry.recipe_count ?? 0) + 1 }
+              : entry,
+          ),
+        );
         setNotice(t.savedTo(collection.name));
       }
     } catch (error) {
