@@ -584,6 +584,7 @@ function RecipeFormPage() {
                   type="file"
                   id="recipe-cover-upload"
                   accept="image/jpeg,image/png,image/webp"
+                  aria-label={t.coverUpload}
                   className="sr-only"
                   onChange={(event) =>
                     void handleCoverUpload(event.target.files?.[0])
@@ -788,6 +789,7 @@ function RecipeFormPage() {
                   type="file"
                   id="recipe-gallery-upload"
                   accept="image/jpeg,image/png,image/webp"
+                  aria-label={t.galleryUpload}
                   className="sr-only"
                   onChange={(event) =>
                     void handleGalleryUpload(event.target.files?.[0])

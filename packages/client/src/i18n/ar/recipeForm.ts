@@ -27,6 +27,8 @@ export const recipeForm = {
   instructionsHint: "اكتب كل خطوة في سطر مستقل.",
   coverLabel: "الصورة الرئيسية",
   coverHint: "JPG أو PNG أو WebP حتى 5 ميجابايت، أو الصق رابط صورة.",
+  coverUpload: "ملف الصورة الرئيسية",
+  galleryUpload: "ملف صورة الوصفة",
   upload: "رفع صورة",
   uploading: "جارٍ الرفع...",
   removeCover: "إزالة الصورة",

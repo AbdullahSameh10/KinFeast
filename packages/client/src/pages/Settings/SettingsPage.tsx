@@ -229,7 +229,7 @@ function SettingsPage() {
             <div className="space-y-7">
               {groups.map((group) => (
                 <div key={group.title}>
-                  <h2 className="mb-3 px-1 text-xs font-bold uppercase tracking-wide text-stone-400 dark:text-stone-500">
+                  <h2 className="mb-3 px-1 text-xs font-bold uppercase tracking-wide text-stone-600 dark:text-stone-400">
                     {group.title}
                   </h2>
 

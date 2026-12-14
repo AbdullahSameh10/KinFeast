@@ -27,6 +27,8 @@ export const recipeForm = {
   instructionsHint: "Write one step per line.",
   coverLabel: "Cover photo",
   coverHint: "JPG, PNG or WebP up to 5 MB, or paste an image link.",
+  coverUpload: "Cover photo file",
+  galleryUpload: "Recipe photo file",
   upload: "Upload photo",
   uploading: "Uploading...",
   removeCover: "Remove photo",
