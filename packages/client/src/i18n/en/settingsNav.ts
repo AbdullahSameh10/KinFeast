@@ -1,5 +1,7 @@
 
 export const settingsNav = {
+  dataGroup: "Your data",
+  accountDataTab: "Export and delete",
   accountGroup: "Account",
   preferencesGroup: "Preferences",
   chefGroup: "Chef tools",

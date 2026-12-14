@@ -2,6 +2,7 @@ import type { Response } from "express";
 
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 import { getMyFavorites, getMyFollowing, getMyReviews } from "./me.service.js";
+import { exportAccountData, requestAccountDeletion } from "./me.service.js";
 
 const requireUser = (req: AuthenticatedRequest, res: Response) => {
   if (!req.user) {
@@ -87,6 +88,67 @@ export const getMyFollowingController = async (
     res.status(500).json({
       success: false,
       message: "Unable to fetch the chefs you follow.",
+    });
+  }
+};
+
+export const exportAccountController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const data = await exportAccountData(req.user!.userId);
+
+    res
+      .status(200)
+      .setHeader(
+        "Content-Disposition",
+        `attachment; filename="kinfeast-account-${req.user!.userId}.json"`,
+      )
+      .json({ success: true, data });
+  } catch (error) {
+    console.error("Export account error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to prepare your data.",
+    });
+  }
+};
+
+export const deleteAccountController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const result = await requestAccountDeletion(
+      req.user!.userId,
+      req.body?.password,
+    );
+
+    res.status(200).json({ success: true, ...result });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+
+    if (message === "PASSWORD_REQUIRED") {
+      res.status(400).json({ success: false, message: "Enter your password." });
+      return;
+    }
+    if (message === "PASSWORD_INCORRECT") {
+      res.status(403).json({ success: false, message: "That password is not right." });
+      return;
+    }
+    if (message === "ADMIN_CANNOT_DELETE") {
+      res.status(403).json({
+        success: false,
+        message: "An administrator account cannot delete itself.",
+      });
+      return;
+    }
+
+    console.error("Delete account error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to close the account.",
     });
   }
 };

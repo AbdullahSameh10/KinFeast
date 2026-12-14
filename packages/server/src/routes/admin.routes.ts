@@ -1,3 +1,7 @@
+import {
+  listRecipeReportsController,
+  setRecipeReportStatusController,
+} from "../reports/recipeReport.controller.js";
 import { Router } from "express";
 
 import {
@@ -96,6 +100,20 @@ router.get(
   requireRole("admin"),
   getAdminModerationController,
 );
+router.get(
+  "/recipe-reports",
+  authenticateToken,
+  requireRole("admin"),
+  listRecipeReportsController,
+);
+
+router.patch(
+  "/recipe-reports/:id",
+  authenticateToken,
+  requireRole("admin"),
+  setRecipeReportStatusController,
+);
+
 router.get(
   "/announcements",
   authenticateToken,

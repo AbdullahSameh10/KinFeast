@@ -119,7 +119,8 @@ export const loginUser = async (input: LoginInput) => {
         role,
         bio,
         profile_image,
-        created_at
+        created_at,
+        deletion_requested_at
       FROM users
       WHERE email = $1
     `,
@@ -132,6 +133,9 @@ export const loginUser = async (input: LoginInput) => {
   const passwordMatches = await bcrypt.compare(password, user.password_hash);
   if (!passwordMatches) {
     throw new Error("INVALID_CREDENTIALS");
+  }
+  if (user.deletion_requested_at) {
+    throw new Error("ACCOUNT_SCHEDULED_FOR_DELETION");
   }
   const jwtSecret = process.env.JWT_SECRET;
   if (!jwtSecret) {

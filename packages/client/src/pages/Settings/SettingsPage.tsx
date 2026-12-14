@@ -7,12 +7,14 @@ import {
   LoaderCircle,
   Mail,
   ShieldCheck,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
 import ApiKeysPanel from "./ApiKeysPanel";
+import AccountDataPanel from "./AccountDataPanel";
 import { updateMyProfile } from "../../api/me.api";
 import { COUNTRIES } from "../../data/countries";
 import { uploadAvatar } from "../../api/uploads.api";
@@ -27,6 +29,7 @@ type SettingsTab =
   | "password"
   | "email"
   | "preferences"
+  | "account"
   | "chef"
   | "api";
 
@@ -203,6 +206,10 @@ function SettingsPage() {
     {
       title: apiKeysText.group,
       items: [{ id: "api", label: apiKeysText.tab, icon: KeyRound }],
+    },
+    {
+      title: nav.dataGroup,
+      items: [{ id: "account", label: nav.accountDataTab, icon: Trash2 }],
     },
   ];
 
@@ -643,6 +650,8 @@ function SettingsPage() {
                 </div>
               </>
             )}
+
+            {tab === "account" && <AccountDataPanel />}
 
             {tab === "api" && <ApiKeysPanel />}
 

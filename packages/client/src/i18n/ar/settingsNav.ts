@@ -1,5 +1,7 @@
 
 export const settingsNav = {
+  dataGroup: "بياناتك",
+  accountDataTab: "التصدير والحذف",
   accountGroup: "الحساب",
   preferencesGroup: "التفضيلات",
   chefGroup: "أدوات الشيف",

@@ -17,6 +17,40 @@ export const recipeDetails = {
     category: "Category",
   },
 
+  cookMode: {
+    open: "Cook mode",
+    title: "Cook mode",
+    step: "Step",
+    of: "of",
+    next: "Next step",
+    back: "Back",
+    finish: "Finish",
+    close: "Close cook mode",
+    hint: "Arrow keys move between steps. The screen stays awake.",
+  },
+
+  report: {
+    open: "Report recipe",
+    title: "Report this recipe",
+    subtitle: "Tell us what is wrong and an admin will look at it.",
+    reasonLabel: "Reason",
+    reasons: {
+      spam: "Spam or advertising",
+      offensive: "Offensive content",
+      copyright: "Copyright",
+      wrong_information: "Wrong information",
+      other: "Something else",
+    },
+    detailsLabel: "Details (optional)",
+    detailsPlaceholder: "Anything that helps us check it",
+    send: "Send report",
+    sending: "Sending...",
+    cancel: "Cancel",
+    close: "Close",
+    sent: "Thanks, the report is with the KinFeast team.",
+    failed: "Unable to send the report.",
+  },
+
   actions: {
     save: "Save recipe",
     saved: "Saved",

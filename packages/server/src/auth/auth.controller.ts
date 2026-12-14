@@ -155,6 +155,18 @@ export const login = async (
       user: result.user,
     });
   } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message === "ACCOUNT_SCHEDULED_FOR_DELETION"
+    ) {
+      res.status(403).json({
+        success: false,
+        message:
+          "This account is scheduled for deletion. Contact KinFeast support to restore it.",
+      });
+      return;
+    }
+
     if (error instanceof Error && error.message === "INVALID_CREDENTIALS") {
       res.status(401).json({
         success: false,

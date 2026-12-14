@@ -17,6 +17,40 @@ export const recipeDetails = {
     category: "الفئة",
   },
 
+  cookMode: {
+    open: "وضع الطبخ",
+    title: "وضع الطبخ",
+    step: "الخطوة",
+    of: "من",
+    next: "الخطوة التالية",
+    back: "رجوع",
+    finish: "إنهاء",
+    close: "إغلاق وضع الطبخ",
+    hint: "الأسهم تنقلك بين الخطوات، والشاشة تبقى مضاءة.",
+  },
+
+  report: {
+    open: "الإبلاغ عن الوصفة",
+    title: "الإبلاغ عن هذه الوصفة",
+    subtitle: "قل لنا ما المشكلة وسيراجعها أحد المشرفين.",
+    reasonLabel: "السبب",
+    reasons: {
+      spam: "محتوى دعائي أو رسائل مزعجة",
+      offensive: "محتوى مسيء",
+      copyright: "حقوق نشر",
+      wrong_information: "معلومات غير صحيحة",
+      other: "سبب آخر",
+    },
+    detailsLabel: "تفاصيل (اختياري)",
+    detailsPlaceholder: "أي شيء يساعدنا في التحقق",
+    send: "إرسال البلاغ",
+    sending: "جارٍ الإرسال...",
+    cancel: "إلغاء",
+    close: "إغلاق",
+    sent: "شكرًا، وصل البلاغ إلى فريق KinFeast.",
+    failed: "تعذّر إرسال البلاغ.",
+  },
+
   actions: {
     save: "حفظ الوصفة",
     saved: "تم الحفظ",

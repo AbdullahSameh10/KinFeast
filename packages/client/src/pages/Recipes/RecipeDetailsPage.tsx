@@ -27,6 +27,8 @@ import { RecipeHero } from "./../../features/recipe-details/components/RecipeHer
 import { RecipeFactsGrid } from "./../../features/recipe-details/components/RecipeFactsGrid";
 import { RecipeActions } from "./../../features/recipe-details/components/RecipeActions";
 import { SaveToCollectionButton } from "../../features/collections/SaveToCollectionButton";
+import { CookMode } from "../../features/recipe-details/components/CookMode";
+import { ReportRecipeButton } from "../../features/recipe-details/components/ReportRecipeButton";
 import { IngredientsPanel } from "./../../features/recipe-details/components/IngredientsPanel";
 import { InstructionsPanel } from "./../../features/recipe-details/components/InstructionsPanel";
 import { MediaGallery } from "./../../features/recipe-details/components/MediaGallery";
@@ -286,8 +288,24 @@ function RecipeDetailsPage() {
               onShare={() => void share.share()}
               onPrint={() => window.print()}
               extraActions={
-                isAuthenticated && details.recipe ? (
-                  <SaveToCollectionButton recipeId={String(details.recipe.id)} />
+                details.recipe ? (
+                  <>
+                    <CookMode
+                      title={details.recipe.title}
+                      steps={parseInstructions(details.recipe.instructions)
+                        .map((step) => step.trim())
+                        .filter(Boolean)}
+                      labels={t.cookMode}
+                    />
+                    {isAuthenticated && (
+                      <SaveToCollectionButton recipeId={String(details.recipe.id)} />
+                    )}
+                    <ReportRecipeButton
+                      recipeId={String(details.recipe.id)}
+                      isAuthenticated={isAuthenticated}
+                      onRequireAuth={requireAuth}
+                    />
+                  </>
                 ) : null
               }
               labels={{
