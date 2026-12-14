@@ -25,6 +25,29 @@ if (recipeMatch) {
 
 const router = createBrowserRouter([{ path: "*", element: <App /> }]);
 
+// Offline support: register the service worker once the app is on screen, and
+// only in production so development reloads are never served from a cache.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((registration) => {
+        registration.addEventListener("updatefound", () => {
+          registration.installing?.addEventListener("statechange", (event) => {
+            const worker = event.target as ServiceWorker | null;
+
+            if (worker?.state === "installed" && navigator.serviceWorker.controller) {
+              worker.postMessage({ type: "SKIP_WAITING" });
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // A failed registration must never break the page.
+      });
+  });
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>

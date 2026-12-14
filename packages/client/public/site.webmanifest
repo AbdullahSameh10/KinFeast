@@ -1,21 +1,49 @@
 {
   "name": "KinFeast",
   "short_name": "KinFeast",
-  "description": "Discover delicious recipes and cooking inspiration.",
+  "description": "Discover delicious recipes, explore new dishes, and find inspiration for your next meal.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b2f19",
   "theme_color": "#0b2f19",
+  "categories": ["food", "lifestyle"],
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/favicon.png",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Recipes",
+      "url": "/recipes"
+    },
+    {
+      "name": "Search what you have",
+      "url": "/cook-with-what-you-have"
     }
   ]
 }
