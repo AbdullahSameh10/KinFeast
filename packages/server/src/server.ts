@@ -23,6 +23,7 @@ import contactRoutes from "./contact/contact.routes.js";
 import careersRoutes from "./careers/careers.routes.js";
 import newsletterRoutes from "./newsletter/newsletter.routes.js";
 import { isMailConfigured } from "./mail/mail.service.js";
+import publicApiRoutes from "./public-api/publicApi.routes.js";
 
 dotenv.config();
 const app = express();
@@ -51,6 +52,7 @@ app.use("/api/chefs", chefRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/careers", careersRoutes);
 app.use("/api/newsletter", newsletterRoutes);
+app.use("/api/public", publicApiRoutes);
 
 const PORT = Number(process.env.PORT) || 5000;
 
