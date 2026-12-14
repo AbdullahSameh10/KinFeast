@@ -14,6 +14,8 @@ export const parseInstructions = (
   return instructions
     .split(/\r?\n+/)
     .map((s) => s.trim())
+    .map((s) => s.replace(/^step\s*\d+\s*[:.\-–]\s*/i, ""))
+    .map((s) => s.replace(/^الخطوة\s*\d+\s*[:.\-–]\s*/u, ""))
     .filter(Boolean);
 };
 

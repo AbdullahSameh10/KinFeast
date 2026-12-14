@@ -213,7 +213,7 @@ function RecipeDetailsPage() {
           {t.backToRecipes}
         </Link>
 
-        <div className="mt-7 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="mt-7 grid gap-8 print:mt-0 print:gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <RecipeHero
             image={recipe.recipe_image ?? undefined}
             title={recipe.title}
@@ -262,6 +262,7 @@ function RecipeDetailsPage() {
               }}
             />
 
+            <div className="print:hidden">
             <RecipeActions
               isFavorited={details.isFavorited}
               isLiked={details.isLiked}
@@ -293,6 +294,7 @@ function RecipeDetailsPage() {
                 print: t.actions.print,
               }}
             />
+            </div>
           </div>
         </div>
       </section>
@@ -304,7 +306,7 @@ function RecipeDetailsPage() {
 
       {/* Ingredients + Instructions */}
       <section className="page-container py-8 sm:py-10">
-        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
+        <div className="grid gap-8 print:gap-5 lg:grid-cols-[0.72fr_1.28fr] print:grid-cols-1">
           <IngredientsPanel
             ingredients={details.ingredients}
             title={t.labels.ingredients}
