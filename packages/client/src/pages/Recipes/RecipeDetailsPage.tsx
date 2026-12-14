@@ -32,6 +32,7 @@ import { MediaGallery } from "./../../features/recipe-details/components/MediaGa
 import { ReviewsSection } from "./../../features/recipe-details/components/ReviewsSection";
 import { RecipeErrorState } from "./../../features/recipe-details/components/RecipeErrorState";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import { useStructuredData } from "../../hooks/useStructuredData";
 import RecipeNotFoundPage from "./RecipeNotFoundPage";
 
 function RecipeDetailsPage() {
@@ -66,6 +67,55 @@ function RecipeDetailsPage() {
   });
 
   const share = useShare(details.recipe?.title ?? "KinFeast recipe");
+
+  const structuredData = useMemo(() => {
+    const recipe = details.recipe;
+
+    if (!recipe) return null;
+
+    const steps = parseInstructions(recipe.instructions)
+      .map((step) => step.trim())
+      .filter(Boolean);
+
+    const ratings = details.reviews
+      .map((review) => Number(review.rating))
+      .filter((value) => Number.isFinite(value) && value > 0);
+
+    const averageRating = ratings.length
+      ? ratings.reduce((total, value) => total + value, 0) / ratings.length
+      : null;
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "Recipe",
+      name: recipe.title,
+      description: recipe.description ?? undefined,
+      image: recipe.recipe_image ?? undefined,
+      recipeCategory: recipe.category_name ?? undefined,
+      author: {
+        "@type": "Person",
+        name: recipe.author_name ?? "KinFeast chef",
+      },
+      datePublished: recipe.created_at ?? undefined,
+      totalTime: recipe.cooking_time
+        ? `PT${Number(recipe.cooking_time)}M`
+        : undefined,
+      recipeInstructions: steps.map((text) => ({
+        "@type": "HowToStep",
+        text,
+      })),
+      aggregateRating:
+        averageRating && ratings.length
+          ? {
+              "@type": "AggregateRating",
+              ratingValue: Number(averageRating.toFixed(2)),
+              reviewCount: ratings.length,
+            }
+          : undefined,
+    };
+  }, [details.recipe, details.reviews]);
+
+  useStructuredData(structuredData);
 
   const instructionSteps = useMemo(
     () => parseInstructions(details.recipe?.instructions),
