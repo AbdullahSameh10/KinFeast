@@ -676,13 +676,13 @@ export default function RegisterPage() {
                           <span className="text-sm font-bold text-stone-900 dark:text-white">
                             {trCareers(
                               "I'm hiring for a restaurant, channel or brand",
-                              "بوظّف لمطعم أو قناة أو براند",
+                              "أوظّف لمطعم أو قناة أو علامة تجارية",
                             )}
                           </span>
                           <span className="mt-1.5 block text-sm leading-6 text-stone-500 dark:text-stone-400">
                             {trCareers(
                               "Post jobs on KinFeast Careers and review chefs who apply.",
-                              "انشر وظايف على KinFeast Careers وراجع الشيفات اللي بتقدّم.",
+                              "انشر الوظائف على KinFeast Careers وراجع الشيفات المتقدّمين.",
                             )}
                           </span>
                         </span>
@@ -706,7 +706,7 @@ export default function RegisterPage() {
                           >
                             <option value="restaurant">{trCareers("Restaurant", "مطعم")}</option>
                             <option value="cooking_channel">{trCareers("Cooking channel", "قناة طبخ")}</option>
-                            <option value="brand">{trCareers("Brand", "براند")}</option>
+                            <option value="brand">{trCareers("Brand", "علامة تجارية")}</option>
                             <option value="other">{trCareers("Other", "أخرى")}</option>
                           </select>
                         </div>
@@ -719,7 +719,7 @@ export default function RegisterPage() {
                         >
                           {trCareers(
                             "Where do you cook from? (optional)",
-                            "من وين تطبخ؟ (اختياري)",
+                            "من أين تطبخ؟ (اختياري)",
                           )}
                         </label>
 
@@ -743,7 +743,7 @@ export default function RegisterPage() {
                         <p className="mt-1.5 text-xs text-stone-500 dark:text-stone-400">
                           {trCareers(
                             "Chefs see which countries their audience comes from. We never show anyone your exact location.",
-                            "الشيفات بيشوفوا جمهورهم من أنهي بلد. ما بنعرضش موقعك بالتفصيل لأي حد.",
+                            "يرى الشيفات من أي بلد يأتي جمهورهم. ولا نعرض موقعك بالتفصيل لأي شخص.",
                           )}
                         </p>
                       </div>

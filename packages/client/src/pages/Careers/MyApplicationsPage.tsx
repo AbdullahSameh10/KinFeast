@@ -18,7 +18,7 @@ import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 function MyApplicationsPage() {
   const { tr, isArabic } = useTr();
-  useDocumentTitle(tr("My applications | KinFeast", "تقديماتي | KinFeast"));
+  useDocumentTitle(tr("My applications | KinFeast", "طلباتي | KinFeast"));
   const [items, setItems] = useState<MyApplication[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -36,16 +36,16 @@ function MyApplicationsPage() {
     >
       <div className="mx-auto max-w-3xl space-y-4">
         <h1 className="text-3xl font-extrabold text-stone-900 dark:text-white">
-          {tr("My applications", "تقديماتي")}
+          {tr("My applications", "طلباتي")}
         </h1>
         {loading && <p className="text-stone-600 dark:text-stone-300">...</p>}
         {!loading && items.length === 0 && (
           <div className={cardClass}>
             <p className="text-stone-600 dark:text-stone-300">
-              {tr("You have not applied to any job yet.", "لسه مقدمتش على أي وظيفة.")}
+              {tr("You have not applied to any job yet.", "لم تتقدّم على أي وظيفة بعد.")}
             </p>
             <Link to="/careers" className={`${primaryButton} mt-4`}>
-              {tr("Browse jobs", "شوف الوظايف")}
+              {tr("Browse jobs", "عرض الوظائف")}
             </Link>
           </div>
         )}

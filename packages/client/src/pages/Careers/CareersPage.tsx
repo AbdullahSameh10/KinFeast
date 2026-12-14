@@ -68,19 +68,19 @@ function CareersPage() {
           <h1 className="mt-3 text-4xl font-extrabold text-stone-900 dark:text-white sm:text-5xl">
             {tr(
               "Food jobs, hosted by the chefs who cook them",
-              "وظائف الأكل من الشيفات اللي بتطبخه",
+              "وظائف الطعام من الشيفات الذين يعدّونها",
             )}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-300">
             {tr(
               "Restaurants, cooking channels and brands post roles here. Chefs apply with their KinFeast profile: your recipes, likes and reviews are your CV.",
-              "المطاعم وقنوات الطبخ والبراندات بتنزل وظايف هنا. الشيف بيتقدم ببروفايله على KinFeast: وصفاتك ولايكاتك وتقييماتك هي الـ CV بتاعك.",
+              "تنشر المطاعم وقنوات الطبخ والعلامات التجارية الوظائف هنا. يتقدّم الشيف بملفه الشخصي على KinFeast: وصفاتك وإعجاباتك وتقييماتك هي سيرتك الذاتية.",
             )}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             {user?.role === "chef" && (
               <Link to="/my-applications" className={secondaryButton}>
-                {tr("My applications", "تقديماتي")}
+                {tr("My applications", "طلباتي")}
               </Link>
             )}
             <Link to="/hiring" className={primaryButton}>
@@ -155,7 +155,7 @@ function CareersPage() {
             <p className="py-10 text-center text-rose-700 dark:text-rose-300">
               {tr(
                 "Could not load jobs. Try again in a moment.",
-                "مقدرناش نحمّل الوظائف. جرّب تاني بعد شوية.",
+                "تعذّر تحميل الوظائف. حاول مرة أخرى بعد قليل.",
               )}
             </p>
           )}
@@ -166,12 +166,12 @@ function CareersPage() {
                 aria-hidden="true"
               />
               <h2 className="mt-4 text-xl font-bold text-stone-900 dark:text-white">
-                {tr("No open jobs right now", "مفيش وظايف مفتوحة دلوقتي")}
+                {tr("No open jobs right now", "لا توجد وظائف مفتوحة حالياً")}
               </h2>
               <p className="mt-2 text-stone-600 dark:text-stone-300">
                 {tr(
                   "New roles appear here as soon as an approved employer posts them. Hiring? Post the first one.",
-                  "الوظايف الجديدة بتظهر هنا أول ما جهة معتمدة تنشرها. بتوظّف؟ انشر أول وظيفة.",
+                  "تظهر الوظائف الجديدة هنا بمجرد أن تنشرها جهة معتمدة. هل توظّف؟ انشر أول وظيفة.",
                 )}
               </p>
               <Link to="/hiring" className={`${primaryButton} mt-5`}>

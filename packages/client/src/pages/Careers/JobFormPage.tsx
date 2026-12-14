@@ -59,7 +59,7 @@ function JobFormPage() {
           closesAt: j.closes_at ? j.closes_at.slice(0, 10) : "",
         }),
       )
-      .catch(() => setError(tr("Job not found.", "الوظيفة مش موجودة.")));
+      .catch(() => setError(tr("Job not found.", "الوظيفة غير موجودة.")));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -78,7 +78,7 @@ function JobFormPage() {
       else await createJob(payload);
       navigate("/hiring");
     } catch (err) {
-      setError(getApiErrorMessage(err, tr("Could not save.", "مقدرناش نحفظ.")));
+      setError(getApiErrorMessage(err, tr("Could not save.", "تعذّر الحفظ.")));
     } finally {
       setSaving(false);
     }
@@ -159,7 +159,7 @@ function JobFormPage() {
             onChange={(e) => setForm({ ...form, isRemote: e.target.checked })}
             className="h-4 w-4 accent-orange-700"
           />
-          {tr("Remote friendly", "ينفع عن بُعد")}
+          {tr("Remote friendly", "يدعم العمل عن بُعد")}
         </label>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className={label}>

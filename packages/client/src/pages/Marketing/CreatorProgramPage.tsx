@@ -56,7 +56,7 @@ const ar: MarketingContent = {
   badge: "برنامج صنّاع المحتوى",
   title: "اصنع محتواك مع KinFeast",
   subtitle:
-    "لصنّاع محتوى الأكل اللي عندهم جمهور. عرّفنا بقناتك ونتكلم عن التعاون.",
+    "لصنّاع محتوى الطعام الذين لديهم جمهور. عرّفنا بقناتك ونتحدث عن التعاون.",
   primary: { label: "قدّم على البرنامج", to: "/contact?subject=Creator%20Program" },
   secondary: { label: "كن شيف", to: "/become-a-chef" },
   sections: [
@@ -68,15 +68,15 @@ const ar: MarketingContent = {
     },
     {
       icon: Handshake,
-      title: "تعاون مع البراندات",
+      title: "تعاون مع العلامات التجارية",
       description:
-        "بنوصل صنّاع المحتوى ببراندات تناسب أكلهم.",
+        "نصل صنّاع المحتوى بعلامات تجارية تناسب محتواهم.",
     },
     {
       icon: TrendingUp,
-      title: "نكبر سوا",
+      title: "لنكبر معاً",
       description:
-        "شارك الفريق أفكارك عن اللي المجتمع عايز يطبخه.",
+        "شارك الفريق أفكارك عمّا يريد المجتمع طبخه.",
     },
     {
       icon: Sparkles,
@@ -85,16 +85,16 @@ const ar: MarketingContent = {
         "جرّب مزايا KinFeast الجديدة قبل إطلاقها.",
     },
   ],
-  stepsTitle: "إزاي تنضم",
+  stepsTitle: "كيف تنضم",
   steps: [
-    { title: "ابعتلنا رسالة", description: "عرّفنا بقناتك وجمهورك." },
-    { title: "بنرد عليك", description: "الفريق بيراجع كل طلب بنفسه." },
-    { title: "ابدأ الإبداع", description: "بنتفق على طريقة الشغل سوا." },
+    { title: "أرسل لنا رسالة", description: "عرّفنا بقناتك وجمهورك." },
+    { title: "نرد عليك", description: "يراجع الفريق كل طلب بنفسه." },
+    { title: "ابدأ الإبداع", description: "نتفق معاً على طريقة العمل." },
   ],
   closing: {
     title: "عندك قناة أكل؟",
-    text: "ابعتلنا رسالة قصيرة وهنكمل معاك.",
-    cta: { label: "تواصل معانا", to: "/contact?subject=Creator%20Program" },
+    text: "أرسل لنا رسالة قصيرة وسنكمل معك.",
+    cta: { label: "تواصل معنا", to: "/contact?subject=Creator%20Program" },
   },
 };
 

@@ -35,30 +35,30 @@ const ar: MarketingContent = {
   badge: "الشراكات",
   title: "اشترك مع KinFeast",
   subtitle:
-    "المطاعم والبراندات وصنّاع المحتوى والمعلنين بيشتغلوا مع KinFeast بطرق مختلفة. اختار اللي يناسبك.",
+    "تعمل المطاعم والعلامات التجارية وصنّاع المحتوى والمعلنون مع KinFeast بطرق مختلفة. اختر ما يناسبك.",
   primary: { label: "تواصل مع الفريق", to: "/contact?subject=Partnership" },
-  secondary: { label: "شوف الوظايف المفتوحة", to: "/careers" },
+  secondary: { label: "عرض الوظائف المفتوحة", to: "/careers" },
   sections: [
     {
       icon: Handshake,
-      title: "فريق واحد وطرق كتير للتعاون",
+      title: "فريق واحد وطرق عديدة للتعاون",
       description:
-        "ابدأ بالخيار الأقرب لشغلك. ولو مفيش خيار مناسب ابعتلنا رسالة.",
+        "ابدأ بالخيار الأقرب إلى عملك. وإن لم يوجد خيار مناسب فأرسل لنا رسالة.",
     },
   ],
   closing: {
-    title: "مش عارف مكانك فين؟",
-    text: "قولنا اللي في بالك ونوجّهك للمكان الصح.",
-    cta: { label: "تواصل معانا", to: "/contact?subject=Partnership" },
+    title: "لا تعرف أين موقعك؟",
+    text: "أخبرنا بما يدور في ذهنك وسنوجّهك إلى المكان المناسب.",
+    cta: { label: "تواصل معنا", to: "/contact?subject=Partnership" },
   },
 };
 
 const links = [
-  { to: "/business/restaurants", icon: Store, en: ["Restaurants", "Hire chefs and reach food lovers."], ar: ["المطاعم", "وظّف شيفات ووصّل لمحبي الأكل."] },
+  { to: "/business/restaurants", icon: Store, en: ["Restaurants", "Hire chefs and reach food lovers."], ar: ["المطاعم", "وظّف شيفات وصِل إلى محبي الطعام."] },
   { to: "/business/brands", icon: Package, en: ["Brands", "Feature your product in real recipes."], ar: ["البراندات", "اعرض منتجك داخل وصفات حقيقية."] },
   { to: "/creator-program", icon: Sparkles, en: ["Creators", "Join the Creator Program."], ar: ["صنّاع المحتوى", "انضم لبرنامج صنّاع المحتوى."] },
-  { to: "/business/advertising", icon: Megaphone, en: ["Advertising", "Reach home cooks while they search."], ar: ["الإعلانات", "وصّل لطباخين البيت وهما بيدوروا."] },
-  { to: "/careers", icon: Briefcase, en: ["Careers", "Post jobs and review chef applicants."], ar: ["الوظائف", "انشر وظايف وراجع الشيفات المتقدمين."] },
+  { to: "/business/advertising", icon: Megaphone, en: ["Advertising", "Reach home cooks while they search."], ar: ["الإعلانات", "صِل إلى طبّاخي المنزل أثناء بحثهم."] },
+  { to: "/careers", icon: Briefcase, en: ["Careers", "Post jobs and review chef applicants."], ar: ["الوظائف", "انشر الوظائف وراجع الشيفات المتقدمين."] },
 ];
 
 export default function PartnerPage() {

@@ -35,7 +35,7 @@ function AdminEmployersPage() {
         {loading && <p>...</p>}
         {!loading && items.length === 0 && (
           <div className={cardClass}>
-            {tr("No employer requests yet.", "مفيش طلبات توظيف لسه.")}
+            {tr("No employer requests yet.", "لا توجد طلبات توظيف بعد.")}
           </div>
         )}
         {items.map((e) => (

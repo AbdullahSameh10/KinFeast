@@ -36,7 +36,7 @@ export default function FeaturedChefsPage() {
             {tr("Featured chefs", "شيفات مميزين")}
           </p>
           <h1 className="mt-3 text-4xl font-extrabold text-stone-900 dark:text-white sm:text-5xl">
-            {tr("The chefs the community loves most", "الشيفات الأكتر حباً في المجتمع")}
+            {tr("The chefs the community loves most", "الشيفات الأكثر حباً في المجتمع")}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-300">
             {tr(
@@ -48,7 +48,7 @@ export default function FeaturedChefsPage() {
             to="/chefs"
             className="mt-6 inline-flex rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-bold text-stone-700 hover:border-orange-400 hover:text-orange-700 dark:border-stone-700 dark:text-stone-200"
           >
-            {tr("Browse all chefs", "شوف كل الشيفات")}
+            {tr("Browse all chefs", "عرض كل الشيفات")}
           </Link>
         </div>
       </section>
@@ -61,12 +61,12 @@ export default function FeaturedChefsPage() {
         )}
         {failed && (
           <p className="text-center text-rose-700 dark:text-rose-300">
-            {tr("Could not load chefs.", "مقدرناش نحمّل الشيفات.")}
+            {tr("Could not load chefs.", "تعذّر تحميل الشيفات.")}
           </p>
         )}
         {!loading && !failed && chefs.length === 0 && (
           <p className="text-center text-stone-600 dark:text-stone-300">
-            {tr("No featured chefs yet.", "مفيش شيفات مميزين لسه.")}
+            {tr("No featured chefs yet.", "لا يوجد شيفات مميزون بعد.")}
           </p>
         )}
         <ol className="space-y-4">

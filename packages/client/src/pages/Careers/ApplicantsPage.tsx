@@ -33,7 +33,7 @@ function ApplicantsPage() {
 
   useEffect(() => {
     load()
-      .catch(() => setError(tr("Could not load applicants.", "مقدرناش نحمّل المتقدمين.")))
+      .catch(() => setError(tr("Could not load applicants.", "تعذّر تحميل المتقدمين.")))
       .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
@@ -67,7 +67,7 @@ function ApplicantsPage() {
         {!loading && !error && items.length === 0 && (
           <div className={cardClass}>
             <p className="text-stone-600 dark:text-stone-300">
-              {tr("No applications yet.", "لسه مفيش تقديمات.")}
+              {tr("No applications yet.", "لا توجد طلبات تقديم بعد.")}
             </p>
           </div>
         )}

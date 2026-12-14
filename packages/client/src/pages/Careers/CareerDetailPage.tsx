@@ -62,7 +62,7 @@ function CareerDetailPage() {
       setError(
         getApiErrorMessage(
           err,
-          tr("Could not send your application.", "مقدرناش نبعت تقديمك."),
+          tr("Could not send your application.", "تعذّر إرسال طلبك."),
         ),
       );
     } finally {
@@ -85,16 +85,16 @@ function CareerDetailPage() {
         className="mx-auto max-w-xl px-4 py-24 text-center"
       >
         <h1 className="text-2xl font-bold text-stone-900 dark:text-white">
-          {tr("This job is not available", "الوظيفة دي مش متاحة")}
+          {tr("This job is not available", "هذه الوظيفة غير متاحة")}
         </h1>
         <p className="mt-2 text-stone-600 dark:text-stone-300">
           {tr(
             "It may have been closed or removed.",
-            "ممكن تكون اتقفلت أو اتشالت.",
+            "قد تكون أُغلقت أو أُزيلت.",
           )}
         </p>
         <Link to="/careers" className={`${primaryButton} mt-6`}>
-          {tr("Back to careers", "رجوع للوظائف")}
+          {tr("Back to careers", "العودة إلى الوظائف")}
         </Link>
       </main>
     );
@@ -112,7 +112,7 @@ function CareerDetailPage() {
           to="/careers"
           className="text-sm font-semibold text-orange-700 hover:underline dark:text-orange-400"
         >
-          {tr("← All jobs", "← كل الوظايف")}
+          {tr("← All jobs", "← كل الوظائف")}
         </Link>
 
         <article className={cardClass}>
@@ -176,14 +176,14 @@ function CareerDetailPage() {
 
         <section className={cardClass}>
           <h2 className="text-xl font-bold text-stone-900 dark:text-white">
-            {tr("Apply", "قدّم على الوظيفة")}
+            {tr("Apply", "التقدّم للوظيفة")}
           </h2>
           {!isAuthenticated && (
             <>
               <p className="mt-2 text-stone-600 dark:text-stone-300">
                 {tr(
                   "Sign in with your chef account to apply. Your profile and recipes are sent with your application.",
-                  "سجّل دخول بحساب الشيف عشان تقدّم. بروفايلك ووصفاتك بتتبعت مع التقديم.",
+                  "سجّل الدخول بحساب الشيف للتقديم. يُرسَل ملفك ووصفاتك مع الطلب.",
                 )}
               </p>
               <Link
@@ -191,7 +191,7 @@ function CareerDetailPage() {
                 state={{ from: location.pathname }}
                 className={`${primaryButton} mt-4`}
               >
-                {tr("Sign in to apply", "سجّل دخول للتقديم")}
+                {tr("Sign in to apply", "سجّل الدخول للتقديم")}
               </Link>
             </>
           )}
@@ -199,7 +199,7 @@ function CareerDetailPage() {
             <p className="mt-2 text-stone-600 dark:text-stone-300">
               {tr(
                 "Only chef accounts can apply. Chefs apply with their KinFeast profile.",
-                "التقديم للشيفات بس. الشيف بيتقدم ببروفايله على KinFeast.",
+                "التقديم للشيفات فقط. يتقدّم الشيف بملفه الشخصي على KinFeast.",
               )}
             </p>
           )}
@@ -208,7 +208,7 @@ function CareerDetailPage() {
               <p className="text-sm text-stone-600 dark:text-stone-300">
                 {tr(
                   "No CV needed. The employer sees your profile, your latest recipes, and this message.",
-                  "مش محتاج CV. صاحب الوظيفة هيشوف بروفايلك وآخر وصفاتك والرسالة دي.",
+                  "لا حاجة إلى CV. سيرى صاحب العمل ملفك وأحدث وصفاتك وهذه الرسالة.",
                 )}
               </p>
               <textarea
@@ -221,7 +221,7 @@ function CareerDetailPage() {
                 aria-label={tr("Cover message", "رسالة التقديم")}
                 placeholder={tr(
                   "Why are you a good fit? (at least 20 characters)",
-                  "ليه إنت مناسب للوظيفة؟ (٢٠ حرف على الأقل)",
+                  "لماذا أنت مناسب لهذه الوظيفة؟ (٢٠ حرفاً على الأقل)",
                 )}
                 className={inputClass}
               />
@@ -233,17 +233,17 @@ function CareerDetailPage() {
               <button type="submit" disabled={sending} className={primaryButton}>
                 {sending
                   ? tr("Sending...", "جاري الإرسال...")
-                  : tr("Send application", "ابعت التقديم")}
+                  : tr("Send application", "أرسل الطلب")}
               </button>
             </form>
           )}
           {done && (
             <div className="mt-3">
               <p className="font-semibold text-emerald-700 dark:text-emerald-300">
-                {tr("Application sent.", "التقديم اتبعت.")}
+                {tr("Application sent.", "تم إرسال الطلب.")}
               </p>
               <Link to="/my-applications" className={`${secondaryButton} mt-3`}>
-                {tr("View my applications", "شوف تقديماتي")}
+                {tr("View my applications", "عرض طلباتي")}
               </Link>
             </div>
           )}

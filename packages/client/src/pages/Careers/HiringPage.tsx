@@ -60,7 +60,7 @@ function HiringPage() {
 
   useEffect(() => {
     load()
-      .catch(() => setError(tr("Could not load.", "مقدرناش نحمّل.")))
+      .catch(() => setError(tr("Could not load.", "تعذّر التحميل.")))
       .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -74,7 +74,7 @@ function HiringPage() {
       await load();
       setEditing(false);
     } catch (err) {
-      setError(getApiErrorMessage(err, tr("Could not save.", "مقدرناش نحفظ.")));
+      setError(getApiErrorMessage(err, tr("Could not save.", "تعذّر الحفظ.")));
     } finally {
       setSaving(false);
     }
@@ -100,7 +100,7 @@ function HiringPage() {
           <p className="mt-2 text-stone-600 dark:text-stone-300">
             {tr(
               "Post jobs and review chefs who apply. These details show on your job posts only, never on your chef profile.",
-              "انشر وظايف وراجع الشيفات اللي بتقدّم. التفاصيل دي بتظهر على الوظايف بس، مش على بروفايل الشيف بتاعك.",
+              "انشر الوظائف وراجع الشيفات المتقدّمين. تظهر هذه التفاصيل على الوظائف فقط، لا على ملف الشيف الشخصي.",
             )}
           </p>
         </header>
@@ -122,7 +122,7 @@ function HiringPage() {
               <p className="text-sm text-stone-600 dark:text-stone-300">
                 {tr(
                   "Tell us who is hiring. A KinFeast admin approves it before your jobs go public.",
-                  "قولنا مين بيوظّف. أدمن KinFeast بيراجعها قبل ما وظايفك تظهر للناس.",
+                  "أخبرنا مَن يوظّف. يراجع مسؤول KinFeast الطلب قبل ظهور وظائفك للناس.",
                 )}
               </p>
             )}
@@ -242,7 +242,7 @@ function HiringPage() {
                 <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">
                   {tr(
                     "You can prepare jobs now. They go public once an admin approves your organization.",
-                    "تقدر تجهّز وظايفك دلوقتي. هتظهر للناس أول ما الأدمن يعتمد جهتك.",
+                    "يمكنك تجهيز وظائفك الآن. ستظهر للناس بمجرد أن يعتمد مسؤول المنصة جهتك.",
                   )}
                 </p>
               )}
@@ -258,7 +258,7 @@ function HiringPage() {
             <section className={cardClass}>
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl font-bold text-stone-900 dark:text-white">
-                  {tr("Your jobs", "وظايفك")}
+                  {tr("Your jobs", "وظائفك")}
                 </h2>
                 <Link to="/hiring/jobs/new" className={primaryButton}>
                   {tr("New job", "وظيفة جديدة")}
@@ -266,7 +266,7 @@ function HiringPage() {
               </div>
               {jobs.length === 0 ? (
                 <p className="mt-4 text-stone-600 dark:text-stone-300">
-                  {tr("No jobs yet.", "لسه مفيش وظايف.")}
+                  {tr("No jobs yet.", "لا توجد وظائف بعد.")}
                 </p>
               ) : (
                 <ul className="mt-4 divide-y divide-stone-200 dark:divide-stone-800">
