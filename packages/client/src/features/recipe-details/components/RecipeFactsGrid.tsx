@@ -24,7 +24,7 @@ export function RecipeFactsGrid({
   const level = DIFFICULTY_LEVEL[recipe.difficulty];
 
   return (
-    <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900 sm:grid-cols-4">
+    <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-stone-200 bg-white print:mt-5 print:grid-cols-2 dark:border-stone-800 dark:bg-stone-900 sm:grid-cols-4">
       <div className="border-b border-e border-stone-200 dark:border-stone-800 sm:border-b-0">
         <Stat
           icon={<Clock3 size={18} className="text-orange-500" />}
@@ -54,7 +54,7 @@ export function RecipeFactsGrid({
         </p>
       </div>
 
-      <div className="border-e border-stone-200 dark:border-stone-800">
+      <div className="border-e border-stone-200 print:hidden dark:border-stone-800">
         <Stat
           icon={<Heart size={18} className="text-rose-500" />}
           value={likeCount}
@@ -62,6 +62,7 @@ export function RecipeFactsGrid({
         />
       </div>
 
+      <div className="print:hidden">
       <Stat
         icon={
           <Eye
@@ -72,6 +73,7 @@ export function RecipeFactsGrid({
         value={viewCount}
         label={labels.views}
       />
+      </div>
     </div>
   );
 }

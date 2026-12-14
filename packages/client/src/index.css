@@ -206,6 +206,12 @@
   }
 
   section {
+    break-inside: auto;
+  }
+
+  /* Cards and single steps stay whole; a long section may flow. */
+  article,
+  [class*="rounded-2xl"] {
     break-inside: avoid;
   }
 
