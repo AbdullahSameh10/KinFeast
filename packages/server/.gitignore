@@ -1,4 +1,7 @@
 node_modules/
 dist/
 .env
-database/
+# Database dumps stay out of git; migrations and seeds are versioned.
+database/*
+!database/migrations
+!database/seeds

@@ -372,8 +372,8 @@ function CategoriesPage() {
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
-              previousLabel="Previous page"
-              nextLabel="Next page"
+              previousLabel={t.pagination.previous}
+              nextLabel={t.pagination.next}
             />
           </>
         )}

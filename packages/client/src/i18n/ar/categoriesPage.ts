@@ -37,6 +37,10 @@ export const categoriesPage = {
       "لا توجد تصنيفات لعرضها حاليًا. يرجى العودة قريبًا.",
     browseRecipes: "تصفح جميع الوصفات",
   },
+  pagination: {
+    previous: "الصفحة السابقة",
+    next: "الصفحة التالية",
+  },
   bottomCta: {
     title: "هل تعرف بالفعل ما تريد طهيه؟",
     description:

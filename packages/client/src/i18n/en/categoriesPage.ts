@@ -37,6 +37,10 @@ export const categoriesPage = {
       "There aren't any categories to show just yet. Please check back soon.",
     browseRecipes: "Browse all recipes",
   },
+  pagination: {
+    previous: "Previous page",
+    next: "Next page",
+  },
   bottomCta: {
     title: "Already know what you want to cook?",
     description:
