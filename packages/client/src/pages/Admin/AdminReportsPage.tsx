@@ -84,14 +84,21 @@ function AdminReportsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <main className="min-h-[calc(100vh-72px)] bg-stone-100 dark:bg-stone-950">
+      <div className="mx-auto max-w-[1600px] p-5 sm:p-7 lg:p-8">
+      <div className="space-y-6">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-stone-950 dark:text-white">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300">
+            <Flag size={14} />
+            Moderation
+          </div>
+
+          <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-3xl">
             Review reports
           </h1>
 
-          <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+          <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
             Reviews people flagged, with the review itself so you can judge it.
           </p>
         </div>
@@ -102,7 +109,7 @@ function AdminReportsPage() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         {FILTERS.map((item) => (
           <button
             key={item.id || "all"}
@@ -226,6 +233,8 @@ function AdminReportsPage() {
         </ul>
       )}
     </div>
+      </div>
+    </main>
   );
 }
 
