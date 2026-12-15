@@ -75,6 +75,9 @@ const AdminAnnouncementsPage = lazy(
 const AdminRecipeReportsPage = lazy(
   () => import("../pages/Admin/AdminRecipeReportsPage"),
 );
+const AdminClosedAccountsPage = lazy(
+  () => import("../pages/Admin/AdminClosedAccountsPage"),
+);
 
 // Developer documentation
 const DevelopersLayout = lazy(
@@ -540,6 +543,15 @@ function AppRoutes() {
             element={
               <RoleRoute allowedRole="admin">
                 <AdminRecipeReportsPage />
+              </RoleRoute>
+            }
+          />
+
+          <Route
+            path="/admin/closed-accounts"
+            element={
+              <RoleRoute allowedRole="admin">
+                <AdminClosedAccountsPage />
               </RoleRoute>
             }
           />

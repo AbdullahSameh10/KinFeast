@@ -5,6 +5,7 @@ import {
   Send,
   Megaphone,
   ShieldAlert,
+  UserX,
   Bell,
   ChefHat,
   LayoutDashboard,
@@ -40,6 +41,7 @@ interface AdminShellProps {
 const navigation = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard, enabled: true },
   { label: "Users", href: "/admin/users", icon: Users, enabled: true },
+  { label: "Closed accounts", href: "/admin/closed-accounts", icon: UserX, enabled: true },
   { label: "Chefs", href: "/admin/chefs", icon: ChefHat, enabled: true },
   { label: "Recipes", href: "/admin/recipes", icon: Utensils, enabled: true },
   { label: "Employers", href: "/admin/employers", icon: Briefcase, enabled: true },

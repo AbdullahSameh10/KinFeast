@@ -13,6 +13,7 @@ const ERRORS: Record<string, [number, string]> = {
   REPORT_NOT_FOUND: [404, "Report not found."],
   REPORT_STATUS_INVALID: [400, "Choose a valid status."],
   RECIPE_NOT_FOUND: [404, "Recipe not found."],
+  REPORT_LIMIT_REACHED: [429, "You have sent several reports today. Try again tomorrow."],
 };
 
 const fail = (res: Response, error: unknown, fallback: string) => {

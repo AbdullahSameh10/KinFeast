@@ -33,6 +33,9 @@ import {
   getAdminAnalyticsController,
   getAdminNewsletterController,
   getAdminAnnouncementsController,
+  getClosedAccountsController,
+  restoreClosedAccountController,
+  finishAccountDeletionController,
   sendAdminAnnouncementController,
   getAdminModerationController,
 } from "../admin/admin.controller.js";
@@ -115,10 +118,34 @@ router.patch(
 );
 
 router.get(
+  "/closed-accounts",
+  authenticateToken,
+  requireRole("admin"),
+  getClosedAccountsController,
+);
+
+router.post(
+  "/closed-accounts/:id/restore",
+  authenticateToken,
+  requireRole("admin"),
+  restoreClosedAccountController,
+);
+
+router.delete(
+  "/closed-accounts/:id",
+  authenticateToken,
+  requireRole("admin"),
+  finishAccountDeletionController,
+);
+
+router.get(
   "/announcements",
   authenticateToken,
   requireRole("admin"),
   getAdminAnnouncementsController,
+  getClosedAccountsController,
+  restoreClosedAccountController,
+  finishAccountDeletionController,
 );
 
 router.post(
@@ -134,6 +161,9 @@ router.get(
   requireRole("admin"),
   getAdminNewsletterController,
   getAdminAnnouncementsController,
+  getClosedAccountsController,
+  restoreClosedAccountController,
+  finishAccountDeletionController,
   sendAdminAnnouncementController,
 );
 
@@ -144,6 +174,9 @@ router.get(
   getAdminAnalyticsController,
   getAdminNewsletterController,
   getAdminAnnouncementsController,
+  getClosedAccountsController,
+  restoreClosedAccountController,
+  finishAccountDeletionController,
   sendAdminAnnouncementController,
 );
 

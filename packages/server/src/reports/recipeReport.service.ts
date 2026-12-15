@@ -20,6 +20,20 @@ export const createRecipeReport = async (
     throw new Error("REPORT_REASON_INVALID");
   }
 
+  const recent = await pool.query(
+    `
+      SELECT COUNT(*)::int AS total
+      FROM recipe_reports
+      WHERE user_id = $1
+        AND created_at > NOW() - INTERVAL '24 hours'
+    `,
+    [userId],
+  );
+
+  if ((recent.rows[0]?.total ?? 0) >= 10) {
+    throw new Error("REPORT_LIMIT_REACHED");
+  }
+
   const recipe = await pool.query(
     `SELECT id FROM recipes WHERE id = $1 AND status = 'published'`,
     [recipeId],

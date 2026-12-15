@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import { apiLimiter, authLimiter, publicApiLimiter, securityHeaders } from "./config/security.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./auth/auth.routes.js";
 import recipeRoutes from "./recipes/recipe.routes.js";
@@ -31,10 +32,19 @@ import publicApiRoutes from "./public-api/publicApi.routes.js";
 dotenv.config();
 const app = express();
 
+// Vercel terminates TLS in front of the function, so the client IP arrives in
+// X-Forwarded-For; one hop of trust is what the rate limiter needs.
+app.set("trust proxy", 1);
+
+app.use(securityHeaders);
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 
 app.use("/api/health", healthRoutes);
+
+app.use("/api/auth", authLimiter);
+app.use("/api/public", publicApiLimiter);
+app.use("/api", apiLimiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/admin", adminRoutes);

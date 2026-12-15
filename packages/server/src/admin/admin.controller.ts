@@ -2,6 +2,11 @@ import type { Response } from "express";
 import type { AuthenticatedRequest } from "../auth/auth.middleware.js";
 import { listNewsletterSubscribers } from "../newsletter/newsletter.service.js";
 import { createAnnouncement, listAnnouncements } from "../notifications/notification.service.js";
+import {
+  finishAccountDeletion,
+  listClosedAccounts,
+  restoreClosedAccount,
+} from "./admin.accounts.service.js";
 import { getAdminDashboard } from "./admin.service.js";
 import { getAdminUsers } from "./admin.users.service.js";
 import { getAdminChefs } from "./admin.chefs.service.js";
@@ -314,6 +319,77 @@ export const getAdminAnalyticsController = async (
     res.status(500).json({
       success: false,
       message: "Unable to load admin analytics.",
+    });
+  }
+};
+
+export const getClosedAccountsController = async (
+  _req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const accounts = await listClosedAccounts();
+    res.status(200).json({ success: true, accounts });
+  } catch (error) {
+    console.error("Closed accounts error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to load closed accounts.",
+    });
+  }
+};
+
+export const restoreClosedAccountController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const account = await restoreClosedAccount(String(req.params.id));
+    res.status(200).json({ success: true, account });
+  } catch (error) {
+    if (error instanceof Error && error.message === "ACCOUNT_NOT_CLOSED") {
+      res.status(404).json({
+        success: false,
+        message: "That account is not closed.",
+      });
+      return;
+    }
+
+    console.error("Restore account error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to restore the account.",
+    });
+  }
+};
+
+export const finishAccountDeletionController = async (
+  req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const result = await finishAccountDeletion(String(req.params.id));
+    res.status(200).json({ success: true, ...result });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+
+    if (message === "ACCOUNT_NOT_CLOSED" || message === "ACCOUNT_NOT_FOUND") {
+      res.status(404).json({ success: false, message: "That account is not closed." });
+      return;
+    }
+
+    if (message === "ADMIN_CANNOT_DELETE") {
+      res.status(403).json({
+        success: false,
+        message: "An administrator account cannot be deleted.",
+      });
+      return;
+    }
+
+    console.error("Finish account deletion error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Unable to finish the deletion.",
     });
   }
 };
