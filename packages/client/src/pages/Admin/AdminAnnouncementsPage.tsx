@@ -15,6 +15,7 @@ interface Announcement {
 
 const content = {
   en: {
+    badge: "Communication",
     docTitle: "Announcements | KinFeast Admin",
     title: "Announcements",
     subtitle:
@@ -36,6 +37,7 @@ const content = {
     invalid: "Write a title and a message first.",
   },
   ar: {
+    badge: "التواصل",
     docTitle: "الإعلانات | إدارة KinFeast",
     title: "الإعلانات",
     subtitle:
@@ -122,15 +124,24 @@ function AdminAnnouncementsPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold text-stone-950 dark:text-white sm:text-3xl">
+    <main className="min-h-[calc(100vh-72px)] bg-stone-100 dark:bg-stone-950">
+      <div className="mx-auto max-w-[1600px] p-5 sm:p-7 lg:p-8">
+      <section className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300">
+          <Megaphone size={14} />
+          {t.badge}
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-3xl">
           {t.title}
         </h1>
-        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">{t.subtitle}</p>
-      </header>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+        <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+          {t.subtitle}
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-bold text-stone-950 dark:text-white">
           <Megaphone size={18} />
           {t.formTitle}
@@ -184,8 +195,8 @@ function AdminAnnouncementsPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
-        <h2 className="border-b border-stone-100 p-5 text-lg font-bold text-stone-950 dark:border-stone-800 dark:text-white">
+      <section className="mt-6 rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+        <h2 className="border-b border-stone-100 p-5 text-base font-bold text-stone-950 dark:border-stone-800 dark:text-white sm:px-6">
           {t.historyTitle}
         </h2>
 
@@ -220,7 +231,8 @@ function AdminAnnouncementsPage() {
           </ul>
         )}
       </section>
-    </div>
+      </div>
+    </main>
   );
 }
 

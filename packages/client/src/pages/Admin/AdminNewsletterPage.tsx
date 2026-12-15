@@ -21,6 +21,7 @@ interface NewsletterResponse {
 
 const content = {
   en: {
+    badge: "Audience",
     docTitle: "Newsletter | KinFeast Admin",
     title: "Newsletter",
     subtitle: "Everyone who joined the list from the footer or a page form.",
@@ -33,6 +34,7 @@ const content = {
     noMatches: "No subscriber matches that search.",
   },
   ar: {
+    badge: "الجمهور",
     docTitle: "القائمة البريدية | إدارة KinFeast",
     title: "القائمة البريدية",
     subtitle: "كل من انضم إلى القائمة من الفوتر أو من نموذج في الصفحات.",
@@ -91,13 +93,22 @@ function AdminNewsletterPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold text-stone-950 dark:text-white sm:text-3xl">
-          {t.title}
-        </h1>
-        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">{t.subtitle}</p>
-      </header>
+    <main className="min-h-[calc(100vh-72px)] bg-stone-100 dark:bg-stone-950">
+      <div className="mx-auto max-w-[1600px] p-5 sm:p-7 lg:p-8">
+        <section className="mb-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300">
+            <Mail size={14} />
+            {t.badge}
+          </div>
+
+          <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-3xl">
+            {t.title}
+          </h1>
+
+          <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+            {t.subtitle}
+          </p>
+        </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
@@ -182,7 +193,8 @@ function AdminNewsletterPage() {
           </div>
         )}
       </section>
-    </div>
+      </div>
+    </main>
   );
 }
 

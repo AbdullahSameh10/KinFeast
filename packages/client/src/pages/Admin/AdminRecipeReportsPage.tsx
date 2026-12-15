@@ -22,6 +22,7 @@ interface RecipeReport {
 
 const content = {
   en: {
+    badge: "Moderation",
     docTitle: "Recipe reports | KinFeast Admin",
     title: "Recipe reports",
     subtitle: "What readers flagged on a recipe page, newest first.",
@@ -42,6 +43,7 @@ const content = {
     failed: "Unable to load reports.",
   },
   ar: {
+    badge: "الإشراف",
     docTitle: "بلاغات الوصفات | إدارة KinFeast",
     title: "بلاغات الوصفات",
     subtitle: "ما أبلغ عنه القراء على صفحات الوصفات، الأحدث أولًا.",
@@ -120,25 +122,34 @@ function AdminRecipeReportsPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold text-stone-950 dark:text-white sm:text-3xl">
+    <main className="min-h-[calc(100vh-72px)] bg-stone-100 dark:bg-stone-950">
+      <div className="mx-auto max-w-[1600px] p-5 sm:p-7 lg:p-8">
+      <section className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300">
+          <Flag size={14} />
+          {t.badge}
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-3xl">
           {t.title}
         </h1>
-        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">{t.subtitle}</p>
-      </header>
 
-      <div className="inline-flex flex-wrap gap-1 rounded-full bg-stone-100 p-1 dark:bg-stone-800">
+        <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+          {t.subtitle}
+        </p>
+      </section>
+
+      <div className="mb-6 inline-flex flex-wrap gap-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-sm dark:border-stone-800 dark:bg-stone-900">
         {(["open", "resolved", "dismissed", "all"] as Tab[]).map((key) => (
           <button
             key={key}
             type="button"
             onClick={() => setTab(key)}
             aria-pressed={tab === key}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
               tab === key
-                ? "bg-white text-stone-900 shadow-sm dark:bg-stone-900 dark:text-white"
-                : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
+                ? "bg-orange-700 text-white"
+                : "text-stone-600 hover:bg-stone-100 hover:text-orange-700 dark:text-stone-300 dark:hover:bg-stone-800"
             }`}
           >
             {t.tabs[key]}
@@ -157,7 +168,7 @@ function AdminRecipeReportsPage() {
           {error}
         </p>
       ) : reports.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400">
+        <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400">
           {t.empty}
         </p>
       ) : (
@@ -165,7 +176,7 @@ function AdminRecipeReportsPage() {
           {reports.map((report) => (
             <li
               key={report.id}
-              className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
+              className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -221,7 +232,8 @@ function AdminRecipeReportsPage() {
           ))}
         </ul>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
 

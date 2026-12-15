@@ -26,6 +26,7 @@ const content = {
     loading: "Loading...",
     failed: "Unable to load closed accounts.",
     empty: "No account has asked to be closed.",
+    badge: "Accounts",
     requested: "Asked on",
     joined: "Joined",
     owned: (recipes: number, reviews: number, collections: number) =>
@@ -49,6 +50,7 @@ const content = {
     loading: "جارٍ التحميل...",
     failed: "تعذّر تحميل الحسابات المغلقة.",
     empty: "لا يوجد حساب طلب الإغلاق.",
+    badge: "الحسابات",
     requested: "تاريخ الطلب",
     joined: "تاريخ الانضمام",
     owned: (recipes: number, reviews: number, collections: number) =>
@@ -145,15 +147,22 @@ function AdminClosedAccountsPage() {
     Math.floor((Date.now() - new Date(value).getTime()) / 86400000);
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold text-stone-950 dark:text-white sm:text-3xl">
+    <main className="min-h-[calc(100vh-72px)] bg-stone-100 dark:bg-stone-950">
+      <div className="mx-auto max-w-[1600px] p-5 sm:p-7 lg:p-8">
+      <section className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-300">
+          <UserX size={14} />
+          {t.badge}
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-white sm:text-3xl">
           {t.title}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-stone-600 dark:text-stone-400">
+
+        <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
           {t.subtitle}
         </p>
-      </header>
+      </section>
 
       {notice && (
         <p className="rounded-xl bg-stone-100 px-4 py-3 text-sm text-stone-700 dark:bg-stone-800 dark:text-stone-200">
@@ -173,7 +182,7 @@ function AdminClosedAccountsPage() {
           {t.loading}
         </p>
       ) : accounts.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400">
+        <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400">
           <UserX size={24} className="mx-auto mb-3 text-stone-400" />
           {t.empty}
         </p>
@@ -186,7 +195,7 @@ function AdminClosedAccountsPage() {
             return (
               <li
                 key={account.id}
-                className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
+                className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0">
@@ -268,7 +277,8 @@ function AdminClosedAccountsPage() {
           })}
         </ul>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
 
