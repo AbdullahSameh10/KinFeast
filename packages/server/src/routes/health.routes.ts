@@ -1,5 +1,6 @@
 import { Router } from "express";
 import pool from "../config/database.js";
+import { rateLimitStore } from "../config/security.js";
 
 const router = Router();
 
@@ -11,6 +12,7 @@ router.get("/", async (_req, res) => {
       success: true,
       message: "Recipe platform API is running",
       database: "connected",
+      rateLimitStore,
     });
   } catch (error) {
     console.error("Database health check failed:", error);
@@ -19,6 +21,7 @@ router.get("/", async (_req, res) => {
       success: false,
       message: "Recipe platform API is running",
       database: "disconnected",
+      rateLimitStore,
     });
   }
 });

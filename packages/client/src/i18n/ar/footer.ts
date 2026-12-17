@@ -25,10 +25,16 @@
     joinKinFeast: {
       title: "انضم إلى KinFeast",
       links: [
+        "كن شيفاً في KinFeast",
+        "شيفات مميزون",
+        "الوظائف",
         "برنامج صُنّاع المحتوى",
         "شاركنا كشريك",
       ],
       hrefs: [
+        "/become-a-chef",
+        "/featured-chefs",
+        "/careers",
         "/creator-program",
         "/partner-with-us",
       ],

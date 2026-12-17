@@ -25,10 +25,16 @@
     joinKinFeast: {
       title: "Join KinFeast",
       links: [
+        "Become a Chef",
+        "Featured Chefs",
+        "Careers",
         "Creator Program",
         "Partner With KinFeast",
       ],
       hrefs: [
+        "/become-a-chef",
+        "/featured-chefs",
+        "/careers",
         "/creator-program",
         "/partner-with-us",
       ],
